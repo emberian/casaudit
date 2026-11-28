@@ -1,0 +1,108 @@
+F27  Giac 2.0.0 (giac 2.0.0.19, icas)  integrate(1/(x-1),x,0,2) returns 0
+Reproduce: pipe the numbered inputs below to `icas`.
+
+Session 1
+$ icas < input   (stdout)
+0>> integrate(1/(x-1), x, 0, 2);
+0
+1>> int(1/(x-1), x, 0, 2);
+0
+2>> complex_mode:=1;
+1
+3>> integrate(1/(x-1), x, 0, 2);
+0
+4>> integrate(1/(x-1)^2, x, 0, 2);
++infinity
+5>> integrate(1/x, x, -1, 1);
+0
+6>> integrate(1/x, x, -1, 2);
+undef
+7>> integrate(1/x, x, 0, 1);
++infinity
+8>> integrate(1/(x-1), x, 0, 1);
+-infinity
+9>> integrate(1/(x-1), x);
+ln(x-1)
+
+Session 2 (neighbouring inputs)
+$ icas < input   (stdout)
+0>> integrate(1/x^3, x, -1, 1);
+0
+1>> integrate(1/x+x^2, x, -1, 1);
+undef
+2>> integrate(1/x, x, -2, 1);
+undef
+3>> integrate(1/(x-1), x, 0, 3);
+undef
+4>> integrate(1/(x-1)+1, x, 0, 2);
+undef
+5>> integrate(tan(x), x, 0, pi);
+0
+6>> integrate(1/sin(x), x, -1, 1);
+0
+7>> debug_infolevel:=3;
+3
+8>> integrate(1/(x-1), x, 0, 2);
+0
+
+Session 3 (the antiderivative and its one-sided limits at the pole)
+$ icas < input   (stdout)
+0>> F:=integrate(1/(x-1),x);
+ln(abs(x-1))
+1>> limit(F,x,1,-1);
+-infinity
+2>> limit(F,x,1,1);
+-infinity
+3>> limit(F,x,1,-1)-limit(F,x,1,1);
+undef
+4>> subst(F,x=2)-subst(F,x=0);
+0
+5>> complex_mode:=1;
+1
+6>> G:=integrate(1/(x-1),x);
+ln(x-1)
+7>> limit(G,x,1,-1)-limit(G,x,1,1);
+undef
+8>> subst(G,x=2)-subst(G,x=0);
+-i*pi
+
+Reading
+  The integral of 1/(x-1) over [0,2] diverges. Its Cauchy principal value is 0.
+  Giac returns 0 exactly for the inputs that are odd about the midpoint of the interval
+  (1/(x-1) on [0,2], 1/x and 1/x^3 on [-1,1], tan(x) on [0,pi], 1/sin(x) on [-1,1]).
+  It returns undef for 1/x on [-1,2] and [-2,1], 1/(x-1) on [0,3], 1/x+x^2 on [-1,1] and
+  1/(x-1)+1 on [0,2], whose principal values are ln(2), -ln(2), ln(2), 2/3 and 2.
+  So the command does not implement a principal-value convention.
+
+Documentation (Giac manual, English, section 13.3.1 "Antiderivatives and definite integrals"):
+  "int(expr,x,a,b) or integrate(expr,x,a,b) returns the exact value of the definite
+   integral if the computation was successful or an unevaluated integral otherwise."
+  The section does not mention principal values. The short help entry reads
+  "Indefinite integral, you can specify a variable of integration or calculate the integral
+   (bounds a and b)."
+
+Source (giac 2.0.0 tarball giac_2.0.0-19.tar.gz,
+sha256 edfb8a57cc4d943c8df616b5f8d34752314f8443f4359ded8704572f591c0391):
+  src/intgab.cc
+  1314      eo=is_even_odd(gm,tt,contextptr);
+  ...
+  1322    if (eo==2){
+  1323#if 0 // set to 1 if you want to check for singularities before returning 0
+  1324      vecteur sp=find_singularities(g,*x._IDNTptr,false,contextptr);
+  1325      for (int i=0;i<sp.size();++i){
+  1326        if (is_greater(sp[i],a,contextptr) && is_greater(b,sp[i],contextptr))
+  1327          return false;
+  1328      }
+  1329#endif
+  1330      res=0;
+  1331      return true;
+  1332    }
+  src/intg.cc
+  4488      if (intgab(v[0],x,borne_inf,borne_sup,res,contextptr)){
+  4489        // additional check for singularities in ggb mode
+  4490        if (calc_mode(contextptr)==1 || abs_calc_mode(contextptr)==38){
+  ...
+  4498              if (!is_zero(limit(v[0]*(sp[i]-x),*x._IDNTptr,sp[i],0,contextptr)))
+  4499                return undef;
+  The pole check exists, is compiled out in intgab.cc, and in intg.cc runs only in the
+  GeoGebra and HP calculator modes, where a pole with nonzero residue gives undef.
