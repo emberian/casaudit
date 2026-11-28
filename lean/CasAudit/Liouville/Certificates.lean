@@ -56,6 +56,48 @@ lemma polynomialExp_containConstants (s : RatFunc k) {p : k[X]} (hp : p ≠ 0)
   exact exp_containConstants (exponential_X k s) (fun a n h =>
     polynomial_nonresonant hp a n (hs ▸ h))
 
+theorem gaussian_containConstants :
+    letI := exponentialDifferential k (2 * RatFunc.X)
+    ContainConstants (RatFunc k) (RatFunc (RatFunc k)) :=
+  polynomialExp_containConstants k _ (p := 2 * X) (by simp) (by simp [← one_add_one_eq_two])
+
+theorem exp_x_containConstants :
+    letI := exponentialDifferential k 1
+    ContainConstants (RatFunc k) (RatFunc (RatFunc k)) :=
+  polynomialExp_containConstants k 1 (p := 1) one_ne_zero (map_one _)
+
+/-- The concrete Gaussian field itself is an elementary extension of the rational
+function field, with exponent `x²`. -/
+theorem exp_x_sq_elementary :
+    letI := exponentialDifferential k (2 * RatFunc.X)
+    IsElementaryExtension (RatFunc k) (RatFunc (RatFunc k)) := by
+  let s := 2 * (RatFunc.X : RatFunc k)
+  let := exponentialDifferential k s
+  let := ratDifferential_algebra (affine 0 s)
+  have : ContainConstants (RatFunc k) (RatFunc (RatFunc k)) :=
+    gaussian_containConstants k
+  apply IsElementaryExtension.single (.exponential (AlgEquiv.refl : RatFunc (RatFunc k) ≃ₐ[RatFunc k] RatFunc (RatFunc k)) (RatFunc.X ^ 2) ?_)
+  change (RatFunc.X : RatFunc (RatFunc k))′ = RatFunc.C ((RatFunc.X : RatFunc k) ^ 2)′ * RatFunc.X
+  simpa [s, Derivation.leibniz_pow, ordinary_X, smul_eq_mul, nsmul_eq_mul] using exponential_X k s
+
+#assert_trust kernel exp_x_sq_elementary
+
+/-- The concrete exponential-integral field is a transcendental exponential step
+with exponent `x`. -/
+theorem exp_x_elementary :
+    letI := exponentialDifferential k 1
+    IsElementaryExtension (RatFunc k) (RatFunc (RatFunc k)) := by
+  let := exponentialDifferential k 1
+  let := ratDifferential_algebra (affine 0 (1 : RatFunc k))
+  have : ContainConstants (RatFunc k) (RatFunc (RatFunc k)) :=
+    exp_x_containConstants k
+  apply IsElementaryExtension.single (.exponential (AlgEquiv.refl : RatFunc (RatFunc k) ≃ₐ[RatFunc k] RatFunc (RatFunc k)) RatFunc.X ?_)
+  change (RatFunc.X : RatFunc (RatFunc k))′ = RatFunc.C (RatFunc.X : RatFunc k)′ * RatFunc.X
+  rw [ordinary_X]
+  exact exponential_X k 1
+
+#assert_trust kernel exp_x_elementary
+
 /-- No elementary differential tower preserving constants over `k(x, exp(x²))`
 contains a primitive of `exp(x²)`. -/
 theorem exp_x_sq_no_elementary_antiderivative :
@@ -67,7 +109,7 @@ theorem exp_x_sq_no_elementary_antiderivative :
   let := exponentialDifferential k s
   let := ratDifferential_algebra (affine 0 s)
   have : ContainConstants (RatFunc k) (RatFunc (RatFunc k)) :=
-    polynomialExp_containConstants k s (p := 2 * X) (by simp) (by simp [s, ← one_add_one_eq_two])
+    gaussian_containConstants k
   intro K _ _ _ ht
   simpa using no_elementary_of_risch (a := 1) (exponential_X k s) risch_exp_x_sq_unsolvable ht
 
@@ -84,7 +126,7 @@ theorem exp_x_div_x_no_elementary_antiderivative :
   let := exponentialDifferential k 1
   let := ratDifferential_algebra (affine 0 (1 : RatFunc k))
   have : ContainConstants (RatFunc k) (RatFunc (RatFunc k)) :=
-    polynomialExp_containConstants k 1 (p := 1) one_ne_zero (map_one _)
+    exp_x_containConstants k
   intro K _ _ _ ht
   have h : ¬ ∃ y : RatFunc k, y′ + 1 * y = RatFunc.X⁻¹ := by
     simpa using (risch_exp_x_div_x_unsolvable (k := k))
