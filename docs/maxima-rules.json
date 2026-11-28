@@ -1,0 +1,4123 @@
+{
+ "maxima": "5.50.0",
+ "source_sha256": {
+  "simp.lisp": "45e8fbce1ca2ac48ec6b42bfd4f148fe8d55888164c0ed461e5c0300862d28c9",
+  "rpart.lisp": "69bd7b86ba1ff17435e9c9b143b9ae7884247b9c30a862ba7f6e19d57ab79c0e"
+ },
+ "conds": [
+  {
+   "region": "log",
+   "file": "simp.lisp",
+   "cond_line": 1189,
+   "clauses": [
+    1189,
+    1190,
+    1196,
+    1198,
+    1200,
+    1201,
+    1224,
+    1231,
+    1237,
+    1242,
+    1246,
+    1247
+   ],
+   "leaf_clauses": [
+    1189,
+    1190,
+    1196,
+    1198,
+    1200,
+    1231,
+    1237,
+    1242,
+    1246,
+    1247
+   ]
+  },
+  {
+   "region": "log",
+   "file": "simp.lisp",
+   "cond_line": 1202,
+   "clauses": [
+    1202,
+    1209,
+    1216,
+    1223
+   ],
+   "leaf_clauses": [
+    1202,
+    1209,
+    1216,
+    1223
+   ]
+  },
+  {
+   "region": "log",
+   "file": "simp.lisp",
+   "cond_line": 1226,
+   "clauses": [
+    1226,
+    1228,
+    1230
+   ],
+   "leaf_clauses": [
+    1226,
+    1228,
+    1230
+   ]
+  },
+  {
+   "region": "power.cont",
+   "file": "simp.lisp",
+   "cond_line": 2027,
+   "clauses": [
+    2027,
+    2030,
+    2039,
+    2044,
+    2047,
+    2048,
+    2055,
+    2087,
+    2092,
+    2097,
+    2099,
+    2102,
+    2104,
+    2107,
+    2116,
+    2117,
+    2123,
+    2138,
+    2151,
+    2156,
+    2157,
+    2158,
+    2166,
+    2177
+   ],
+   "leaf_clauses": [
+    2027,
+    2030,
+    2039,
+    2044,
+    2047,
+    2048,
+    2055,
+    2087,
+    2092,
+    2097,
+    2099,
+    2102,
+    2104,
+    2107,
+    2116,
+    2117,
+    2123,
+    2138,
+    2151,
+    2156,
+    2157,
+    2158,
+    2166,
+    2177
+   ]
+  },
+  {
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "cond_line": 2191,
+   "clauses": [
+    2191,
+    2192,
+    2195,
+    2196,
+    2199,
+    2211
+   ],
+   "leaf_clauses": [
+    2191,
+    2192,
+    2195,
+    2196,
+    2199,
+    2211
+   ]
+  },
+  {
+   "region": "power.opp-loop",
+   "file": "simp.lisp",
+   "cond_line": 2232,
+   "clauses": [
+    2232,
+    2235
+   ],
+   "leaf_clauses": [
+    2232,
+    2235
+   ]
+  },
+  {
+   "region": "power.opp-loop",
+   "file": "simp.lisp",
+   "cond_line": 2236,
+   "clauses": [
+    2236,
+    2237,
+    2238,
+    2240
+   ],
+   "leaf_clauses": [
+    2236,
+    2237,
+    2238,
+    2240
+   ]
+  },
+  {
+   "region": "power.start",
+   "file": "simp.lisp",
+   "cond_line": 2248,
+   "clauses": [
+    2248,
+    2250,
+    2252,
+    2254,
+    2256
+   ],
+   "leaf_clauses": [
+    2248,
+    2250,
+    2252,
+    2254,
+    2256
+   ]
+  },
+  {
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "cond_line": 2349,
+   "clauses": [
+    2349,
+    2381,
+    2389,
+    2395
+   ],
+   "leaf_clauses": [
+    2381,
+    2389,
+    2395
+   ]
+  },
+  {
+   "region": "rpart.carg",
+   "file": "rpart.lisp",
+   "cond_line": 130,
+   "clauses": [
+    130,
+    132,
+    134,
+    136,
+    138,
+    140
+   ],
+   "leaf_clauses": [
+    130,
+    132,
+    134,
+    136,
+    138,
+    140
+   ]
+  },
+  {
+   "region": "rpart.cabs",
+   "file": "rpart.lisp",
+   "cond_line": 110,
+   "clauses": [
+    110,
+    112,
+    114,
+    116,
+    118
+   ],
+   "leaf_clauses": [
+    110,
+    112,
+    114,
+    116,
+    118
+   ]
+  },
+  {
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "cond_line": 673,
+   "clauses": [
+    673,
+    694,
+    700,
+    703,
+    712,
+    735,
+    751,
+    752,
+    754
+   ],
+   "leaf_clauses": [
+    694,
+    700,
+    703,
+    735,
+    751,
+    752,
+    754
+   ]
+  },
+  {
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "cond_line": 674,
+   "clauses": [
+    674,
+    676,
+    678,
+    679,
+    680,
+    683,
+    684
+   ],
+   "leaf_clauses": [
+    674,
+    676,
+    678,
+    679,
+    680,
+    683,
+    684
+   ]
+  },
+  {
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "cond_line": 689,
+   "clauses": [
+    689,
+    690,
+    691,
+    693
+   ],
+   "leaf_clauses": [
+    689,
+    690,
+    691,
+    693
+   ]
+  },
+  {
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "cond_line": 717,
+   "clauses": [
+    717,
+    724
+   ],
+   "leaf_clauses": [
+    717,
+    724
+   ]
+  },
+  {
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "or_line": 2349,
+   "disjunct_lines": [
+    2349,
+    2351,
+    2352,
+    2360,
+    2363,
+    2373,
+    2375
+   ],
+   "leaf_clauses": [
+    2349,
+    2351,
+    2352,
+    2360,
+    2363,
+    2373,
+    2375
+   ]
+  }
+ ],
+ "coverage": {
+  "log": {
+   "leaf_clauses": 17,
+   "covered": 17,
+   "not_covered": 0
+  },
+  "power.cont": {
+   "leaf_clauses": 24,
+   "covered": 2,
+   "not_covered": 22
+  },
+  "power.e1": {
+   "leaf_clauses": 10,
+   "covered": 10,
+   "not_covered": 0
+  },
+  "power.opp": {
+   "leaf_clauses": 6,
+   "covered": 6,
+   "not_covered": 0
+  },
+  "power.opp-loop": {
+   "leaf_clauses": 6,
+   "covered": 6,
+   "not_covered": 0
+  },
+  "power.start": {
+   "leaf_clauses": 5,
+   "covered": 5,
+   "not_covered": 0
+  },
+  "rpart.absarg": {
+   "leaf_clauses": 20,
+   "covered": 20,
+   "not_covered": 0
+  },
+  "rpart.cabs": {
+   "leaf_clauses": 6,
+   "covered": 6,
+   "not_covered": 0
+  },
+  "rpart.carg": {
+   "leaf_clauses": 6,
+   "covered": 6,
+   "not_covered": 0
+  },
+  "rpart.risplit-log": {
+   "leaf_clauses": 1,
+   "covered": 1,
+   "not_covered": 0
+  }
+ },
+ "counts": {
+  "log": {
+   "rows": 23,
+   "rewrite": 16,
+   "other": 7,
+   "P": {
+    "Sound": 9,
+    "Conditional": 7
+   },
+   "D": {
+    "Sound": 9,
+    "Documented": 4,
+    "Conditional (against manual)": 3
+   },
+   "R": {
+    "Sound": 7,
+    "Conditional": 7,
+    "Sound / Conditional": 2
+   }
+  },
+  "power": {
+   "rows": 33,
+   "rewrite": 25,
+   "other": 8,
+   "P": {
+    "Sound / Conditional": 5,
+    "Sound": 13,
+    "Conditional": 7
+   },
+   "D": {
+    "Sound": 13,
+    "Conditional (manual silent)": 8,
+    "Documented": 4
+   },
+   "R": {
+    "Sound": 15,
+    "Sound / Conditional": 5,
+    "Conditional": 5
+   }
+  },
+  "rpart": {
+   "rows": 29,
+   "rewrite": 20,
+   "other": 9,
+   "P": {
+    "Sound": 18,
+    "Sound / Conditional": 1,
+    "Conditional": 1
+   },
+   "D": {
+    "Sound": 18,
+    "Conditional (against manual)": 2
+   },
+   "R": {
+    "Sound": 17,
+    "Sound / Conditional": 2,
+    "Conditional": 1
+   }
+  },
+  "total": {
+   "rows": 85,
+   "rewrite": 61,
+   "other": 24,
+   "P": {
+    "Sound": 40,
+    "Conditional": 15,
+    "Sound / Conditional": 6
+   },
+   "D": {
+    "Sound": 40,
+    "Documented": 8,
+    "Conditional (against manual)": 5,
+    "Conditional (manual silent)": 8
+   },
+   "R": {
+    "Sound": 39,
+    "Conditional": 13,
+    "Sound / Conditional": 9
+   }
+  }
+ },
+ "replays_verified": 145,
+ "manual_quotes_verified": 15,
+ "theorems_cited": 79,
+ "manual_quotes": {
+  "logexpand": [
+   "If `true`, that is the default value, causes `log(a^b)` to become `b*log(a)`.",
+   "If it is set to `all`, `log(a*b)` will also simplify to `log(a)+log(b)`.",
+   "(`log(1/b)`, for integer `b`, always simplifies.)",
+   "If it is set to `false`, all of these simplifications will be turned off."
+  ],
+  "radexpand": [
+   "When `radexpand` is `all`, causes nth roots of factors of a product which are powers of n to be pulled outside of the radical.",
+   "If `radexpand` is `all` or `assume (x > 0)` has been executed, `sqrt(x^2)` simplifies to `x`.",
+   "If `radexpand` is `true` and `domain` is `real` (its default), `sqrt(x^2)` simplifies to `abs(x)`.",
+   "If `radexpand` is `false`, or `radexpand` is `true` and `domain` is `complex`, `sqrt(x^2)` is not simplified.",
+   "Note that `domain` only matters when `radexpand` is `true`."
+  ],
+  "domain": [
+   "When `domain` is set to `complex`, `sqrt (x^2)` will remain `sqrt (x^2)` instead of returning `abs(x)`."
+  ],
+  "lognegint": [
+   "If `true` implements the rule `log(-n) -> log(n)+%i*%pi` for `n` a positive integer."
+  ],
+  "m1pbranch": [
+   "`m1pbranch` is the principal branch for `-1` to a power."
+  ],
+  "ratsimpexpons": [
+   "When `ratsimpexpons` is `true`, `ratsimp` is applied to the exponents of expressions during simplification."
+  ],
+  "carg": [
+   "The complex argument is an angle `theta` in `(-%pi, %pi]` such that `r exp (theta %i) = <z>` where `r` is the magnitude of <z>."
+  ],
+  "polarform": [
+   "Returns an expression `r %e^(%i theta)` equivalent to <expr>, such that `r` and `theta` are purely real."
+  ]
+ },
+ "not_covered": {
+  "power.cont": {
+   "2027": "CRE exponent: convert and retry",
+   "2030": "CRE base: rational-function arithmetic",
+   "2039": "matrix or list operand",
+   "2044": "symbol base: fast path to the numeric/constant block `atgr`",
+   "2047": "exponent 1",
+   "2048": "exponent 0 or base 1",
+   "2055": "base 0 (error and `0^a` handling)",
+   "2087": "two numbers, one of them a float: `exptrl`",
+   "2092": "numeric square root",
+   "2097": "base `%i`: `%itopot`",
+   "2099": "negative number to a declared-even power",
+   "2102": "negative number to a declared-odd power",
+   "2104": "(-1)^(-n), integer n",
+   "2107": "(-1)^(odd*n)",
+   "2116": "atomic base: block `atgr`",
+   "2138": "signum(x)^n",
+   "2151": "equation base",
+   "2156": "symbol exponent: dispatch to `opp`",
+   "2157": "power base: dispatch to `e1`",
+   "2158": "sum to an integer power (`sumexpand`)",
+   "2166": "exponent -1: reciprocal bookkeeping",
+   "2177": "fixnum exponent: expansion and `tms`"
+  }
+ },
+ "rules": [
+  {
+   "id": "L01",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1189,
+    1189
+   ],
+   "clause_lines": [
+    1189
+   ],
+   "kind": "rewrite",
+   "pattern": "log(1)",
+   "guard": "none",
+   "rhs": "0",
+   "anchors": [
+    "\\(\\(onep1 y\\) \\(addk -1 y\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "log(1)",
+     "0"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "log_one_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L02",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1190,
+    1194
+   ],
+   "clause_lines": [
+    1190
+   ],
+   "kind": "error",
+   "pattern": "log(0)",
+   "guard": "none",
+   "rhs": "error `log: encountered log(0).`",
+   "anchors": [
+    "\\(\\(zerop1 y\\)",
+    "encountered log\\(0\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "errcatch(log(0))",
+     "[]"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L03",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1196,
+    1196
+   ],
+   "clause_lines": [
+    1196
+   ],
+   "kind": "numeric",
+   "pattern": "log(<float>)",
+   "guard": "none",
+   "rhs": "float value",
+   "anchors": [
+    "\\(\\(flonum-eval \\(mop form\\) y\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "log(2.0)",
+     "0.6931471805599453"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L04",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1198,
+    1199
+   ],
+   "clause_lines": [
+    1198
+   ],
+   "kind": "numeric",
+   "pattern": "log(<bigfloat>)",
+   "guard": "none",
+   "rhs": "bigfloat value",
+   "anchors": [
+    "big-float-eval \\(mop form\\) y"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L05",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1200,
+    1200
+   ],
+   "clause_lines": [
+    1200
+   ],
+   "kind": "rewrite",
+   "pattern": "log(%e)",
+   "guard": "none",
+   "rhs": "1",
+   "anchors": [
+    "\\(\\(eq y '\\$%e\\) 1\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "log(%e)",
+     "1"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "log_e_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L06a",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1202,
+    1208
+   ],
+   "clause_lines": [
+    1202
+   ],
+   "kind": "rewrite",
+   "pattern": "log(x^a)",
+   "guard": "`logexpand # false` and `domain = real`",
+   "rhs": "a*log(x)",
+   "anchors": [
+    "\\(and \\$logexpand \\(eq \\$domain '\\$real\\)\\)",
+    "\\(mul \\(caddr y\\) \\(take '\\(%log\\) \\(cadr y\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "log(x^a)",
+     "a*log(x)"
+    ],
+    [
+     "",
+     "log(x^2)",
+     "2*log(x)"
+    ],
+    [
+     "declare(z,complex)",
+     "log(z^2)",
+     "2*log(z)"
+    ],
+    [
+     "logexpand:false",
+     "log(x^a)",
+     "log(x^a)"
+    ],
+    [
+     "domain:complex",
+     "log(x^a)",
+     "log(x^a)"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Documented",
+    "R": "Conditional"
+   },
+   "locus": "P: `-%pi < imagpart(a*log(x)) <= %pi`. R: `x > 0`, or `x < 0` and `-1 < a <= 1`",
+   "patch": "fire only on the third disjunct (`csign(x) = pos`, `a` real); for a real `x` of unknown sign require `-1 < a <= 1`",
+   "theorems": [
+    "log_cpow_iff",
+    "log_cpow_neg_real_iff",
+    "log_rpow_pos_rule",
+    "log_sq_neg_two_witness"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L06b",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1202,
+    1208
+   ],
+   "clause_lines": [
+    1202
+   ],
+   "kind": "rewrite",
+   "pattern": "log(x^a)",
+   "guard": "`logexpand` is `all` or `super` (any `domain`)",
+   "rhs": "a*log(x)",
+   "anchors": [
+    "\\(member \\$logexpand '\\(\\$all \\$super\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:all, domain:complex",
+     "log(x^a)",
+     "a*log(x)"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Documented",
+    "R": "Conditional"
+   },
+   "locus": "P: `-%pi < imagpart(a*log(x)) <= %pi`. R: `x > 0`, or `x < 0` and `-1 < a <= 1`",
+   "patch": "fire only on the third disjunct (`csign(x) = pos`, `a` real); for a real `x` of unknown sign require `-1 < a <= 1`",
+   "theorems": [
+    "log_cpow_iff",
+    "log_cpow_neg_real_iff",
+    "log_rpow_pos_rule",
+    "log_sq_neg_two_witness"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L06c",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1202,
+    1208
+   ],
+   "clause_lines": [
+    1202
+   ],
+   "kind": "rewrite",
+   "pattern": "log(x^a)",
+   "guard": "`csign(x) = pos` and `csign(a)` not `complex`/`imaginary` (no flag)",
+   "rhs": "a*log(x)",
+   "anchors": [
+    "\\(eq \\(\\$csign \\(cadr y\\)\\) '\\$pos\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false, domain:complex, assume(q>0)",
+     "log(q^a)",
+     "a*log(q)"
+    ],
+    [
+     "logexpand:false, domain:complex, assume(q>0), declare(z,complex)",
+     "log(q^z)",
+     "log(q^z)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `x > 0`, real `a`",
+   "patch": "keep",
+   "theorems": [
+    "log_rpow_pos_rule"
+   ],
+   "finding": "",
+   "note": "fires under `logexpand:false`"
+  },
+  {
+   "id": "L07a",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1209,
+    1215
+   ],
+   "clause_lines": [
+    1209
+   ],
+   "kind": "rewrite",
+   "pattern": "log(z^(1/n)), literal n >= 2",
+   "guard": "none (no flag, no sign query)",
+   "rhs": "log(z)/n",
+   "anchors": [
+    "\\(maxima-integerp \\(inv \\(caddr y\\)\\)\\)",
+    "\\(eql -1 \\(cadr \\(caddr y\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false, domain:complex",
+     "log(x^(1/3))",
+     "log(x)/3"
+    ],
+    [
+     "logexpand:false, domain:complex, declare(z,complex)",
+     "log(sqrt(z))",
+     "log(z)/2"
+    ],
+    [
+     "logexpand:false",
+     "[log((-8)^(1/3)), subst(x=-8, log(x^(1/3)))]",
+     "[log(-2),log(-8)/3]"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound / Conditional"
+   },
+   "locus": "P: all `z # 0`. R, `domain:real`, odd `n` (real odd root): `x > 0`",
+   "patch": "under `domain:real` with odd `n`, require `csign(z) = pos`",
+   "theorems": [
+    "log_cpow_inv_nat_rule",
+    "log_realOddRoot_iff",
+    "log_realOddRoot_neg_eight_witness"
+   ],
+   "finding": "F12 clause",
+   "note": "fires under `logexpand:false`; R is Sound for even `n`"
+  },
+  {
+   "id": "L07b",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1209,
+    1215
+   ],
+   "clause_lines": [
+    1209
+   ],
+   "kind": "rewrite",
+   "pattern": "log(z^(-1/n)), literal n >= 2",
+   "guard": "none",
+   "rhs": "-log(z)/n",
+   "anchors": [
+    "\\(maxima-integerp \\(inv \\(caddr y\\)\\)\\)",
+    "\\(eql -1 \\(cadr \\(caddr y\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false, domain:complex",
+     "log(x^(-1/2))",
+     "-(log(x)/2)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound / Conditional"
+   },
+   "locus": "P: all `z # 0`. R, `domain:real`, odd `n`: `x > 0`",
+   "patch": "as L07a",
+   "theorems": [
+    "log_cpow_neg_inv_nat_rule",
+    "log_realOddRoot_iff"
+   ],
+   "finding": "F12 clause",
+   "note": "fires under `logexpand:false`"
+  },
+  {
+   "id": "L07c",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1209,
+    1215
+   ],
+   "clause_lines": [
+    1209
+   ],
+   "kind": "rewrite",
+   "pattern": "log(1/z)",
+   "guard": "none",
+   "rhs": "-log(z)",
+   "anchors": [
+    "\\(maxima-integerp \\(inv \\(caddr y\\)\\)\\)",
+    "\\(eql -1 \\(cadr \\(caddr y\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false, domain:complex, declare(z,complex)",
+     "log(1/z)",
+     "-log(z)"
+    ],
+    [
+     "logexpand:false, domain:complex, assume(x<0)",
+     "log(1/x)+log(x)",
+     "0"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (against manual)",
+    "R": "Conditional"
+   },
+   "locus": "P: `carg(z) # %pi`. R: `x > 0`",
+   "patch": "exclude exponent `-1` unless `csign(z)` is `pos` or `z` is known non-real",
+   "theorems": [
+    "Loci.f12_log_inv_locus",
+    "log_inv_real_iff",
+    "log_cpow_inv_int_iff"
+   ],
+   "finding": "F12",
+   "note": ""
+  },
+  {
+   "id": "L07d",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1209,
+    1215
+   ],
+   "clause_lines": [
+    1209
+   ],
+   "kind": "rewrite",
+   "pattern": "log(z^(1/k)), k declared integer",
+   "guard": "`maxima-integerp(1/exponent)`",
+   "rhs": "log(z)/k",
+   "anchors": [
+    "\\(maxima-integerp \\(inv \\(caddr y\\)\\)\\)",
+    "\\(eql -1 \\(cadr \\(caddr y\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false, declare(k,integer)",
+     "log(x^(1/k))",
+     "log(x)/k"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (against manual)",
+    "R": "Conditional"
+   },
+   "locus": "`k # -1` or `carg(z) # %pi` (for `k # 0`)",
+   "patch": "as L07c: exclude `k = -1`",
+   "theorems": [
+    "log_cpow_inv_int_iff"
+   ],
+   "finding": "F12 clause",
+   "note": ""
+  },
+  {
+   "id": "L08a",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1216,
+    1222
+   ],
+   "clause_lines": [
+    1216
+   ],
+   "kind": "rewrite",
+   "pattern": "log(%e^x)",
+   "guard": "`csign(x)` not `complex`/`imaginary`",
+   "rhs": "x",
+   "anchors": [
+    "\\(eq \\(cadr y\\) '\\$%e\\)",
+    "\\(\\$csign \\(mul '\\$%i \\(caddr y\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false, domain:complex",
+     "log(%e^x)",
+     "x"
+    ],
+    [
+     "logexpand:false, domain:complex, declare(z,complex)",
+     "log(%e^z)",
+     "log(%e^z)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all real `x`",
+   "patch": "keep",
+   "theorems": [
+    "log_exp_real_rule",
+    "log_exp_iff"
+   ],
+   "finding": "",
+   "note": "fires under `logexpand:false`"
+  },
+  {
+   "id": "L08b",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1216,
+    1222
+   ],
+   "clause_lines": [
+    1216
+   ],
+   "kind": "rewrite",
+   "pattern": "log(%e^(%i*y))",
+   "guard": "`csign(%i*x)` not `complex`/`imaginary` (the exponent is imaginary)",
+   "rhs": "%i*y",
+   "anchors": [
+    "\\(eq \\(cadr y\\) '\\$%e\\)",
+    "\\(\\$csign \\(mul '\\$%i \\(caddr y\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false, domain:complex",
+     "log(%e^(%i*x))",
+     "%i*x"
+    ],
+    [
+     "logexpand:false, domain:complex",
+     "log(exp(4*%i))",
+     "4*%i"
+    ],
+    [
+     "logexpand:false, domain:complex",
+     "carg(exp(4*%i))",
+     "4-2*%pi"
+    ],
+    [
+     "logexpand:false, domain:complex, declare(w,imaginary)",
+     "log(%e^w)",
+     "w"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (against manual)",
+    "R": "Conditional"
+   },
+   "locus": "`-%pi < y <= %pi`",
+   "patch": "delete the second disjunct (1219-1220), or return `%i*(y - 2*%pi*ceiling((y-%pi)/(2*%pi)))`, which is what `carg` computes",
+   "theorems": [
+    "log_exp_I_mul_iff",
+    "log_exp_four_I_witness",
+    "log_exp_four_I_value"
+   ],
+   "finding": "NEW (N1)",
+   "note": ""
+  },
+  {
+   "id": "L09",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1223,
+    1223
+   ],
+   "clause_lines": [
+    1223
+   ],
+   "kind": "noop",
+   "pattern": "log(z^a), otherwise",
+   "guard": "-",
+   "rhs": "unchanged",
+   "anchors": [
+    "\\(t \\(give-up\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false, domain:complex",
+     "log(x^(2/3))",
+     "log(x^(2/3))"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L10",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1226,
+    1227
+   ],
+   "clause_lines": [
+    1226
+   ],
+   "kind": "rewrite",
+   "pattern": "log(1/d), integer d >= 2",
+   "guard": "none",
+   "rhs": "-log(d)",
+   "anchors": [
+    "\\(\\(eql \\(cadr y\\) 1\\)",
+    "\\(mul -1 \\(take '\\(%log\\) \\(caddr y\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:false",
+     "log(1/3)",
+     "-log(3)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "log_inv_nat_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L11",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1228,
+    1229
+   ],
+   "clause_lines": [
+    1228
+   ],
+   "kind": "rewrite",
+   "pattern": "log(n/d)",
+   "guard": "`logexpand = super`",
+   "rhs": "log(n)-log(d)",
+   "anchors": [
+    "\\(\\(eq \\$logexpand '\\$super\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:super",
+     "log(-2/3)",
+     "log(-2)-log(3)"
+    ],
+    [
+     "logexpand:all",
+     "log(2/3)",
+     "log(2/3)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all (`d > 0`)",
+   "patch": "keep",
+   "theorems": [
+    "log_rat_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L12",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1230,
+    1230
+   ],
+   "clause_lines": [
+    1230
+   ],
+   "kind": "noop",
+   "pattern": "log(n/d), otherwise",
+   "guard": "-",
+   "rhs": "unchanged",
+   "anchors": [
+    "\\(t \\(give-up\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "log(2/3)",
+     "log(2/3)"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L13",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1231,
+    1236
+   ],
+   "clause_lines": [
+    1231
+   ],
+   "kind": "rewrite",
+   "pattern": "log(x*y)",
+   "guard": "`logexpand` is `all` or `super`",
+   "rhs": "log(x)+log(y)",
+   "anchors": [
+    "\\(mtimesp y\\)",
+    "\\(return \\(addn b t\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:all",
+     "log(x*y)",
+     "log(y)+log(x)"
+    ],
+    [
+     "logexpand:all",
+     "log(-x)",
+     "log(x)+log(-1)"
+    ],
+    [
+     "",
+     "log(x*y)",
+     "log(x*y)"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Documented",
+    "R": "Conditional"
+   },
+   "locus": "P: `-%pi < carg(x)+carg(y) <= %pi`. R: `x > 0` or `y > 0`",
+   "patch": "pull out only factors with `csign = pos`",
+   "theorems": [
+    "log_mul_rule_iff",
+    "log_mul_real_iff",
+    "log_mul_neg_witness"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L14",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1237,
+    1241
+   ],
+   "clause_lines": [
+    1237
+   ],
+   "kind": "rewrite",
+   "pattern": "log(product(f(i), i, a, b))",
+   "guard": "`logexpand` is `all` or `super`",
+   "rhs": "sum(log(f(i)), i, a, b)",
+   "anchors": [
+    "'\\(%product \\$product\\)",
+    "\\(\\(%log\\) ,\\(cadr y\\)\\)"
+   ],
+   "replay": [
+    [
+     "logexpand:all",
+     "log('product(f(i),i,1,m))",
+     "'sum(log(f(i)),i,1,m)"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Documented",
+    "R": "Conditional"
+   },
+   "locus": "`-%pi < sum(carg(f(i))) <= %pi`",
+   "patch": "as L13",
+   "theorems": [
+    "log_prod_iff"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L15",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1242,
+    1245
+   ],
+   "clause_lines": [
+    1242
+   ],
+   "kind": "rewrite",
+   "pattern": "log(-n), n a positive integer",
+   "guard": "`lognegint`",
+   "rhs": "log(n)+%i*%pi",
+   "anchors": [
+    "\\(and \\$lognegint",
+    "\\(mul '\\$%i '\\$%pi\\)"
+   ],
+   "replay": [
+    [
+     "lognegint:true",
+     "log(-3)",
+     "log(3)+%i*%pi"
+    ],
+    [
+     "",
+     "log(-3)",
+     "log(-3)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "log_neg_pos_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L16",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1246,
+    1246
+   ],
+   "clause_lines": [
+    1246
+   ],
+   "kind": "numeric",
+   "pattern": "log(<taylor series>)",
+   "guard": "none",
+   "rhs": "taylor series",
+   "anchors": [
+    "\\(\\(taylorize \\(mop form\\) \\(second form\\)\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "L17",
+   "region": "log",
+   "file": "simp.lisp",
+   "lines": [
+    1247,
+    1247
+   ],
+   "clause_lines": [
+    1247
+   ],
+   "kind": "noop",
+   "pattern": "otherwise",
+   "guard": "-",
+   "rhs": "unchanged",
+   "anchors": [
+    "\\(t \\(give-up\\)\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "log(x)",
+     "log(x)"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "A01a",
+   "region": "power.cont",
+   "file": "simp.lisp",
+   "lines": [
+    2117,
+    2122
+   ],
+   "clause_lines": [
+    2117
+   ],
+   "kind": "rewrite",
+   "pattern": "abs(x)^n, n even integer, even-numerator rational, or declared even",
+   "guard": "`domain = real` and `csign(x)` not `complex`/`imaginary`",
+   "rhs": "x^n",
+   "anchors": [
+    "\\(eq \\(caar gr\\) 'mabs\\)",
+    "apparently-real-to-judge-by-\\$csign-p \\(cadr gr\\)",
+    "\\(or \\(evnump pot\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "abs(x)^2",
+     "x^2"
+    ],
+    [
+     "",
+     "abs(x)^(2/3)",
+     "x^(2/3)"
+    ],
+    [
+     "declare(z,complex)",
+     "abs(z)^2",
+     "abs(z)^2"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound / Conditional",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "R: all real `x` (for `n = p/q` the power is the real odd root). P, `n = 2/3` read as a principal power: `x >= 0`",
+   "patch": "keep",
+   "theorems": [
+    "abs_pow_even_rule",
+    "abs_realOddPow_two_thirds_rule",
+    "abs_cpow_two_thirds_iff"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "A01b",
+   "region": "power.cont",
+   "file": "simp.lisp",
+   "lines": [
+    2117,
+    2122
+   ],
+   "clause_lines": [
+    2117
+   ],
+   "kind": "rewrite",
+   "pattern": "abs(x)^n, n as in A01a",
+   "guard": "`domain = complex` and `csign(x)` real",
+   "rhs": "x^n",
+   "anchors": [
+    "\\(eq \\(caar gr\\) 'mabs\\)",
+    "apparently-real-to-judge-by-\\$csign-p \\(cadr gr\\)"
+   ],
+   "replay": [
+    [
+     "domain:complex",
+     "abs(x)^2",
+     "x^2"
+    ],
+    [
+     "domain:complex",
+     "abs(x)^(2/3)",
+     "x^(2/3)"
+    ],
+    [
+     "domain:complex",
+     "[abs(-8)^(2/3), subst(x=-8, abs(x)^(2/3))]",
+     "[4,4*(-1)^(2/3)]"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound / Conditional",
+    "D": "Conditional (manual silent)",
+    "R": "Sound / Conditional"
+   },
+   "locus": "integer `n`: all real `x`. `n = 2/3` (principal power): `x >= 0`",
+   "patch": "under `domain:complex` require an integer exponent",
+   "theorems": [
+    "abs_pow_even_rule",
+    "abs_cpow_two_thirds_iff",
+    "abs_cpow_two_thirds_neg_eight_witness"
+   ],
+   "finding": "F25 (simp.lisp half)",
+   "note": ""
+  },
+  {
+   "id": "A02",
+   "region": "power.cont",
+   "file": "simp.lisp",
+   "lines": [
+    2123,
+    2134
+   ],
+   "clause_lines": [
+    2123
+   ],
+   "kind": "rewrite",
+   "pattern": "abs(x)^(2n+1), n # -1",
+   "guard": "as A01a or A01b",
+   "rhs": "x^(2n)*abs(x)",
+   "anchors": [
+    "\\(eq \\(caar gr\\) 'mabs\\)",
+    "apparently-real-to-judge-by-\\$csign-p \\(cadr gr\\)",
+    "\\(oddp pot\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "abs(x)^3",
+     "x^2*abs(x)"
+    ],
+    [
+     "",
+     "abs(x)^(-3)",
+     "1/(x^2*abs(x))"
+    ],
+    [
+     "",
+     "abs(x)^(-1)",
+     "1/abs(x)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all real `x`",
+   "patch": "keep",
+   "theorems": [
+    "abs_pow_odd_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O01",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2191,
+    2191
+   ],
+   "clause_lines": [
+    2191
+   ],
+   "kind": "dispatch",
+   "pattern": "(z^a)^b",
+   "guard": "-",
+   "rhs": "go to block e1",
+   "anchors": [
+    "\\(cond \\(\\(eq \\(caar gr\\) 'mexpt\\) \\(go e1\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O02",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2192,
+    2194
+   ],
+   "clause_lines": [
+    2192
+   ],
+   "kind": "rewrite",
+   "pattern": "(n/d)^b, n/d a rational number",
+   "guard": "none",
+   "rhs": "n^b*d^(-b)",
+   "anchors": [
+    "\\(\\(eq \\(caar gr\\) 'rat\\)",
+    "\\(power \\(caddr gr\\) \\(mul2 -1 pot\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "(-2/3)^b",
+     "(-2)^b/3^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all (`d > 0`)",
+   "patch": "keep",
+   "theorems": [
+    "rat_cpow_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O03",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2195,
+    2195
+   ],
+   "clause_lines": [
+    2195
+   ],
+   "kind": "noop",
+   "pattern": "base not a product",
+   "guard": "-",
+   "rhs": "unchanged",
+   "anchors": [
+    "\\(\\(not \\(eq \\(caar gr\\) 'mtimes\\)\\) \\(go up\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O04a",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2196,
+    2198
+   ],
+   "clause_lines": [
+    2196
+   ],
+   "kind": "rewrite",
+   "pattern": "(x*y)^b",
+   "guard": "`radexpand = all`",
+   "rhs": "x^b*y^b",
+   "anchors": [
+    "\\(\\(or \\(eq \\$radexpand '\\$all\\) \\(and \\$radexpand \\(simplexpon pot\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "radexpand:all",
+     "(x*y)^b",
+     "x^b*y^b"
+    ],
+    [
+     "radexpand:all",
+     "sqrt(x*y)",
+     "sqrt(x)*sqrt(y)"
+    ],
+    [
+     "",
+     "(x*y)^b",
+     "(x*y)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Documented",
+    "R": "Conditional"
+   },
+   "locus": "P: `-%pi < carg(x)+carg(y) <= %pi` or `b` an integer. R: `x > 0` or `y > 0` or `b` an integer",
+   "patch": "none inside `radexpand:all`; the sign loop at 2212-2243 is the sound version",
+   "theorems": [
+    "mul_cpow_iff",
+    "mul_cpow_real_iff",
+    "mul_sqrt_neg_witness"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O04b",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2196,
+    2198
+   ],
+   "clause_lines": [
+    2196
+   ],
+   "kind": "rewrite",
+   "pattern": "(x*y)^n",
+   "guard": "`radexpand # false` and `n` an integer",
+   "rhs": "x^n*y^n",
+   "anchors": [
+    "\\(\\(or \\(eq \\$radexpand '\\$all\\) \\(and \\$radexpand \\(simplexpon pot\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "declare(k,integer)",
+     "(x*y)^k",
+     "x^k*y^k"
+    ],
+    [
+     "domain:complex, declare(z,complex)",
+     "(z*y)^3",
+     "y^3*z^3"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "mul_cpow_int_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O04c",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2196,
+    2198
+   ],
+   "clause_lines": [
+    2196
+   ],
+   "kind": "rewrite",
+   "pattern": "(x*y)^(p/q), q odd",
+   "guard": "`radexpand # false` and `domain = real`",
+   "rhs": "x^(p/q)*y^(p/q)",
+   "anchors": [
+    "\\(\\(or \\(eq \\$radexpand '\\$all\\) \\(and \\$radexpand \\(simplexpon pot\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "(x*y)^(1/3)",
+     "x^(1/3)*y^(1/3)"
+    ],
+    [
+     "domain:complex",
+     "(x*y)^(1/3)",
+     "(x*y)^(1/3)"
+    ],
+    [
+     "",
+     "(%i*x)^(1/3)",
+     "(-1)^(1/6)*x^(1/3)"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (manual silent)",
+    "R": "Sound"
+   },
+   "locus": "P: as O04a. R (real odd root, real factors): all",
+   "patch": "keep for real factors; a non-real factor such as `%i` has no real odd root",
+   "theorems": [
+    "mul_cpow_iff",
+    "mul_cpow_real_iff",
+    "mul_sqrt_neg_witness",
+    "realOddRoot_mul_rule"
+   ],
+   "finding": "",
+   "note": "R theorem is stated for exponent 1/3"
+  },
+  {
+   "id": "O05a",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2199,
+    2210
+   ],
+   "clause_lines": [
+    2199
+   ],
+   "kind": "rewrite",
+   "pattern": "(-1/x)^b",
+   "guard": "`domain = real`, `radexpand # false`, `csign(-1/x)` real, `csign(x) = neg`",
+   "rhs": "1/(-x)^b",
+   "anchors": [
+    "\\(equal -1 \\(\\$num gr\\)\\)",
+    "\\(and \\(eq \\$domain '\\$real\\) \\$radexpand\\)",
+    "\\(return \\(inv \\(power \\(neg w\\) pot\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "assume(n1<0)",
+     "(-1/n1)^b",
+     "1/(-n1)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `x < 0`",
+   "patch": "keep",
+   "theorems": [
+    "neg_inv_cpow_neg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O05b",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2199,
+    2210
+   ],
+   "clause_lines": [
+    2199
+   ],
+   "kind": "rewrite",
+   "pattern": "(-1/x)^b",
+   "guard": "as O05a but `csign(x)` not `neg`",
+   "rhs": "(-1)^b/x^b",
+   "anchors": [
+    "\\(equal -1 \\(\\$num gr\\)\\)",
+    "\\(and \\(eq \\$domain '\\$real\\) \\$radexpand\\)",
+    "\\(return \\(div \\(power -1 pot\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "(-1/x)^b",
+     "(-1)^b/x^b"
+    ],
+    [
+     "radexpand:false",
+     "(-1/x)^b",
+     "(-(1/x))^b"
+    ],
+    [
+     "declare(z,complex)",
+     "(-1/z)^b",
+     "(-(1/z))^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all real `x # 0`",
+   "patch": "keep",
+   "theorems": [
+    "neg_inv_cpow_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O06",
+   "region": "power.opp",
+   "file": "simp.lisp",
+   "lines": [
+    2211,
+    2211
+   ],
+   "clause_lines": [
+    2211
+   ],
+   "kind": "noop",
+   "pattern": "(x*y)^b otherwise",
+   "guard": "`domain = complex` or `radexpand = false`",
+   "rhs": "unchanged",
+   "anchors": [
+    "\\(\\(or \\(eq \\$domain '\\$complex\\) \\(not \\$radexpand\\)\\) \\(go up\\)\\)"
+   ],
+   "replay": [
+    [
+     "domain:complex, assume(q>0)",
+     "(q*x)^b",
+     "(q*x)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O07",
+   "region": "power.opp-loop",
+   "file": "simp.lisp",
+   "lines": [
+    2229,
+    2242
+   ],
+   "clause_lines": [
+    2235,
+    2240
+   ],
+   "kind": "rewrite",
+   "pattern": "(p*x)^b, `csign(p)` in `pos`, `pz`, `zero`",
+   "guard": "`domain = real` and `radexpand = true`",
+   "rhs": "p^b*x^b",
+   "anchors": [
+    "\\(setq z \\(\\$csign \\(car l\\)\\)\\)",
+    "\\(simplifya \\(list '\\(mexpt\\) w pot\\) t\\)"
+   ],
+   "replay": [
+    [
+     "assume(q>0)",
+     "(q*x)^b",
+     "q^b*x^b"
+    ],
+    [
+     "",
+     "(2*x)^b",
+     "2^b*x^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `p > 0`, complex `x`",
+   "patch": "keep",
+   "theorems": [
+    "pos_mul_cpow_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O08",
+   "region": "power.opp-loop",
+   "file": "simp.lisp",
+   "lines": [
+    2229,
+    2242
+   ],
+   "clause_lines": [
+    2232,
+    2240
+   ],
+   "kind": "rewrite",
+   "pattern": "(n*x)^b, `csign(n)` in `neg`, `nz`",
+   "guard": "as O07",
+   "rhs": "(-n)^b*(-x)^b",
+   "anchors": [
+    "\\(setq rad \\(cons -1 rad\\)\\)",
+    "\\(mult -1 \\(car l\\)\\)"
+   ],
+   "replay": [
+    [
+     "assume(n1<0)",
+     "(n1*x)^b",
+     "(-n1)^b*(-x)^b"
+    ],
+    [
+     "",
+     "(-2*x)^b",
+     "2^b*(-x)^b"
+    ],
+    [
+     "",
+     "sqrt(-x)",
+     "sqrt(-x)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `n < 0`, complex `x`",
+   "patch": "keep",
+   "theorems": [
+    "neg_mul_cpow_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O09",
+   "region": "power.opp-loop",
+   "file": "simp.lisp",
+   "lines": [
+    2235,
+    2239
+   ],
+   "clause_lines": [
+    2236,
+    2237,
+    2238
+   ],
+   "kind": "noop",
+   "pattern": "factor equal to 1, factor equal to the whole base, factor of unknown sign",
+   "guard": "-",
+   "rhs": "stays under the power",
+   "anchors": [
+    "\\(\\(onep1 w\\)\\)",
+    "\\(\\(alike1 w gr\\)",
+    "\\(\\(member z '\\(\\$pn \\$pnz\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O10",
+   "region": "power.start",
+   "file": "simp.lisp",
+   "lines": [
+    2248,
+    2249
+   ],
+   "clause_lines": [
+    2248
+   ],
+   "kind": "noop",
+   "pattern": "no factors left",
+   "guard": "-",
+   "rhs": "return",
+   "anchors": [
+    "\\(cond \\(\\(null \\(setq gr \\(cdr gr\\)\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O11",
+   "region": "power.start",
+   "file": "simp.lisp",
+   "lines": [
+    2250,
+    2251
+   ],
+   "clause_lines": [
+    2250
+   ],
+   "kind": "rewrite",
+   "pattern": "(x^c*y)^b, the factor x^c",
+   "guard": "the O04 guard that entered the block",
+   "rhs": "x^(c*b)",
+   "anchors": [
+    "\\(setq y \\(power \\(cadar gr\\) \\(mult \\(caddar gr\\) pot\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "radexpand:all",
+     "(x^c*y)^b",
+     "x^(b*c)*y^b"
+    ],
+    [
+     "declare(k,integer)",
+     "(x^c*y)^k",
+     "x^(c*k)*y^k"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound / Conditional",
+    "D": "Documented",
+    "R": "Sound / Conditional"
+   },
+   "locus": "integer `b`: all. Otherwise as E01 and E03",
+   "patch": "as E01",
+   "theorems": [
+    "cpow_cpow_int_rule",
+    "cube_cpow_real_iff",
+    "realOddRoot_cube_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O12",
+   "region": "power.start",
+   "file": "simp.lisp",
+   "lines": [
+    2252,
+    2253
+   ],
+   "clause_lines": [
+    2252
+   ],
+   "kind": "rewrite",
+   "pattern": "(%i*y)^b, the factor %i",
+   "guard": "the O04 guard",
+   "rhs": "(-1)^(b/2)",
+   "anchors": [
+    "\\(setq y \\(%itopot pot\\)\\)"
+   ],
+   "replay": [
+    [
+     "radexpand:all",
+     "(%i*x)^b",
+     "(-1)^(b/2)*x^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `b`",
+   "patch": "keep",
+   "theorems": [
+    "I_cpow_rule"
+   ],
+   "finding": "",
+   "note": "the split of `%i` from `x` is O04"
+  },
+  {
+   "id": "O13",
+   "region": "power.start",
+   "file": "simp.lisp",
+   "lines": [
+    2254,
+    2255
+   ],
+   "clause_lines": [
+    2254
+   ],
+   "kind": "dispatch",
+   "pattern": "numeric factor",
+   "guard": "-",
+   "rhs": "number^b, re-simplified",
+   "anchors": [
+    "\\(setq y \\(list '\\(mexpt\\) \\(car gr\\) pot\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "O14",
+   "region": "power.start",
+   "file": "simp.lisp",
+   "lines": [
+    2256,
+    2256
+   ],
+   "clause_lines": [
+    2256
+   ],
+   "kind": "dispatch",
+   "pattern": "any other factor",
+   "guard": "-",
+   "rhs": "factor^b; the rewrite is O04",
+   "anchors": [
+    "\\(t \\(setq y \\(list '\\(mexpt simp\\) \\(car gr\\) pot\\)\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "E01",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2349,
+    2349
+   ],
+   "clause_lines": [
+    2349
+   ],
+   "kind": "rewrite",
+   "pattern": "(z^a)^b",
+   "guard": "`radexpand = all`",
+   "rhs": "z^(a*b)",
+   "anchors": [
+    "\\(cond \\(\\(or \\(eq \\$radexpand '\\$all\\)"
+   ],
+   "replay": [
+    [
+     "radexpand:all",
+     "(x^a)^b",
+     "x^(a*b)"
+    ],
+    [
+     "radexpand:all",
+     "sqrt(x^2)",
+     "x"
+    ],
+    [
+     "",
+     "(x^a)^b",
+     "(x^a)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Documented",
+    "R": "Conditional"
+   },
+   "locus": "sufficient: `-%pi < imagpart(a*log(z)) <= %pi` (Mathlib `Complex.cpow_mul`). Exact for `sqrt(z^2) = z`: `realpart(z) > 0`, or `realpart(z) = 0` and `imagpart(z) >= 0`. Exact for `(x^3)^b`, real `x # 0`: `x > 0` or `b` an integer",
+   "patch": "none inside `radexpand:all`",
+   "theorems": [
+    "sqrt_sq_iff",
+    "cube_cpow_real_iff",
+    "cube_sqrt_neg_two_witness"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "E02",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2351,
+    2351
+   ],
+   "clause_lines": [
+    2351
+   ],
+   "kind": "rewrite",
+   "pattern": "(z^a)^n, n an integer",
+   "guard": "`simplexpon(b)`, integer case (no flag)",
+   "rhs": "z^(a*n)",
+   "anchors": [
+    "\\(simplexpon pot\\)"
+   ],
+   "replay": [
+    [
+     "declare(k,integer), domain:complex, radexpand:false",
+     "(x^a)^k",
+     "x^(a*k)"
+    ],
+    [
+     "",
+     "(x^a)^3",
+     "x^(3*a)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "cpow_cpow_int_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "E03",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2351,
+    2351
+   ],
+   "clause_lines": [
+    2351
+   ],
+   "kind": "rewrite",
+   "pattern": "(z^a)^(p/q), q odd",
+   "guard": "`simplexpon(b)`, rational case: `domain = real` (radexpand not consulted)",
+   "rhs": "z^(a*p/q)",
+   "anchors": [
+    "\\(simplexpon pot\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "(x^a)^(1/3)",
+     "x^(a/3)"
+    ],
+    [
+     "",
+     "(x^3)^(1/3)",
+     "x"
+    ],
+    [
+     "radexpand:false",
+     "(x^a)^(1/3)",
+     "x^(a/3)"
+    ],
+    [
+     "domain:complex",
+     "(x^a)^(1/3)",
+     "(x^a)^(1/3)"
+    ],
+    [
+     "",
+     "[((-4)^(3/2))^(1/3), subst(x=-4, (x^(3/2))^(1/3))]",
+     "[-(2*(-1)^(1/6)),2*%i]"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (manual silent)",
+    "R": "Sound / Conditional"
+   },
+   "locus": "P, `(x^3)^(1/3) = x`: `x >= 0`. R (real odd root): all real `x` when `x^a` is real",
+   "patch": "require `x^a` real (`a` an integer or `csign(x) = pos`)",
+   "theorems": [
+    "cube_cpow_real_iff",
+    "realOddRoot_cube_rule"
+   ],
+   "finding": "",
+   "note": "when `x^a` is not real the rewrite disagrees with the binary's own ground value (last replay); no theorem, see scope"
+  },
+  {
+   "id": "E04",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2352,
+    2359
+   ],
+   "clause_lines": [
+    2352
+   ],
+   "kind": "rewrite",
+   "pattern": "(z^a)^b",
+   "guard": "`domain = complex`, `csign(a)` real, `csign(z)` in `pos`, `pz`, `zero`",
+   "rhs": "z^(a*b)",
+   "anchors": [
+    "\\(and \\(eq \\$domain '\\$complex\\)",
+    "\\(member \\(base-csign\\) '\\(\\$pos \\$pz \\$zero\\)\\)"
+   ],
+   "replay": [
+    [
+     "domain:complex, assume(q>0)",
+     "(q^a)^b",
+     "q^(a*b)"
+    ],
+    [
+     "domain:complex, assume(q>0), declare(z,complex)",
+     "(q^z)^b",
+     "(q^z)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `z > 0`, real `a`",
+   "patch": "keep",
+   "theorems": [
+    "cpow_cpow_pos_base_rule"
+   ],
+   "finding": "",
+   "note": "theorem is for `z > 0`; `z = 0` is not proved"
+  },
+  {
+   "id": "E05",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2352,
+    2359
+   ],
+   "clause_lines": [
+    2352
+   ],
+   "kind": "rewrite",
+   "pattern": "(z^a)^b, numeric a with abs(a) < 1",
+   "guard": "`domain = complex`, `csign(a)` real, `sign(1 - abs(a)) = pos`",
+   "rhs": "z^(a*b)",
+   "anchors": [
+    "\\(eq \\(\\$sign \\(sub 1 \\(take '\\(mabs\\) \\(caddr gr\\)\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "domain:complex, declare(z,complex)",
+     "(z^(1/2))^b",
+     "z^(b/2)"
+    ],
+    [
+     "domain:complex, declare(z,complex)",
+     "(z^(2/3))^b",
+     "z^((2*b)/3)"
+    ],
+    [
+     "domain:complex",
+     "(x^3)^b",
+     "(x^3)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all complex `z`",
+   "patch": "keep",
+   "theorems": [
+    "cpow_cpow_small_exponent_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "E06",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2360,
+    2361
+   ],
+   "clause_lines": [
+    2360
+   ],
+   "kind": "rewrite",
+   "pattern": "(z^a)^b",
+   "guard": "`domain = real` and `csign(z)` in `pos`, `pz`, `zero` (`a` and `radexpand` not examined)",
+   "rhs": "z^(a*b)",
+   "anchors": [
+    "\\(and \\(eq \\$domain '\\$real\\)\\n\\s+\\(member \\(base-csign\\) '\\(\\$pos \\$pz \\$zero\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "assume(q>0)",
+     "(q^a)^b",
+     "q^(a*b)"
+    ],
+    [
+     "assume(q>0)",
+     "(q^(%i*y))^b",
+     "q^(%i*b*y)"
+    ],
+    [
+     "",
+     "sqrt(exp(4*%i))",
+     "%e^(2*%i)"
+    ],
+    [
+     "radexpand:false",
+     "sqrt(exp(4*%i))",
+     "%e^(2*%i)"
+    ],
+    [
+     "domain:complex",
+     "sqrt(exp(4*%i))",
+     "sqrt(%e^(4*%i))"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound / Conditional",
+    "D": "Conditional (manual silent)",
+    "R": "Sound / Conditional"
+   },
+   "locus": "real `a`: all `z > 0`. `sqrt(%e^(%i*y)) = %e^(%i*y/2)`: `cos(y/2) > 0`, or `cos(y/2) = 0` and `sin(y/2) >= 0`",
+   "patch": "add the `csign(a)` real test that the `domain:complex` disjunct (2353) already has",
+   "theorems": [
+    "cpow_cpow_pos_base_rule",
+    "sqrt_exp_I_iff",
+    "sqrt_exp_four_I_witness"
+   ],
+   "finding": "NEW (N3)",
+   "note": ""
+  },
+  {
+   "id": "E07",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2363,
+    2367
+   ],
+   "clause_lines": [
+    2363
+   ],
+   "kind": "rewrite",
+   "pattern": "(1/z)^b",
+   "guard": "`radexpand # false` and `domain = real`",
+   "rhs": "1/z^b",
+   "anchors": [
+    "\\(and \\(eql \\(caddr gr\\) -1\\)",
+    "\\(or \\(and \\$radexpand\\n\\s+\\(eq \\$domain '\\$real\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "(1/x)^b",
+     "1/x^b"
+    ],
+    [
+     "",
+     "sqrt(1/x)",
+     "1/sqrt(x)"
+    ],
+    [
+     "radexpand:false",
+     "(1/x)^b",
+     "(1/x)^b"
+    ],
+    [
+     "domain:complex",
+     "(1/x)^b",
+     "(1/x)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (manual silent)",
+    "R": "Conditional"
+   },
+   "locus": "P: `carg(z) # %pi` or `b` an integer. R: `x > 0` or `b` an integer",
+   "patch": "require `csign(z) = pos` (then E06 already applies)",
+   "theorems": [
+    "inv_cpow_iff",
+    "inv_cpow_real_iff",
+    "inv_sqrt_neg_one_witness",
+    "Loci.f04_sqrt_inv_locus"
+   ],
+   "finding": "F04",
+   "note": ""
+  },
+  {
+   "id": "E08",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2363,
+    2367
+   ],
+   "clause_lines": [
+    2363
+   ],
+   "kind": "rewrite",
+   "pattern": "(1/c)^b, c a non-real constant",
+   "guard": "`csign(c) = complex` and `constantp(c)`",
+   "rhs": "1/c^b",
+   "anchors": [
+    "\\(and \\(eq \\(base-csign\\) '\\$complex\\)\\n\\s+\\(\\$constantp \\(cadr gr\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "domain:complex",
+     "((1+%i)^(-1))^b",
+     "1/(%i+1)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `c` off the negative real axis",
+   "patch": "keep",
+   "theorems": [
+    "inv_cpow_iff"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "E09",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2368,
+    2374
+   ],
+   "clause_lines": [
+    2373
+   ],
+   "kind": "rewrite",
+   "pattern": "(1/z)^b",
+   "guard": "`ratsimpexpons` (any `domain`, any `radexpand`)",
+   "rhs": "1/z^b",
+   "anchors": [
+    "\\(and \\$ratsimpexpons\\n\\s+\\(equal \\(caddr gr\\) -1\\)\\)",
+    "This is in general wrong"
+   ],
+   "replay": [
+    [
+     "radexpand:false, ratsimpexpons:true",
+     "(1/x)^b",
+     "1/x^b"
+    ],
+    [
+     "domain:complex, radexpand:false, ratsimpexpons:true, declare(z,complex)",
+     "sqrt(1/z)",
+     "1/sqrt(z)"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (manual silent)",
+    "R": "Conditional"
+   },
+   "locus": "as E07",
+   "patch": "as E07",
+   "theorems": [
+    "inv_cpow_iff",
+    "inv_cpow_real_iff",
+    "inv_sqrt_neg_one_witness"
+   ],
+   "finding": "F04 clause",
+   "note": "the source comment at 2368 says the rule is wrong in general"
+  },
+  {
+   "id": "E10",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2375,
+    2377
+   ],
+   "clause_lines": [
+    2375
+   ],
+   "kind": "rewrite",
+   "pattern": "(z^a)^b, a an odd integer or odd-numerator rational",
+   "guard": "`radexpand # false` and `domain = real`",
+   "rhs": "z^(a*b)",
+   "anchors": [
+    "\\(and \\$radexpand\\n\\s+\\(eq \\$domain '\\$real\\)\\n\\s+\\(odnump \\(caddr gr\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "(x^3)^b",
+     "x^(3*b)"
+    ],
+    [
+     "",
+     "sqrt(x^3)",
+     "x^(3/2)"
+    ],
+    [
+     "",
+     "(x^(1/2))^b",
+     "x^(b/2)"
+    ],
+    [
+     "radexpand:false",
+     "(x^3)^b",
+     "(x^3)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound / Conditional",
+    "D": "Conditional (manual silent)",
+    "R": "Sound / Conditional"
+   },
+   "locus": "`a = 3`, real `x # 0`: `x > 0` or `b` an integer. Numeric `a` with `abs(a) < 1`, such as `1/2`: all",
+   "patch": "require `csign(z)` in `pos`, `pz` (E06), or `abs(a) < 1` with a principal root (E05)",
+   "theorems": [
+    "cube_cpow_real_iff",
+    "cube_sqrt_neg_two_witness",
+    "cpow_cpow_small_exponent_rule"
+   ],
+   "finding": "TRIAGE: 91 rows",
+   "note": ""
+  },
+  {
+   "id": "E11",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2381,
+    2388
+   ],
+   "clause_lines": [
+    2381
+   ],
+   "kind": "rewrite",
+   "pattern": "(x^a)^b, a an even integer or even-numerator rational",
+   "guard": "`domain = real`, `radexpand # false`, base free of `%i`, `csign(x)` real",
+   "rhs": "abs(x)^(a*b)",
+   "anchors": [
+    "\\(evnump \\(caddr gr\\)\\)",
+    "gr \\(radmabs \\(cadr gr\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "(x^2)^b",
+     "abs(x)^(2*b)"
+    ],
+    [
+     "",
+     "sqrt(x^2)",
+     "abs(x)"
+    ],
+    [
+     "declare(z,complex)",
+     "sqrt(z^2)",
+     "sqrt(z^2)"
+    ],
+    [
+     "domain:complex",
+     "sqrt(x^2)",
+     "sqrt(x^2)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Documented",
+    "R": "Sound"
+   },
+   "locus": "all real `x`; for complex `z`, `sqrt(z^2) = abs(z)` exactly when `imagpart(z) = 0`",
+   "patch": "keep",
+   "theorems": [
+    "sq_cpow_abs_rule",
+    "sqrt_sq_eq_norm_iff",
+    "sqrt_sq_I_witness"
+   ],
+   "finding": "",
+   "note": "theorems are for `a = 2`"
+  },
+  {
+   "id": "E12",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2389,
+    2394
+   ],
+   "clause_lines": [
+    2389
+   ],
+   "kind": "rewrite",
+   "pattern": "(z^(-a))^b",
+   "guard": "`radexpand # false` and `domain = real`",
+   "rhs": "1/(z^a)^b",
+   "anchors": [
+    "\\(mminusp \\(caddr gr\\)\\)",
+    "gr \\(power \\(cadr gr\\) \\(neg \\(caddr gr\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "(x^(-a))^b",
+     "1/(x^a)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (manual silent)",
+    "R": "Conditional"
+   },
+   "locus": "`carg(z^a) # %pi` or `b` an integer",
+   "patch": "require `csign(z^a)` in `pos`, `pz`",
+   "theorems": [
+    "neg_exponent_cpow_iff"
+   ],
+   "finding": "F04 clause",
+   "note": ""
+  },
+  {
+   "id": "E13",
+   "region": "power.e1",
+   "file": "simp.lisp",
+   "lines": [
+    2395,
+    2395
+   ],
+   "clause_lines": [
+    2395
+   ],
+   "kind": "noop",
+   "pattern": "(z^a)^b otherwise",
+   "guard": "-",
+   "rhs": "unchanged",
+   "anchors": [
+    "\\(t \\(go up\\)\\)\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "domain:complex",
+     "(x^a)^b",
+     "(x^a)^b"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "C01",
+   "region": "rpart.carg",
+   "file": "rpart.lisp",
+   "lines": [
+    130,
+    131
+   ],
+   "clause_lines": [
+    130
+   ],
+   "kind": "rewrite",
+   "pattern": "carg(%i)",
+   "guard": "none",
+   "rhs": "%pi/2",
+   "anchors": [
+    "\\(cond \\(\\(eq z '\\$%i\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "carg(%i)",
+     "%pi/2"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "carg_I_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "C02",
+   "region": "rpart.carg",
+   "file": "rpart.lisp",
+   "lines": [
+    132,
+    133
+   ],
+   "clause_lines": [
+    132
+   ],
+   "kind": "dispatch",
+   "pattern": "carg(z), `csign(z)` complex or imaginary",
+   "guard": "-",
+   "rhs": "absarg",
+   "anchors": [
+    "\\(member \\(setq sgn \\(\\$csign z\\)\\) '\\(\\$complex \\$imaginary\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "C03",
+   "region": "rpart.carg",
+   "file": "rpart.lisp",
+   "lines": [
+    134,
+    135
+   ],
+   "clause_lines": [
+    134
+   ],
+   "kind": "rewrite",
+   "pattern": "carg(x)",
+   "guard": "`csign(x)` in `pos`, `pz`, `zero`",
+   "rhs": "0",
+   "anchors": [
+    "\\(\\(member sgn '\\(\\$pos \\$pz \\$zero\\)\\)"
+   ],
+   "replay": [
+    [
+     "assume(p1>0)",
+     "carg(p1)",
+     "0"
+    ],
+    [
+     "",
+     "carg(0)",
+     "0"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `x >= 0`",
+   "patch": "keep",
+   "theorems": [
+    "carg_nonneg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "C04",
+   "region": "rpart.carg",
+   "file": "rpart.lisp",
+   "lines": [
+    136,
+    137
+   ],
+   "clause_lines": [
+    136
+   ],
+   "kind": "rewrite",
+   "pattern": "carg(x)",
+   "guard": "`csign(x) = neg`",
+   "rhs": "%pi",
+   "anchors": [
+    "\\(\\(eq sgn '\\$neg\\)"
+   ],
+   "replay": [
+    [
+     "assume(n1<0)",
+     "carg(n1)",
+     "%pi"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `x < 0`",
+   "patch": "keep",
+   "theorems": [
+    "carg_neg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "C05",
+   "region": "rpart.carg",
+   "file": "rpart.lisp",
+   "lines": [
+    138,
+    139
+   ],
+   "clause_lines": [
+    138
+   ],
+   "kind": "dispatch",
+   "pattern": "carg(x), sign unknown",
+   "guard": "-",
+   "rhs": "absarg",
+   "anchors": [
+    "\\(\\(eq sgn '\\$pnz\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "carg(x)",
+     "atan2(0,x)"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "C06",
+   "region": "rpart.carg",
+   "file": "rpart.lisp",
+   "lines": [
+    140,
+    141
+   ],
+   "clause_lines": [
+    140
+   ],
+   "kind": "noop",
+   "pattern": "otherwise (`nz`, `pn`)",
+   "guard": "-",
+   "rhs": "unchanged",
+   "anchors": [
+    "\\(give-up\\)\\)\\)\\)\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "B01",
+   "region": "rpart.cabs",
+   "file": "rpart.lisp",
+   "lines": [
+    107,
+    108
+   ],
+   "clause_lines": [
+    107
+   ],
+   "kind": "rewrite",
+   "pattern": "cabs(abs(z))",
+   "guard": "none",
+   "rhs": "cabs(z)",
+   "anchors": [
+    "\\(ftake '%cabs \\(cadr z\\)\\)"
+   ],
+   "replay": [
+    [
+     "declare(z,complex)",
+     "cabs(abs(z))",
+     "abs(z)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "cabs_abs_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "B02",
+   "region": "rpart.cabs",
+   "file": "rpart.lisp",
+   "lines": [
+    110,
+    111
+   ],
+   "clause_lines": [
+    110
+   ],
+   "kind": "dispatch",
+   "pattern": "cabs(z), complex or imaginary",
+   "guard": "-",
+   "rhs": "absarg",
+   "anchors": [
+    "\\(cond \\(\\(member sgn '\\(\\$complex \\$imaginary\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "B03",
+   "region": "rpart.cabs",
+   "file": "rpart.lisp",
+   "lines": [
+    112,
+    113
+   ],
+   "clause_lines": [
+    112
+   ],
+   "kind": "rewrite",
+   "pattern": "cabs(x)",
+   "guard": "`csign(x) = zero`",
+   "rhs": "0",
+   "anchors": [
+    "\\(\\(eq sgn '\\$zero\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "cabs_nonneg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "B04",
+   "region": "rpart.cabs",
+   "file": "rpart.lisp",
+   "lines": [
+    114,
+    115
+   ],
+   "clause_lines": [
+    114
+   ],
+   "kind": "rewrite",
+   "pattern": "cabs(x)",
+   "guard": "`csign(x)` in `pos`, `pz`",
+   "rhs": "x",
+   "anchors": [
+    "\\(\\(member sgn '\\(\\$pos \\$pz\\)\\)"
+   ],
+   "replay": [
+    [
+     "assume(p1>0)",
+     "cabs(p1)",
+     "p1"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `x >= 0`",
+   "patch": "keep",
+   "theorems": [
+    "cabs_nonneg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "B05",
+   "region": "rpart.cabs",
+   "file": "rpart.lisp",
+   "lines": [
+    116,
+    117
+   ],
+   "clause_lines": [
+    116
+   ],
+   "kind": "rewrite",
+   "pattern": "cabs(x)",
+   "guard": "`csign(x) = neg`",
+   "rhs": "-x",
+   "anchors": [
+    "\\(mul -1 z\\)"
+   ],
+   "replay": [
+    [
+     "assume(n1<0)",
+     "cabs(n1)",
+     "-n1"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `x < 0`",
+   "patch": "keep",
+   "theorems": [
+    "cabs_neg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "B06",
+   "region": "rpart.cabs",
+   "file": "rpart.lisp",
+   "lines": [
+    118,
+    119
+   ],
+   "clause_lines": [
+    118
+   ],
+   "kind": "dispatch",
+   "pattern": "cabs(x) otherwise",
+   "guard": "-",
+   "rhs": "absarg",
+   "anchors": [
+    "\\(cabs z\\)\\)\\)\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "cabs(x)",
+     "abs(x)"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R01",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    674,
+    675
+   ],
+   "clause_lines": [
+    674
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(%i)",
+   "guard": "none",
+   "rhs": "(1, %pi/2)",
+   "anchors": [
+    "\\(cons 1 \\(simplify '\\(\\(mtimes\\) \\(\\(rat simp\\) 1 2\\) \\$%pi\\)\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "cabs(%i)",
+     "1"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "carg_I_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R02",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    676,
+    677
+   ],
+   "clause_lines": [
+    676
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(n), a Lisp number",
+   "guard": "none",
+   "rhs": "(abs(n), 0 or %pi)",
+   "anchors": [
+    "\\(cons \\(abs l\\) \\(argnum l\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "polarform(-3)",
+     "3*%e^(%i*%pi)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "carg_nonneg_rule",
+    "carg_neg_rule",
+    "cabs_neg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R03",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    678,
+    678
+   ],
+   "clause_lines": [
+    678
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(%e), absarg(%pi)",
+   "guard": "none",
+   "rhs": "(l, 0)",
+   "anchors": [
+    "\\(\\(member l '\\(\\$%e \\$%pi\\) :test #'eq\\) \\(cons l 0\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "polarform(%pi)",
+     "%pi"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "carg_nonneg_rule",
+    "cabs_nonneg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R04",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    679,
+    679
+   ],
+   "clause_lines": [
+    679
+   ],
+   "kind": "noop",
+   "pattern": "absarg(infinity)",
+   "guard": "-",
+   "rhs": "(inf, ind)",
+   "anchors": [
+    "\\(\\(eq l '\\$infinity\\) \\(cons '\\$inf '\\$ind\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R05",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    680,
+    682
+   ],
+   "clause_lines": [
+    680
+   ],
+   "kind": "noop",
+   "pattern": "absarg(z), z declared complex",
+   "guard": "-",
+   "rhs": "(abs(z), carg(z)) as nouns",
+   "anchors": [
+    "\\(\\(decl-complexp l\\)"
+   ],
+   "replay": [
+    [
+     "declare(z,complex)",
+     "carg(z)",
+     "carg(z)"
+    ]
+   ],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R06",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    683,
+    683
+   ],
+   "clause_lines": [
+    683
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(x), only the modulus wanted",
+   "guard": "`absflag`",
+   "rhs": "(abs(x), 0), the 0 is discarded",
+   "anchors": [
+    "\\(absflag \\(cons \\(take '\\(mabs\\) l\\) 0\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "cabs(x)",
+     "abs(x)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all real `x`",
+   "patch": "keep",
+   "theorems": [
+    "cabs_nonneg_rule",
+    "cabs_neg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R07",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    684,
+    693
+   ],
+   "clause_lines": [
+    684,
+    689,
+    690,
+    691,
+    693
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(x), a real symbol",
+   "guard": "`sign(x)`",
+   "rhs": "pos: (x, 0); zero: (0, 0); neg: (-x, %pi); unknown: (abs(x), atan2(0, x))",
+   "anchors": [
+    "\\(\\(member gs '\\(\\$pos \\$pz\\)\\) \\(cons l 0\\)\\)",
+    "\\(cons \\(neg l\\) \\(simplify '\\$%pi\\)\\)",
+    "\\(t \\(cons \\(take '\\(mabs\\) l\\) \\(genatan 0 l\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "polarform(x)",
+     "%e^(%i*atan2(0,x))*abs(x)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all real `x`",
+   "patch": "keep",
+   "theorems": [
+    "carg_nonneg_rule",
+    "carg_neg_rule",
+    "cabs_nonneg_rule",
+    "cabs_neg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R08",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    694,
+    699
+   ],
+   "clause_lines": [
+    694
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(e), `sign(e) = zero`",
+   "guard": "none",
+   "rhs": "(0, 0)",
+   "anchors": [
+    "\\(\\(eq '\\$zero \\(let \\(\\(sign-imag-errp nil\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "carg_nonneg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R09",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    700,
+    702
+   ],
+   "clause_lines": [
+    700
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(p/q)",
+   "guard": "none",
+   "rhs": "(abs(p)/q, 0 or %pi)",
+   "anchors": [
+    "\\(argnum \\(cadr l\\)\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "polarform(-2/3)",
+     "(2*%e^(%i*%pi))/3"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "carg_nonneg_rule",
+    "carg_neg_rule"
+   ],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R10",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    703,
+    711
+   ],
+   "clause_lines": [
+    703
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(z*w)",
+   "guard": "none",
+   "rhs": "(abs(z)*abs(w), 2pistrip(carg(z)+carg(w)))",
+   "anchors": [
+    "\\(return \\(cons \\(muln absl t\\) \\(2pistrip \\(addn argl t\\)\\)\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "declare(z,complex,w,complex)",
+     "carg(z*w)",
+     "carg(z)+carg(w)"
+    ],
+    [
+     "declare(z,complex,w,complex)",
+     "cabs(z*w)",
+     "abs(w)*abs(z)"
+    ],
+    [
+     "declare(z,complex)",
+     "carg(-z)",
+     "carg(z)+%pi"
+    ],
+    [
+     "declare(z,complex)",
+     "carg(%i*z)",
+     "carg(z)+%pi/2"
+    ],
+    [
+     "declare(z,complex), assume(p1>0)",
+     "carg(p1*z)",
+     "carg(z)"
+    ],
+    [
+     "declare(z,complex,w,complex)",
+     "imagpart(log(z*w))",
+     "carg(z)+carg(w)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound / Conditional",
+    "D": "Conditional (against manual)",
+    "R": "Sound / Conditional"
+   },
+   "locus": "modulus: all. Argument: `-%pi < carg(z)+carg(w) <= %pi`; `carg(-z)`: `imagpart(z) < 0`, or `z > 0`; `carg(%i*z)`: `carg(z) <= %pi/2`",
+   "patch": "wrap the sum as the general power branch does: `atan2(sin(s), cos(s))` (724-734)",
+   "theorems": [
+    "cabs_mul_rule",
+    "Loci.f11_arg_mul_locus",
+    "carg_I_mul_iff",
+    "carg_neg_I_witness"
+   ],
+   "finding": "F11",
+   "note": "`2pistrip` reduces only literal multiples of `%pi`; Mathlib `Complex.arg_neg_eq_arg_add_pi_iff` and `Complex.arg_real_mul` give the `-z` and positive-factor cases"
+  },
+  {
+   "id": "R11",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    717,
+    723
+   ],
+   "clause_lines": [
+    717
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(z^a), a real, abs(a) < 1",
+   "guard": "`imagpart(a) = 0` and `sign(1 - abs(a)) = pos`",
+   "rhs": "(abs(z)^a, a*carg(z))",
+   "anchors": [
+    "\\(eq \\(\\$sign \\(sub 1 \\(take '\\(mabs\\) \\(car sp\\)\\)\\)\\) '\\$pos\\)",
+    "\\(mul \\(caddr l\\) \\(cdr aa\\)\\)"
+   ],
+   "replay": [
+    [
+     "declare(z,complex)",
+     "carg(sqrt(z))",
+     "carg(z)/2"
+    ],
+    [
+     "declare(z,complex)",
+     "cabs(sqrt(z))",
+     "sqrt(abs(z))"
+    ],
+    [
+     "declare(z,complex)",
+     "carg(z^(1/3))",
+     "carg(z)/3"
+    ],
+    [
+     "",
+     "[carg(x^(1/3)), carg((-8)^(1/3))]",
+     "[atan2(0,x)/3,%pi]"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound / Conditional"
+   },
+   "locus": "P: all `z # 0`. R, `domain:real`, odd denominator (the simplifier's real odd root): `x >= 0`",
+   "patch": "under `domain:real`, for an odd-denominator exponent and a real base of unknown sign, do not take the principal branch",
+   "theorems": [
+    "carg_cpow_small_rule",
+    "cabs_cpow_real_rule",
+    "carg_realOddRoot_iff"
+   ],
+   "finding": "",
+   "note": "`absarg` reads the power as principal while the `domain:real` simplifier reads it as the real odd root; last replay shows both"
+  },
+  {
+   "id": "R12",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    724,
+    734
+   ],
+   "clause_lines": [
+    724
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(z^w), general",
+   "guard": "none (`generate-atan2` true)",
+   "rhs": "(abs(z)^realpart(w)*%e^(-carg(z)*imagpart(w)), atan2(sin(t), cos(t))), t = imagpart(w)*log(abs(z)) + realpart(w)*carg(z)",
+   "anchors": [
+    "\\(take '\\(%atan2\\)\\n\\s+\\(take '\\(%sin\\) arg\\)\\n\\s+\\(take '\\(%cos\\) arg\\)\\)"
+   ],
+   "replay": [
+    [
+     "declare(z,complex)",
+     "carg(z^a)",
+     "a*carg(z)-2*%pi*ceiling((a*carg(z)-%pi)/(2*%pi))"
+    ],
+    [
+     "declare(z,complex,w,complex)",
+     "cabs(z^w)",
+     "%e^-('imagpart(w)*carg(z))*abs(z)^'realpart(w)"
+    ],
+    [
+     "declare(z,complex)",
+     "carg(1/z)",
+     "-(2*%pi*ceiling((-carg(z)-%pi)/(2*%pi)))-carg(z)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `z # 0`",
+   "patch": "keep",
+   "theorems": [
+    "carg_cpow_rule",
+    "cabs_cpow_rule"
+   ],
+   "finding": "",
+   "note": "the printed `ceiling` form is Maxima's `atan2(sin t, cos t)`; Mathlib `Complex.arg_cos_add_sin_mul_I_sub` is the same reduction"
+  },
+  {
+   "id": "R13",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    735,
+    750
+   ],
+   "clause_lines": [
+    735
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(tan(x+%i*y)), absarg(tanh(x+%i*y)), y # 0",
+   "guard": "`imagpart` of the argument not 0",
+   "rhs": "tan: (sqrt((cosh(2y)-cos(2x))/(cosh(2y)+cos(2x))), atan(sinh(2y)/sin(2x))); tanh: (..., atan(sin(2y)/sinh(2x)))",
+   "anchors": [
+    "\\(member \\(caar l\\) '\\(%tan %tanh\\) :test #'eq\\)",
+    "\\(take '\\(%atan\\)",
+    "\\(div \\(take '\\(%sinh\\) 2frst\\) \\(take '\\(%sin\\) 2scnd\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "carg(tan(x+%i*y))",
+     "atan(sinh(2*y)/sin(2*x))"
+    ],
+    [
+     "",
+     "carg(tanh(x+%i*y))",
+     "atan(sin(2*y)/sinh(2*x))"
+    ],
+    [
+     "",
+     "cabs(tan(x+%i*y))",
+     "sqrt((cosh(2*y)-cos(2*x))/(cosh(2*y)+cos(2*x)))"
+    ],
+    [
+     "",
+     "carg(tan(2+%i))",
+     "atan(sinh(2)/sin(4))"
+    ],
+    [
+     "",
+     "is(float(carg(tan(2+%i))) < -1.3 and float(carg(rectform(tan(2+%i)))) > 1.7)",
+     "true"
+    ],
+    [
+     "",
+     "is(cabs(float(rectform(polarform(tan(2+%i))) + rectform(tan(2+%i)))) < 1e-12)",
+     "true"
+    ],
+    [
+     "",
+     "is(float(carg(tanh(-1+2*%i))) > 0.2 and float(carg(rectform(tanh(-1+2*%i)))) < -2.9)",
+     "true"
+    ]
+   ],
+   "verdict": {
+    "P": "Conditional",
+    "D": "Conditional (against manual)",
+    "R": "Conditional"
+   },
+   "locus": "tan: `sin(2*x) > 0`. tanh: `x > 0`",
+   "patch": "emit `atan2(sinh(2*y), sin(2*x))` and `atan2(sin(2*y), sinh(2*x))`",
+   "theorems": [
+    "carg_tan_iff",
+    "carg_tan_witness",
+    "carg_tanh_iff"
+   ],
+   "finding": "NEW (N2)",
+   "note": "the modulus is replayed but has no theorem; the verdict is for the argument"
+  },
+  {
+   "id": "R14",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    751,
+    751
+   ],
+   "clause_lines": [
+    751
+   ],
+   "kind": "dispatch",
+   "pattern": "special representation (CRE etc.)",
+   "guard": "-",
+   "rhs": "absarg of the general form",
+   "anchors": [
+    "\\(\\(specrepp l\\) \\(absarg \\(specdisrep l\\) absflag\\)\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R15",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    752,
+    753
+   ],
+   "clause_lines": [
+    752
+   ],
+   "kind": "dispatch",
+   "pattern": "csc, sec, cot, csch, sech, coth of a non-real",
+   "guard": "-",
+   "rhs": "absarg(1/sin(...)) etc.",
+   "anchors": [
+    "\\(coversinemyfoot l\\)"
+   ],
+   "replay": [],
+   "verdict": {
+    "P": "-",
+    "D": "-",
+    "R": "-"
+   },
+   "locus": "",
+   "patch": "",
+   "theorems": [],
+   "finding": "",
+   "note": ""
+  },
+  {
+   "id": "R16",
+   "region": "rpart.absarg",
+   "file": "rpart.lisp",
+   "lines": [
+    754,
+    763
+   ],
+   "clause_lines": [
+    754
+   ],
+   "kind": "rewrite",
+   "pattern": "absarg(e) otherwise",
+   "guard": "none",
+   "rhs": "(sqrt(realpart(e)^2 + imagpart(e)^2), atan2(imagpart(e), realpart(e)))",
+   "anchors": [
+    "\\(genatan \\(cdr ris\\) \\(car ris\\)\\)",
+    "\\(t \\(hypotenuse \\(car ris\\) \\(cdr ris\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "",
+     "carg(a+%i*b)",
+     "atan2(b,a)"
+    ],
+    [
+     "",
+     "cabs(a+%i*b)",
+     "sqrt(b^2+a^2)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all",
+   "patch": "keep",
+   "theorems": [
+    "cabs_rect_rule"
+   ],
+   "finding": "",
+   "note": "sound relative to `risplit`, which is outside the table except for `%log`"
+  },
+  {
+   "id": "G01",
+   "region": "rpart.risplit-log",
+   "file": "rpart.lisp",
+   "lines": [
+    395,
+    397
+   ],
+   "clause_lines": [
+    395
+   ],
+   "kind": "rewrite",
+   "pattern": "risplit(log(z))",
+   "guard": "none",
+   "rhs": "(log(abs(z)), carg(z)) from absarg1",
+   "anchors": [
+    "\\(\\(eq \\(caar l\\) '%log\\)",
+    "\\(rplaca aa \\(take '\\(%log\\) \\(car aa\\)\\)\\)"
+   ],
+   "replay": [
+    [
+     "declare(z,complex)",
+     "realpart(log(z))",
+     "log(abs(z))"
+    ],
+    [
+     "declare(z,complex)",
+     "imagpart(log(z))",
+     "carg(z)"
+    ]
+   ],
+   "verdict": {
+    "P": "Sound",
+    "D": "Sound",
+    "R": "Sound"
+   },
+   "locus": "all `z # 0`",
+   "patch": "keep",
+   "theorems": [
+    "realpart_log_rule",
+    "imagpart_log_rule"
+   ],
+   "finding": "",
+   "note": "the argument inherits R10 on products and R13 on tan"
+  }
+ ]
+}
