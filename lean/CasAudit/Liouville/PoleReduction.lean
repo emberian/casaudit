@@ -131,15 +131,17 @@ private lemma special_of_simple_deriv [CharZero F] (hp : Prime p)
   have hprod : p ∣ N * (ι p * y′).denom := hcross ▸ dvd_mul_of_dvd_right hdvd _
   exact (hp.dvd_mul.mp hprod).elim hN hd
 
-/-- Finite poles of the primitive in any polynomial Liouville identity are special. -/
-theorem denominator_factor_special [CharZero F] (hp : Prime p)
+/-- Finite poles of the primitive are special at every prime where the integrand has at
+most a simple pole. -/
+theorem denominator_factor_special_of_simple [CharZero F] (hp : Prime p)
     (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s))
-    {I : Type*} [Fintype I] (c : I → F) (u : I → RatFunc F) (v : RatFunc F) (a : F[X])
-    (h : ι a = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′) (hd : p ∣ v.denom) :
+    {I : Type*} [Fintype I] (c : I → F) (u : I → RatFunc F) (v f : RatFunc F)
+    (hf : ¬p ∣ (ι p * f).denom)
+    (h : f = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′) (hd : p ∣ v.denom) :
     p ∣ implicitDeriv (affine b s) p := by
   apply special_of_simple_deriv hp hx v hd
-  rw [show v′ = ι a - ∑ i, RatFunc.C (c i) * logDeriv (u i) by rw [h]; abel, mul_sub, Finset.mul_sum]
-  apply (regularAt hp).sub_mem ((regularAt hp).mul_mem (regular_poly hp _) (regular_poly hp _))
+  rw [show v′ = f - ∑ i, RatFunc.C (c i) * logDeriv (u i) by rw [h]; abel, mul_sub, Finset.mul_sum]
+  apply (regularAt hp).sub_mem hf
   apply (regularAt hp).sum_mem
   intro i _
   rw [mul_left_comm]
@@ -147,6 +149,15 @@ theorem denominator_factor_special [CharZero F] (hp : Prime p)
   apply weighted_log_regular hp hx (regular_poly hp _)
   rw [logDeriv, mul_div_cancel₀ _ (RatFunc.algebraMap_ne_zero hp.ne_zero), deriv_poly_of_X hx]
   exact regular_poly hp _
+
+/-- Finite poles of the primitive in any polynomial Liouville identity are special. -/
+theorem denominator_factor_special [CharZero F] (hp : Prime p)
+    (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s))
+    {I : Type*} [Fintype I] (c : I → F) (u : I → RatFunc F) (v : RatFunc F) (a : F[X])
+    (h : ι a = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′) (hd : p ∣ v.denom) :
+    p ∣ implicitDeriv (affine b s) p :=
+  denominator_factor_special_of_simple hp hx c u v (ι a)
+    ((regularAt hp).mul_mem (regular_poly hp _) (regular_poly hp _)) h hd
 
 
 private lemma deriv_regular (hp : Prime p) (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s))
@@ -159,11 +170,13 @@ private lemma deriv_regular (hp : Prime p) (hx : (RatFunc.X : RatFunc F)′ = ι
   rw [he]
   exact regular_div hp _ (fun h => hv (hp.dvd_of_dvd_pow h))
 
-/-- In a polynomial Liouville identity the entire logarithmic sum is in the base.
-Its value is the sum of the leading logarithmic derivatives and degree terms. -/
-theorem log_sum_eq_base [CharZero F] (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s))
-    {I : Type*} [Fintype I] (c : I → F) (u : I → RatFunc F) (v : RatFunc F) (a : F[X])
-    (h : ι a = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′) :
+/-- If the integrand is regular at every normal prime, the entire logarithmic sum of a
+Liouville identity is in the base. Its value is the sum of the leading logarithmic
+derivatives and degree terms. -/
+theorem log_sum_eq_base_of_regular [CharZero F] (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s))
+    {I : Type*} [Fintype I] (c : I → F) (u : I → RatFunc F) (v f : RatFunc F)
+    (hf : ∀ q : F[X], Prime q → ¬q ∣ implicitDeriv (affine b s) q → ¬q ∣ f.denom)
+    (h : f = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′) :
     ∑ i, RatFunc.C (c i) * logDeriv (u i) =
       RatFunc.C (∑ i, c i * (logDeriv (u i).num.leadingCoeff + s * (u i).intDegree)) := by
   let L := ∑ i, RatFunc.C (c i) * logDeriv (u i)
@@ -174,10 +187,12 @@ theorem log_sum_eq_base [CharZero F] (hx : (RatFunc.X : RatFunc F)′ = ι (affi
       apply (regularAt hp).mul_mem ((regularAt hp).algebraMap_mem _)
       simpa using weighted_log_regular hp hx ((regularAt hp).one_mem)
         (by simpa using (log_regular_iff hp hx).mpr hs) (u i)
-    · have hv := mt (denominator_factor_special hp hx c u v a h) hs
-      have he : L = ι a - v′ := by rw [h]; dsimp [L]; abel
+    · have hfp : f ∈ regularAt hp := hf p hp hs
+      have hv := mt (denominator_factor_special_of_simple hp hx c u v f
+        ((regularAt hp).mul_mem (regular_poly hp _) hfp) h) hs
+      have he : L = f - v′ := by rw [h]; dsimp [L]; abel
       rw [he]
-      exact (regularAt hp).sub_mem (regular_poly hp _) (deriv_regular hp hx hv)
+      exact (regularAt hp).sub_mem hfp (deriv_regular hp hx hv)
   have hd : L.denom = 1 := by
     apply L.monic_denom.eq_one_of_isUnit
     by_contra hn
@@ -188,6 +203,75 @@ theorem log_sum_eq_base [CharZero F] (hx : (RatFunc.X : RatFunc F)′ = ι (affi
   simp only [map_zero, add_zero] at eqn
   change L = _
   rw [← hL, eqn, RatFunc.algebraMap_C]
+
+/-- In a polynomial Liouville identity the entire logarithmic sum is in the base. -/
+theorem log_sum_eq_base [CharZero F] (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s))
+    {I : Type*} [Fintype I] (c : I → F) (u : I → RatFunc F) (v : RatFunc F) (a : F[X])
+    (h : ι a = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′) :
+    ∑ i, RatFunc.C (c i) * logDeriv (u i) =
+      RatFunc.C (∑ i, c i * (logDeriv (u i).num.leadingCoeff + s * (u i).intDegree)) :=
+  log_sum_eq_base_of_regular hx c u v (ι a) (fun _ hq _ => regular_poly hq a) h
+
+omit [Differential F] [Differential (RatFunc F)] [DifferentialAlgebra F (RatFunc F)] in
+private lemma laurent_regular (hp : Prime p) (hX : ¬p ∣ X) (a : F[X]) (m : ℕ) :
+    ι a / RatFunc.X ^ m ∈ regularAt hp := by
+  rw [← RatFunc.algebraMap_X, ← map_pow]
+  exact regular_div hp a (fun h => hX (hp.dvd_of_dvd_pow h))
+
+omit [Differential (RatFunc F)] [DifferentialAlgebra F (RatFunc F)] in
+private lemma X_dvd_exponential_deriv (s : F) {q : F[X]} (h : X ∣ q) :
+    X ∣ implicitDeriv (affine 0 s) q := by
+  rw [X_dvd_iff] at h ⊢
+  simp [coeff_affine, h]
+
+/-- The logarithmic sum of a Liouville identity for a Laurent polynomial in an
+exponential generator is in the base. -/
+theorem log_sum_eq_base_laurent [CharZero F] {I : Type*} [Fintype I]
+    (c : I → F) (u : I → RatFunc F) (v : RatFunc F) (a : F[X]) (m : ℕ) (s : F)
+    (hx : (RatFunc.X : RatFunc F)′ = ι (affine 0 s))
+    (h : ι a / RatFunc.X ^ m = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′) :
+    ∑ i, RatFunc.C (c i) * logDeriv (u i) =
+      RatFunc.C (∑ i, c i * (logDeriv (u i).num.leadingCoeff + s * (u i).intDegree)) :=
+  log_sum_eq_base_of_regular hx c u v _ (fun _ hq hn => laurent_regular hq (fun hqX =>
+    hn (hqX.trans (X_dvd_exponential_deriv s (hq.irreducible.dvd_symm irreducible_X hqX)))) a m) h
+
+/-- A pole of `y` of order at least `n+1` at a normal prime gives `y′ + S y` a pole of
+order at least `n+2` there, for polynomial `S`. -/
+theorem rde_pole [CharZero F] (hp : Prime p)
+    (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s)) (hn : ¬p ∣ implicitDeriv (affine b s) p)
+    (y : RatFunc F) (S : F[X]) (n : ℕ) (hy : p ^ (n+1) ∣ y.denom) :
+    p ^ (n+2) ∣ (y′ + ι S * y).denom := by
+  have hpy : p ∣ y.denom := (dvd_pow_self p (Nat.succ_ne_zero n)).trans hy
+  have hnum : ¬ p ∣ y.num := fun h => hp.not_isUnit (y.isCoprime_num_denom.isUnit_of_dvd' h hpy)
+  have hfin := hp.finiteMultiplicity_iff_ne_zero.mpr y.denom_ne_zero
+  obtain ⟨q, he, hq⟩ := hfin.exists_eq_pow_mul_and_not_dvd
+  obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero ((multiplicity_ne_zero hfin).mpr hpy)
+  rw [hk] at he
+  have hnk : n ≤ k := by
+    by_contra hlt
+    exact hfin.not_pow_dvd_of_multiplicity_lt (m := n+1) (by omega) hy
+  have hq0 : q ≠ 0 := fun e => hq (e ▸ dvd_zero _)
+  have hrep : y = ι y.num / (ι p ^ (k+1) * ι q) := by
+    simpa only [← map_pow, ← map_mul, ← he] using y.num_div_denom.symm
+  obtain ⟨N, hN, hder⟩ := derivative_of_pole hp hx hn k y.num q hnum hq
+  let N₂ := N + S * y.num * p * q
+  have hN₂ : ¬ p ∣ N₂ := fun h =>
+    hN ((dvd_add_left (show p ∣ S * y.num * p * q from ⟨S * y.num * q, by ring⟩)).mp h)
+  let d := p ^ (k+2) * q ^ 2
+  have hd0 : d ≠ 0 := mul_ne_zero (pow_ne_zero _ hp.ne_zero) (pow_ne_zero _ hq0)
+  have heq : y′ + ι S * y = ι N₂ / ι d := by
+    conv_lhs => rw [hrep, hder]
+    simp only [N₂, d, map_add, map_mul, map_pow, pow_succ]
+    field_simp [RatFunc.algebraMap_ne_zero hp.ne_zero, RatFunc.algebraMap_ne_zero hq0]
+  have hcross := (RatFunc.num_mul_eq_mul_denom_iff hd0).mpr heq
+  have hdvd : p ^ (k+2) ∣ N₂ * (y′ + ι S * y).denom :=
+    hcross ▸ dvd_mul_of_dvd_right (dvd_mul_right (p ^ (k+2)) (q ^ 2)) _
+  exact (pow_dvd_pow p (by omega)).trans (hp.pow_dvd_of_dvd_mul_left (k+2) hN₂ hdvd)
+
+/-- Where `y` is regular, so is `y′ + S y`. -/
+theorem rde_regular (hp : Prime p) (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s))
+    (y : RatFunc F) (S : F[X]) (hy : ¬p ∣ y.denom) : ¬p ∣ (y′ + ι S * y).denom :=
+  (regularAt hp).add_mem (deriv_regular hp hx hy) ((regularAt hp).mul_mem (regular_poly hp S) hy)
 
 /-- Signed order, with zero weight for the zero logarithmic derivative. -/
 noncomputable def poleExponent (p : F[X]) (x : RatFunc F) : ℤ := by
@@ -252,10 +336,11 @@ theorem primitive_denominator_one (c : I → F) (u : I → RatFunc F) (v : RatFu
   obtain ⟨p,hm,hi,hp⟩ := exists_monic_irreducible_factor v.denom hn
   exact primitive_normal b hx hm hi (denominator_factor_special hi.prime hx c u v a h hp)
 
-/-- In an exponential adjunction the rational part is Laurent polynomial. Its only
-possible finite pole is at zero. -/
-theorem exponential_laurent (c : I → F) (u : I → RatFunc F) (v : RatFunc F) (a : F[X])
-    (h : ι a = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′)
+/-- In an exponential adjunction the rational part of a Liouville identity for a
+Laurent polynomial is again a Laurent polynomial. Its only possible finite pole is at zero. -/
+theorem exponential_laurent_of_laurent (c : I → F) (u : I → RatFunc F) (v : RatFunc F)
+    (a : F[X]) (m : ℕ)
+    (h : ι a / RatFunc.X ^ m = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′)
     (s : F) (hx : (RatFunc.X : RatFunc F)′ = ι (affine 0 s)) :
     ∃ (n : ℕ) (q : F[X]), v = ι q / RatFunc.X ^ n := by
   obtain ⟨r,hr,hnd⟩ := ((prime_X (R := F)).finiteMultiplicity_iff_ne_zero.mpr v.denom_ne_zero).exists_eq_pow_mul_and_not_dvd
@@ -263,7 +348,10 @@ theorem exponential_laurent (c : I → F) (u : I → RatFunc F) (v : RatFunc F) 
     by_contra hn
     obtain ⟨p,hm,hi,hp⟩ := exists_monic_irreducible_factor r hn
     have hpq : p ∣ v.denom := hr ▸ dvd_mul_of_dvd_right hp _
-    have hspecial := denominator_factor_special hi.prime hx c u v a h hpq
+    have hpX : ¬p ∣ X := fun hpX => hnd ((hi.dvd_symm irreducible_X hpX).trans hp)
+    have hspecial := denominator_factor_special_of_simple hi.prime hx c u v _
+      ((regularAt hi.prime).mul_mem (regular_poly hi.prime _) (laurent_regular hi.prime hpX a m))
+      h hpq
     exact exponential_normal s hx hm hi (fun e => hnd (e ▸ hp)) hspecial
   have hm : r.Monic := by
     have ht := v.monic_denom
@@ -274,6 +362,14 @@ theorem exponential_laurent (c : I → F) (u : I → RatFunc F) (v : RatFunc F) 
   calc
     v = ι v.num / ι v.denom := v.num_div_denom.symm
     _ = _ := by conv_lhs => rhs; rw [hr, map_pow, RatFunc.algebraMap_X]
+
+/-- In an exponential adjunction the rational part is Laurent polynomial. Its only
+possible finite pole is at zero. -/
+theorem exponential_laurent (c : I → F) (u : I → RatFunc F) (v : RatFunc F) (a : F[X])
+    (h : ι a = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′)
+    (s : F) (hx : (RatFunc.X : RatFunc F)′ = ι (affine 0 s)) :
+    ∃ (n : ℕ) (q : F[X]), v = ι q / RatFunc.X ^ n :=
+  exponential_laurent_of_laurent c u v a 0 (by simpa using h) s hx
 
 end Reduction
 
@@ -335,6 +431,8 @@ end Base
 #assert_trust kernel residue_cancellation
 #assert_trust kernel primitive_linear
 #assert_trust kernel exponential_laurent
+#assert_trust kernel log_sum_eq_base_laurent
+#assert_trust kernel rde_pole
 #assert_trust kernel exponential_rational_part_in_base
 
 end CasAudit.Liouville
