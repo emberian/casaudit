@@ -76,7 +76,7 @@ def sympy_to_ir(node) -> Expr:
             acc = acc * nxt
         return acc
     if isinstance(node, sp.Pow):
-        base, expo = node.as_base_exp()
+        base, expo = node.args
         if base is sp.E:
             return exp(sympy_to_ir(expo))
         b_ir = sympy_to_ir(base)
@@ -114,6 +114,54 @@ def sympy_to_ir(node) -> Expr:
         return fn(sympy_to_ir(node.args[0]))
 
     raise ValueError(f"Unsupported SymPy node head: {node.func!r} in {sp.srepr(node)}")
+
+
+def parse_elementary(text: str, symbols):
+    """Decode the exact infix fragment printed by the elementary CAS reproducers.
+
+    Keep nested powers and function calls unevaluated until the IR ball evaluator
+    sees them. Names must be declared variables, constants, or known unary heads.
+    """
+    import ast
+    import sympy as sp
+
+    constants = {"i": sp.I, "I": sp.I, "pi": sp.pi, "e": sp.E}
+    functions = {"ln": sp.log, "log": sp.log, "exp": sp.exp, "sqrt": sp.sqrt,
+                 "abs": sp.Abs, "arg": sp.arg, "carg": sp.arg, "sin": sp.sin,
+                 "cos": sp.cos, "sinh": sp.sinh, "acosh": sp.acosh,
+                 "atanh": sp.atanh, "acos": sp.acos}
+    def decode(node):
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            return sp.Integer(node.value)
+        if isinstance(node, ast.Name):
+            if node.id in symbols:
+                return symbols[node.id]
+            if node.id in constants:
+                return constants[node.id]
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            v = decode(node.operand)
+            return -v if v.is_Integer else sp.Mul(-1, v, evaluate=False)
+        if isinstance(node, ast.BinOp):
+            a, b = decode(node.left), decode(node.right)
+            if isinstance(node.op, ast.Add):
+                return sp.Add(a, b, evaluate=False)
+            if isinstance(node.op, ast.Sub):
+                return sp.Add(a, sp.Mul(-1, b, evaluate=False), evaluate=False)
+            if isinstance(node.op, ast.Mult):
+                return sp.Mul(a, b, evaluate=False)
+            if isinstance(node.op, ast.Div):
+                if a.is_Integer and b.is_Integer and b != 0:
+                    return sp.Rational(a, b)
+                return sp.Mul(a, sp.Pow(b, -1, evaluate=False), evaluate=False)
+            if isinstance(node.op, ast.Pow):
+                return sp.Pow(a, b, evaluate=False)
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id in functions and len(node.args) == 1 and not node.keywords):
+            return functions[node.func.id](decode(node.args[0]), evaluate=False)
+        raise ValueError(f"Unsupported elementary CAS syntax in {text!r}: {ast.dump(node)}")
+
+    source = text.strip().replace("^", "**").replace("%pi", "pi").replace("%i", "i").replace("%e", "e")
+    return decode(ast.parse(source, mode="eval").body)
 
 
 def _lean_int(n: int) -> str:

@@ -1,7 +1,7 @@
 """Stage-2 automated Lean theorem emitter for `CasExpr` refutations.
 
 Takes a live SymPy simplification discrepancy, parses both `e_in` and `e_out` into
-`casaudit.ir.Expr`, verifies disjointness of *both* expressions directly in 256-bit
+`casaudit.ir.Expr`, verifies disjointness of *both* expressions directly in adaptive-precision
 `flint.acb` (eliminating CAS-side float tolerances) under `OffBranchCut`, and emits a
 complete Lean 4 `RefutesRewriteOffCut` declaration for `CasAudit`.
 """
@@ -13,7 +13,7 @@ from typing import Mapping
 import flint
 
 from .ir import Expr, VarDecl
-from .oracle import ComplexRat, eval_expr_acb
+from .oracle import ComplexRat, eval_disjoint_acb
 from .parser import expr_to_lean_cas_expr, sympy_to_ir, vars_to_lean_gamma
 
 
@@ -35,19 +35,16 @@ def certify_sympy_rewrite(
     sympy_in,
     sympy_out,
     env: Mapping[str, ComplexRat],
-    prec: int = 256,
+    prec: int | None = None,
 ) -> CertifiedAstDiscrepancy | None:
     """Parse both SymPy ASTs into `ir.Expr` and verify certified `acb` separation."""
     e_in = sympy_to_ir(sympy_in)
     e_out = sympy_to_ir(sympy_out)
-    r_in = eval_expr_acb(e_in, env, prec=prec)
-    r_out = eval_expr_acb(e_out, env, prec=prec)
-    if not (r_in.defined and r_out.defined):
+    witness = (eval_disjoint_acb(e_in, e_out, env) if prec is None
+               else eval_disjoint_acb(e_in, e_out, env, precs=(prec,)))
+    if witness is None:
         return None
-    if not (r_in.val.is_finite() and r_out.val.is_finite()):
-        return None
-    if r_in.val.overlaps(r_out.val):
-        return None
+    r_in, r_out = witness.ball_in, witness.ball_out
     return CertifiedAstDiscrepancy(
         name=name,
         decls=decls,

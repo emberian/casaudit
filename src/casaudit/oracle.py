@@ -3,7 +3,7 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from fractions import Fraction
-from typing import Mapping
+from typing import Mapping, Sequence
 import flint
 
 from .ir import Expr, VarDecl, VarDom
@@ -88,7 +88,7 @@ def eval_expr_acb(e: Expr, env: Mapping[str, ComplexRat], prec: int = 128) -> Ba
         if op == "pow_rat":
             r0 = eval_expr_acb(a[0], env, prec)
             p, q = int(a[1]), int(a[2])
-            if not r0.defined or (p <= 0 and r0.val.contains(0)):
+            if q <= 0 or not r0.defined or (p <= 0 and r0.val.contains(0)):
                 return BallEvalResult(flint.acb(0), False, False)
             exp_ball = flint.acb(flint.arb(p) / flint.arb(q))
             sc = _in_slit_plane(r0.val)
@@ -180,6 +180,37 @@ def eval_expr_acb(e: Expr, env: Mapping[str, ComplexRat], prec: int = 128) -> Ba
                 return BallEvalResult(flint.acb(0), False, False)
             return BallEvalResult(r0.val.atanh(), True, r0.off_cut and _away_from_unit_rays_real(r0.val))
         raise ValueError(f"Unknown Expr op: {op}")
+
+
+@dataclass(frozen=True)
+class ArbWitness:
+    prec: int
+    ball_in: BallEvalResult
+    ball_out: BallEvalResult
+
+
+def eval_disjoint_acb(
+    e_in: Expr,
+    e_out: Expr,
+    env: Mapping[str, ComplexRat],
+    precs: Sequence[int] = (128, 256, 512),
+) -> ArbWitness | None:
+    """Re-evaluate from the exact environment until finite, defined balls separate.
+
+    Overlap (equivalently, a difference enclosure containing zero) is inconclusive.
+    A domain guard that could not exclude a pole may also resolve at higher precision.
+    """
+    for prec in precs:
+        with flint.ctx.workprec(prec):
+            lhs = eval_expr_acb(e_in, env, prec)
+            rhs = eval_expr_acb(e_out, env, prec)
+            if not (lhs.defined and rhs.defined and lhs.val.is_finite() and rhs.val.is_finite()):
+                continue
+            if not lhs.val.overlaps(rhs.val):
+                return ArbWitness(prec, lhs, rhs)
+            if lhs.val.is_exact() and rhs.val.is_exact():
+                break
+    return None
 
 
 def candidate_points_for_dom(dom: VarDom) -> list[ComplexRat]:

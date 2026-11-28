@@ -33,7 +33,7 @@ Every entry below pairs:
 | **F19** | SymPy 1.14.0 & Maxima 5.50.0 | Transcendental solver | `solveset(log(z) - 2*pi*I, z, S.Complexes)` / `solve(...)` | `{1}` / `[z = 1]` | `z = 1` | `log(1) = 0 != 2*pi*I` (true set `∅`) | `solvers/solveset.py:550` / `solve.lisp:857` | `f19_sympy_solveset_log_range_false` |
 | **F20** | SymPy 1.14.0 | Real fractional-power solver | `solveset(x**Rational(1,3) + 2, x, S.Reals)` | `{-8}` | `x = -8` | `(-8)**(1/3) + 2 = 3 + i*sqrt(3) != 0` | `solvers/solveset.py:284–291` (`_invert_real`) | `f20_sympy_solveset_real_cube_root_false` |
 | **F21** | SymPy 1.14.0 | Missing real root | `solveset((x-2)*(sqrt(3+4*I*x)-(2+I)), x, S.Reals)` | `{2}` (drops `1`) | `x = 1` (`OffBranchCut`) | `{1, 2}` vs `{2}` | `solvers/solveset.py:266–281` (`[0,oo)` filter) | `f21_sympy_solveset_missed_real_root_false` |
-| **F22** | Maxima 5.50.0, Sage 10.10, SymPy 1.14.0 | Nonlinear ODE IVP (Venselaar) | `y' = 2*y*(x*sqrt(y) - 1), y(0) = 1` (`ode2`+`ic1` / `desolve`) | `1 / (x + 1 - 2*e^x)^2` | all `x != 0` (e.g. `x = 1`) | `(1+x)^(-2)` solves; CAS residual `!= 0` for all `x != 0` | `ode2.mac:150,339` (`solvebernoulli` + `ic1`) | `f22_maxima_sage_sympy_venselaar_ivp_false` |
+| **F22** | Maxima 5.50.0, Sage 10.10, SymPy 1.14.0 | Nonlinear ODE IVP (Venselaar) | `y' = 2*y*(x*sqrt(y) - 1), y(0) = 1` (`ode2`+`ic1` / `desolve`) | Maxima and Sage return `1 / (x + 1 - 2*e^x)^2`. SymPy includes this branch at `C1 = -2` in its unrestricted `dsolve` family. Its `checkodesol` rejects that specialization, and `dsolve(..., ics={y(0): 1})` raises `NotImplementedError`. | all `x != 0` (e.g. `x = 1`) | `(1+x)^(-2)` is the unique positive solution on `(-1,∞)`. The CAS branch solves the sign-flipped ODE and fails the original for every `x != 0`. | `ode2.mac:150,339` (`solvebernoulli` + `ic1`) | `f22_maxima_sage_sympy_venselaar_ivp_false` |
 | **F23** | SymPy 1.14.0 | Parametric pole integral | `integrate(1 / (x - a)**2, (x, 0, 2))` | `-1/(2 - a) - 1/a` | `a = 1` | `+oo` (`¬IntervalIntegrable`) vs `-2` | Missing interior parameter-pole guard | `f23_sympy_parametric_pole_integral_false` |
 
 ---
@@ -44,7 +44,7 @@ Every entry below pairs:
    ```sh
    cd lean && lake build
    ```
-2. **Live CAS + 256-bit `Arb` verification** (runs standalone checks against whichever of `sympy`, `sage`, `fricas`, `maxima`, `icas`, and `python-flint` are on `PATH`, or `--require-all` to require every system):
+2. **Live CAS + adaptive-precision `Arb` verification** (runs standalone checks against whichever of `sympy`, `sage`, `fricas`, `maxima`, `icas`, and `python-flint` are on `PATH`, or `--require-all` to require every system):
    ```sh
    python3 repros/verify_findings.py --require-all
    ```
