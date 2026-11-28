@@ -6,6 +6,19 @@ import CasAudit.Findings.SpecBridge
 import CasAudit.Loci
 import CasAudit.Teeth
 import CasAudit.VenselaarUniqueness
+import CasAudit.FriCAS.ElemntryKernel
+import CasAudit.FriCAS.Principal
+import CasAudit.FriCAS.ElemntryTrig
+import CasAudit.FriCAS.ElemntryHyp
+import CasAudit.Liouville.DeriveRatFunc
+import CasAudit.Liouville.PolynomialPart
+import CasAudit.Liouville.Poles
+import CasAudit.Liouville.Risch
+import CasAudit.Liouville.Transcendental
+import CasAudit.Liouville.PoleReduction
+import CasAudit.Liouville.Tower
+import CasAudit.Liouville.Constants
+import CasAudit.Liouville.Certificates
 
 set_option leancert.trust "kernel"
 
@@ -125,7 +138,14 @@ private def checkFindingAxioms : Lean.CoreM Unit := do
   let env ← Lean.getEnv
   let original := #[`CasAudit.Findings.BranchCuts, `CasAudit.Findings.CalculusAndSolvers]
   let modules := original ++ #[`CasAudit.Expr, `CasAudit.Loci, `CasAudit.Teeth,
-    `CasAudit.VenselaarUniqueness, `CasAudit.Findings.SpecBridge]
+    `CasAudit.VenselaarUniqueness, `CasAudit.Findings.SpecBridge,
+    `CasAudit.FriCAS.ElemntryKernel, `CasAudit.FriCAS.Principal,
+    `CasAudit.FriCAS.ElemntryTrig, `CasAudit.FriCAS.ElemntryHyp,
+    `CasAudit.Liouville.DeriveRatFunc, `CasAudit.Liouville.PolynomialPart,
+    `CasAudit.Liouville.Poles, `CasAudit.Liouville.Risch,
+    `CasAudit.Liouville.Transcendental, `CasAudit.Liouville.PoleReduction,
+    `CasAudit.Liouville.Tower, `CasAudit.Liouville.Constants,
+    `CasAudit.Liouville.Certificates]
   let mut count : Nat := 0
   for modName in modules do
     let some idx := env.getModuleIdx? modName
