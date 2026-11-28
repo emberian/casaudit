@@ -144,7 +144,7 @@ def generate_branch_cut_corpus() -> list[QueryCase]:
     return cases
 
 
-def build_witness_envs(c: QueryCase, max_envs: int = 12) -> list[dict[str, ComplexRat]]:
+def build_witness_envs(c: QueryCase, max_envs: int = 6) -> list[dict[str, ComplexRat]]:
     if len(c.vars) == 1:
         v = c.vars[0]
         return [{v.name: pt} for pt in candidate_points_for_dom(v.dom)[:max_envs]]

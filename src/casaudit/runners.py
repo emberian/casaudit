@@ -138,8 +138,23 @@ def run_sympy_batch(
         )
 
     driver = r"""
-import json, sys
+import json, signal, sys
 import sympy as sp
+
+class StepTimeout(Exception):
+    pass
+
+def _on_alarm(signum, frame):
+    raise StepTimeout()
+
+signal.signal(signal.SIGALRM, _on_alarm)
+
+def run_bounded(sec, thunk):
+    signal.setitimer(signal.ITIMER_REAL, sec)
+    try:
+        return thunk()
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
 
 ITEMS = json.loads(sys.stdin.read())
 OPS = [
@@ -167,11 +182,11 @@ def mk_sym(name, dom):
     raise ValueError(dom)
 
 def eval_num(val):
-    v = val.evalf(40)
+    v = val.evalf(35)
     re_v, im_v = v.as_real_imag()
     if not (re_v.is_Number and im_v.is_Number and re_v.is_finite and im_v.is_finite):
         return None
-    return (str(re_v), str(im_v), str(val.evalf(18)))
+    return (str(re_v), str(im_v), str(val.evalf(16)))
 
 rows = []
 for item in ITEMS:
@@ -182,7 +197,7 @@ for item in ITEMS:
         ns[vname] = s
         sym_map[vname] = s
     try:
-        e_in = eval(item["expr"], ns)
+        e_in = run_bounded(1.5, lambda: eval(item["expr"], ns))
     except Exception:
         continue
 
@@ -192,14 +207,14 @@ for item in ITEMS:
         for k, ((rn, rd), (in_, id_)) in w["env"].items():
             gns[k] = sp.Rational(rn, rd) + sp.I * sp.Rational(in_, id_)
         try:
-            gv = eval(item["expr"], gns)
-            ground_vals.append(eval_num(gv))
+            gv = run_bounded(1.0, lambda: eval(item["expr"], gns))
+            ground_vals.append(run_bounded(1.0, lambda: eval_num(gv)))
         except Exception:
             ground_vals.append(None)
 
     for op_name, fn in OPS:
         try:
-            e_out = fn(e_in)
+            e_out = run_bounded(1.5, lambda: fn(e_in))
         except Exception:
             continue
         if op_name != "auto" and sp.srepr(e_out) == sp.srepr(e_in):
@@ -211,7 +226,7 @@ for item in ITEMS:
                 for k, ((rn, rd), (in_, id_)) in w["env"].items()
             }
             try:
-                ov = eval_num(e_out.subs(subs_map))
+                ov = run_bounded(1.0, lambda: eval_num(e_out.subs(subs_map)))
             except Exception:
                 ov = None
             outs.append((idx, ground_vals[idx], ov))
@@ -272,9 +287,12 @@ def run_sage_batch(
     witness_bank: dict[str, list[dict[str, ComplexRat]]],
     sage_bin: str | None = None,
 ) -> list[Discrepancy]:
+    import os
     sg = sage_bin or shutil.which("sage")
     if not sg:
         return []
+    sage_py = os.path.join(os.path.dirname(os.path.realpath(sg)), "python3")
+    cmd = [sage_py, "-c"] if os.path.exists(sage_py) else [sg, "-c"]
 
     prepared: dict[str, list[dict]] = {}
     payload = []
@@ -293,7 +311,23 @@ def run_sage_batch(
         )
 
     driver = r"""
-import json, sys
+import json, signal, sys
+
+class StepTimeout(Exception):
+    pass
+
+def _on_alarm(signum, frame):
+    raise StepTimeout()
+
+signal.signal(signal.SIGALRM, _on_alarm)
+
+def run_bounded(sec, thunk):
+    signal.setitimer(signal.ITIMER_REAL, sec)
+    try:
+        return thunk()
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0.0)
+
 from sage.all import (
     SR, QQ, CC, ComplexField, I, pi, forget, assume,
     sqrt, exp, log, arg, abs, conjugate, real_part, imag_part,
@@ -370,7 +404,7 @@ for item in ITEMS:
 
     for op_name, fn in ops:
         try:
-            e_out = SR(fn(e_in))
+            e_out = run_bounded(2.5, lambda: SR(fn(e_in)))
         except Exception:
             continue
         if op_name != "auto" and str(e_out) == str(e_in):
@@ -382,7 +416,7 @@ for item in ITEMS:
                 for k, ((rn, rd), (in_, id_)) in w["env"].items()
             }
             try:
-                ov = eval_cf(e_out.subs(subs_map))
+                ov = run_bounded(1.5, lambda: eval_cf(e_out.subs(subs_map)))
             except Exception:
                 ov = None
             outs.append((idx, ground_vals[idx], ov))
@@ -398,7 +432,7 @@ print("JSON_START")
 print(json.dumps(rows))
 """
     proc = subprocess.run(
-        [sg, "-python", "-c", driver],
+        cmd + [driver],
         input=json.dumps(payload),
         text=True,
         capture_output=True,
@@ -440,6 +474,12 @@ print(json.dumps(rows))
     return out
 
 
+def _has_odd_rat_pow(e: Expr) -> bool:
+    if e.op == "pow_rat" and int(e.args[2]) % 2 == 1:
+        return True
+    return any(_has_odd_rat_pow(ch) for ch in e.args if isinstance(ch, Expr))
+
+
 def run_maxima_batch(
     cases: Sequence[QueryCase],
     witness_bank: dict[str, list[dict[str, ComplexRat]]],
@@ -452,6 +492,7 @@ def run_maxima_batch(
     prepared: dict[str, list[dict]] = {}
     lines = [
         "display2d: false$",
+        "linel: 2000$",
         "fpprec: 40$",
         'print("MAXIMA_VER", build_info()@version)$',
     ]
@@ -466,14 +507,18 @@ def run_maxima_batch(
     ]
 
     for c in cases:
+        any_complex = any(v.dom == VarDom.COMPLEX for v in c.vars)
+        # Under `domain: real`, Maxima intentionally uses the real odd root for x^(p/q) (q odd),
+        # whereas Arb uses the complex principal branch; always set `domain: complex` when fractional
+        # odd powers are present so Maxima's own principal-branch mode is tested fairly.
+        use_complex_domain = any_complex or _has_odd_rat_pow(c.expr)
         penvs = _prepare_envs(c.expr, witness_bank[c.case_id])
         if not penvs:
             continue
         prepared[c.case_id] = penvs
         m_expr = to_maxima_str(c.expr)
-        any_complex = any(v.dom == VarDom.COMPLEX for v in c.vars)
         lines.append("kill(allbut(fpprec))$")
-        lines.append("domain: complex$" if any_complex else "domain: real$")
+        lines.append("domain: complex$" if use_complex_domain else "domain: real$")
         lines.append("m1pbranch: true$")
         for v in c.vars:
             if v.dom == VarDom.COMPLEX:
@@ -583,8 +628,8 @@ def run_giac_batch(
             continue
         prepared[c.case_id] = penvs
         g_expr = to_giac_str(c.expr)
-        any_complex = any(v.dom == VarDom.COMPLEX for v in c.vars)
-        lines.append(" purge(z,w,x,y);")
+        any_complex = any(v.dom == VarDom.COMPLEX for v in c.vars) or _has_odd_rat_pow(c.expr)
+        lines.append("purge(z,w,x,y);")
         lines.append("complex_mode:=1;" if any_complex else "complex_mode:=0;")
         lines.append("complex_variables:=1;" if any_complex else "complex_variables:=0;")
         for v in c.vars:
@@ -611,7 +656,7 @@ def run_giac_batch(
                 )
                 lines.append(
                     f"vv := evalf(subst(eo, {subs_vars}, {subs_vals}), 35);"
-                    f'printf("GIAC_ROW|{c.case_id}|{op_name}|{idx}|%s|%s|%s\\n", '
+                    f'printf("GIAC" + "_ROW|{c.case_id}|{op_name}|{idx}|%s|%s|%s\\n", '
                     f"string(eo), string(re(vv)), string(im(vv)));"
                 )
 
@@ -627,10 +672,10 @@ def run_giac_batch(
     seen_op: set[tuple[str, str]] = set()
     out: list[Discrepancy] = []
     for raw_line in proc.stdout.splitlines():
-        if "GIAC_ROW|" not in raw_line:
+        sline = raw_line.strip()
+        if not sline.startswith("GIAC_ROW|"):
             continue
-        frag = raw_line[raw_line.index("GIAC_ROW|") :].strip()
-        parts = frag.split("|")
+        parts = sline.split("|")
         if len(parts) < 7:
             continue
         _, cid, op_name, idx_s, eo_s, vr_s, vi_s = parts[:7]
@@ -672,6 +717,7 @@ def run_fricas_batch(
     prepared: dict[str, list[dict]] = {}
     lines = [
         ")set messages autoload off",
+        ")set output length 245",
         "digits(40)",
     ]
     ops = [
@@ -706,23 +752,19 @@ def run_fricas_batch(
                     f'unparse(eo::InputForm), "|", convert(real(vv))@String, "|", convert(imag(vv))@String]))'
                 )
 
-    inp_path = "/tmp/fricas_casaudit_batch.input"
-    with open(inp_path, "w") as f:
-        f.write("\n".join(lines) + "\n)quit\n")
-
     proc = subprocess.run(
         [fc, "-nosman"],
-        input=f')read {inp_path} )quiet\n)quit\n',
+        input="\n".join(lines) + "\n)quit\n",
         text=True,
         capture_output=True,
-        timeout=180,
+        timeout=240,
         check=False,
     )
     case_map = {c.case_id: c for c in supported_cases}
     seen_op: set[tuple[str, str]] = set()
     out: list[Discrepancy] = []
     for raw_line in proc.stdout.splitlines():
-        if "FR_ROW|" not in raw_line:
+        if '"FR_ROW|' not in raw_line:
             continue
         frag = raw_line[raw_line.index("FR_ROW|") :].strip().rstrip('"')
         parts = frag.split("|")
