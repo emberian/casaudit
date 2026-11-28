@@ -1,0 +1,96 @@
+F26  Giac 2.0.0 (giac 2.0.0.19, icas)  asin(sin(z)) in complex mode
+Reproduce: pipe the numbered inputs below to `icas`.
+
+Session 1
+$ icas < input   (stdout)
+0>> complex_mode:=1;
+1
+1>> assume(z,complex);
+complex
+2>> f:=asin(sin(z));
+(-1)^(floor(z/pi+1/2+i/2))*(z-floor(z/pi+1/2+i/2)*pi)
+3>> [f,evalf(asin(evalf(sin(1+4*i)))),evalf(subst(f,z=1+4*i))];
+[(-1)^(floor(z/pi+1/2+i/2))*(z-floor(z/pi+1/2+i/2)*pi),1.00000000001+4.0*i,0.432139182637e-1+0.370951449048e-1*i]
+4>> asin(sin(1+4*i));
+i*pi-1-4*i
+5>> evalf(asin(sin(1+4*i)));
+-1.00000000000-0.858407346410*i
+6>> round(1/pi+4*i/pi);
+floor(1/pi+4*i/pi+1/2+i/2)
+7>> purge(z);
+assume[complex]
+8>> complex_mode:=0;
+0
+9>> g:=asin(sin(z));
+(-1)^(floor(z/pi+1/2))*(z-floor(z/pi+1/2)*pi)
+10>> [evalf(subst(g,z=2)),evalf(asin(sin(2.0)))];
+[1.14159265359,1.14159265359]
+(stderr) Warning: floor value will use approx. evaluation, result might be wrong
+
+Session 2 (denotation of floor, round and (-1)^w; further points)
+$ icas < input   (stdout)
+0>> floor(1.7+2.3*i);
+1+2*i
+1>> round(1.7+2.3*i);
+2+2*i
+2>> round(1.7-2.5*i);
+2-2*i
+3>> floor(-1.5-0.5*i);
+-2-i
+4>> evalf((-1)^i);
+0.0432139182638
+5>> evalf(exp(-pi));
+0.0432139182638
+6>> complex_mode:=1;
+1
+7>> assume(z,complex);
+complex
+8>> f:=asin(sin(z));
+(-1)^(floor(z/pi+1/2+i/2))*(z-floor(z/pi+1/2+i/2)*pi)
+9>> evalf(subst(f,z=1+i));
+1.0+i
+10>> evalf(asin(evalf(sin(1+i))));
+1.00000000000+i
+11>> evalf(subst(f,z=1-2*i));
+23.1406926328+26.4172447086*i
+12>> evalf(asin(evalf(sin(1-2*i))));
+1.00000000000-2.00000000000*i
+13>> evalf(subst(f,z=4+i));
+-0.858407346410-i
+14>> evalf(asin(evalf(sin(4+i))));
+-0.85840734641-1.0*i
+15>> evalf(sin(subst(f,z=1+4*i)));
+0.0432301960067+0.0370690138686*i
+16>> evalf(sin(1+4*i));
+22.9790855779+14.7448051886*i
+17>> evalf(sin(asin(sin(1+4*i))));
+-1.17100640572-0.522894690297*i
+(stderr) Warning: floor value will use approx. evaluation, result might be wrong
+
+Reading
+  line 2 of session 1: the symbolic result is (-1)^n*(z-n*pi), n = floor(z/pi+1/2+i/2).
+  line 3: at z = 1+4i the principal value (numeric asin of numeric sin) is 1+4i; the
+          symbolic result evaluates to 0.0432139182637+0.0370951449048i.
+  line 4: exact ground input asin(sin(1+4*i)) returns i*pi-1-4*i, a third value.
+  session 2, lines 15-17: sin of the symbolic result, and sin of the exact ground result,
+          both differ from sin(1+4i). Neither is an inverse sine of sin(1+4i) on any branch.
+  session 2, lines 9-14: the symbolic result is right at 1+i and 4+i (|Im z| < pi/2) and
+          wrong at 1-2i.
+
+Source (giac 2.0.0 tarball giac_2.0.0-19.tar.gz,
+sha256 edfb8a57cc4d943c8df616b5f8d34752314f8443f4359ded8704572f591c0391), src/usual.cc:
+  2318    if (e.is_symb_of_sommet(at_sin) && has_evalf(e._SYMBptr->feuille,a,1,contextptr)){
+  2319      // asin(sin(a))==a-2*k*pi or pi-a-2*k*pi
+  2320      gen n=_round(a/cste,contextptr);
+  2321      b=a-n*cste; // in [-pi/2,pi/2]
+  2322      if (n.type==_INT_ && n.val%2==0)
+  2323        return e._SYMBptr->feuille-n*cste;
+  2324      return n*cste-e._SYMBptr->feuille;
+  2325    }
+  2326    if (e.is_symb_of_sommet(at_sin)){
+  2327      a=e._SYMBptr->feuille;
+  2328      gen n=_round(a/cste,contextptr);
+  2329      return symbolic(at_pow,makesequence(-1,n))*(a-n*cste);
+  2330    }
+The source comment states the intended identity for a real angle. `_round` is applied to
+the complex quotient a/pi, so the index n is complex when Im a is outside [-pi/2, pi/2).
