@@ -125,11 +125,19 @@ def parse_elementary(text: str, symbols):
     import ast
     import sympy as sp
 
-    constants = {"i": sp.I, "I": sp.I, "pi": sp.pi, "e": sp.E}
-    functions = {"ln": sp.log, "log": sp.log, "exp": sp.exp, "sqrt": sp.sqrt,
-                 "abs": sp.Abs, "arg": sp.arg, "carg": sp.arg, "sin": sp.sin,
-                 "cos": sp.cos, "sinh": sp.sinh, "acosh": sp.acosh,
-                 "atanh": sp.atanh, "acos": sp.acos}
+    constants = {"i": sp.I, "I": sp.I, "pi": sp.pi, "e": sp.E, "E": sp.E}
+    functions = {
+        "ln": sp.log, "log": sp.log, "exp": sp.exp, "sqrt": sp.sqrt,
+        "abs": sp.Abs, "Abs": sp.Abs, "cabs": sp.Abs, "arg": sp.arg, "carg": sp.arg,
+        "conjugate": sp.conjugate, "conj": sp.conjugate, "re": sp.re, "im": sp.im,
+        "realpart": sp.re, "imagpart": sp.im, "real_part": sp.re, "imag_part": sp.im,
+        "sin": sp.sin, "cos": sp.cos, "tan": sp.tan, "sinh": sp.sinh, "cosh": sp.cosh,
+        "tanh": sp.tanh, "asin": sp.asin, "acos": sp.acos, "atan": sp.atan,
+        "asinh": sp.asinh, "acosh": sp.acosh, "atanh": sp.atanh, "arcsin": sp.asin,
+        "arccos": sp.acos, "arctan": sp.atan, "arcsinh": sp.asinh, "arccosh": sp.acosh,
+        "arctanh": sp.atanh,
+    }
+
     def decode(node):
         if isinstance(node, ast.Constant) and type(node.value) is int:
             return sp.Integer(node.value)
@@ -155,6 +163,14 @@ def parse_elementary(text: str, symbols):
                 return sp.Mul(a, sp.Pow(b, -1, evaluate=False), evaluate=False)
             if isinstance(node.op, ast.Pow):
                 return sp.Pow(a, b, evaluate=False)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and not node.keywords:
+            # Gaussian integer coefficients and the nullary pi in FriCAS InputForm.
+            if node.func.id == "pi" and not node.args:
+                return sp.pi
+            if node.func.id == "complex" and len(node.args) == 2:
+                real, imag = map(decode, node.args)
+                if real.is_Integer and imag.is_Integer:
+                    return real + sp.I * imag
         if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
                 and node.func.id in functions and len(node.args) == 1 and not node.keywords):
             return functions[node.func.id](decode(node.args[0]), evaluate=False)
