@@ -1,23 +1,17 @@
-✔ [3789/3811] Built CasAudit.Liouville.DeriveRatFunc (5.6s)
-✔ [3790/3811] Built CasAudit.Findings.CalculusAndSolvers (7.1s)
-✔ [3791/3811] Built CasAudit.Expr (7.7s)
-✔ [3792/3811] Built CasAudit.Liouville.PolynomialPart (3.5s)
-✔ [3793/3811] Built CasAudit.VenselaarUniqueness (3.3s)
-✔ [3794/3811] Built CasAudit.Loci (3.5s)
-✔ [3795/3811] Built CasAudit.Teeth (4.3s)
-✔ [3796/3811] Built CasAudit.FriCAS.ElemntryKernel (4.8s)
-✔ [3797/3811] Built CasAudit.Liouville.Poles (2.1s)
-✔ [3798/3811] Built CasAudit.Liouville.Transcendental (4.6s)
-✔ [3799/3811] Built CasAudit.Liouville.Risch (3.6s)
-✔ [3800/3811] Built CasAudit.Liouville.Tower (3.0s)
-✔ [3801/3811] Built CasAudit.Liouville.Constants (2.6s)
-✔ [3802/3811] Built CasAudit.Findings.BranchCuts (10s)
-✔ [3803/3811] Built CasAudit.Liouville.PoleReduction (4.6s)
-✔ [3804/3811] Built CasAudit.FriCAS.Principal (6.2s)
-✔ [3805/3811] Built CasAudit.Liouville.Certificates (3.2s)
-✔ [3806/3811] Built CasAudit.FriCAS.ElemntryTrig (4.3s)
-✔ [3807/3811] Built CasAudit.FriCAS.ElemntryHyp (5.3s)
-✔ [3808/3811] Built CasAudit.Findings.SpecBridge (8.2s)
-✔ [3809/3811] Built CasAudit.Audit (2.8s)
-✔ [3810/3811] Built CasAudit (2.1s)
-Build completed successfully (3811 jobs).
+ℹ [3819/3822] Built CasAudit.Findings.DroppedLeads (14s)
+info: CasAudit/Findings/DroppedLeads.lean:541:0: 'CasAudit.Findings.f26_giac_asin_sin_complex_period_index_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CasAudit/Findings/DroppedLeads.lean:542:0: 'CasAudit.Findings.f26_giac_asin_sin_not_a_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Findings/DroppedLeads.lean:543:0: 'CasAudit.Findings.giac_asin_sin_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Findings/DroppedLeads.lean:544:0: 'CasAudit.Findings.principalArcsin_sin_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Findings/DroppedLeads.lean:545:0: 'CasAudit.Findings.f27_giac_integrate_simple_pole_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Findings/DroppedLeads.lean:546:0: 'CasAudit.Findings.giac_odd_about_midpoint_rule_sound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Findings/DroppedLeads.lean:547:0: 'CasAudit.Findings.f28_sympy_integrate_cpow_mul_missing_convergence_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CasAudit/Findings/DroppedLeads.lean:548:0: 'CasAudit.Findings.sympy_cpow_mul_first_branch_sound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Findings/DroppedLeads.lean:549:0: 'CasAudit.Findings.fricas_rootSimp_sqrt_sq_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3820/3822] Built CasAudit.Audit (7.9s)
+✔ [3821/3822] Built CasAudit (6.9s)
+Build completed successfully (3822 jobs).

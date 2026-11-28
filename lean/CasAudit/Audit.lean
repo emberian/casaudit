@@ -3,6 +3,7 @@ import CasAudit.Expr
 import CasAudit.Findings.BranchCuts
 import CasAudit.Findings.CalculusAndSolvers
 import CasAudit.Findings.SpecBridge
+import CasAudit.Findings.DroppedLeads
 import CasAudit.Loci
 import CasAudit.Teeth
 import CasAudit.VenselaarUniqueness
@@ -19,6 +20,15 @@ import CasAudit.Liouville.PoleReduction
 import CasAudit.Liouville.Tower
 import CasAudit.Liouville.Constants
 import CasAudit.Liouville.Certificates
+import CasAudit.Liouville.ExpLaurent
+import CasAudit.Liouville.RischDE
+import CasAudit.Liouville.ExpPoly
+import CasAudit.Liouville.Generated.ExpFamily00
+import CasAudit.Liouville.Generated.ExpFamily01
+import CasAudit.Liouville.Generated.ExpFamily02
+import CasAudit.Liouville.Generated.ExpFamily03
+import CasAudit.Liouville.Generated.ExpFamily04
+import CasAudit.Liouville.Generated.ExpFamily05
 
 set_option leancert.trust "kernel"
 
@@ -27,8 +37,9 @@ set_option leancert.trust "kernel"
 
 1. Instantiates `RefutesRewriteOffCut` directly on `CasAudit.CasExpr` trees so the shared
    AST semantics (`eval`, `OffBranchCut`, `EnvSatisfies`) is exercised end-to-end.
-2. Checks the 25 findings, the expression semantics and the locus, mutation and IVP
-   proofs with `Lean.collectAxioms`. Every audited theorem must use only `propext`,
+2. Checks the 28 findings, the expression semantics, the locus, mutation and IVP proofs,
+   the FriCAS rule theorems and the Liouville development including the generated
+   certificates with `Lean.collectAxioms`. Every audited theorem must use only `propext`,
    `Classical.choice` and `Quot.sound`.
 -/
 
@@ -134,10 +145,19 @@ private def checkAxioms (declName : Lean.Name) : Lean.CoreM Unit := do
   unless extra.isEmpty do
     throwError "{declName} uses disallowed axioms: {extra}"
 
+/-- The finding number of a theorem named `fNN_…`. -/
+private def findingNumber? (s : String) : Option Nat :=
+  match s.toList with
+  | 'f' :: a :: b :: '_' :: _ =>
+    if a.isDigit && b.isDigit then some ((a.toNat - '0'.toNat) * 10 + (b.toNat - '0'.toNat))
+    else none
+  | _ => none
+
 private def checkFindingAxioms : Lean.CoreM Unit := do
   let env ← Lean.getEnv
-  let original := #[`CasAudit.Findings.BranchCuts, `CasAudit.Findings.CalculusAndSolvers]
-  let modules := original ++ #[`CasAudit.Expr, `CasAudit.Loci, `CasAudit.Teeth,
+  let findings := #[`CasAudit.Findings.BranchCuts, `CasAudit.Findings.CalculusAndSolvers,
+    `CasAudit.Findings.DroppedLeads]
+  let modules := findings ++ #[`CasAudit.Expr, `CasAudit.Loci, `CasAudit.Teeth,
     `CasAudit.VenselaarUniqueness, `CasAudit.Findings.SpecBridge,
     `CasAudit.FriCAS.ElemntryKernel, `CasAudit.FriCAS.Principal,
     `CasAudit.FriCAS.ElemntryTrig, `CasAudit.FriCAS.ElemntryHyp,
@@ -145,20 +165,29 @@ private def checkFindingAxioms : Lean.CoreM Unit := do
     `CasAudit.Liouville.Poles, `CasAudit.Liouville.Risch,
     `CasAudit.Liouville.Transcendental, `CasAudit.Liouville.PoleReduction,
     `CasAudit.Liouville.Tower, `CasAudit.Liouville.Constants,
-    `CasAudit.Liouville.Certificates]
-  let mut count : Nat := 0
+    `CasAudit.Liouville.Certificates, `CasAudit.Liouville.ExpLaurent,
+    `CasAudit.Liouville.RischDE, `CasAudit.Liouville.ExpPoly,
+    `CasAudit.Liouville.Generated.ExpFamily00, `CasAudit.Liouville.Generated.ExpFamily01,
+    `CasAudit.Liouville.Generated.ExpFamily02, `CasAudit.Liouville.Generated.ExpFamily03,
+    `CasAudit.Liouville.Generated.ExpFamily04, `CasAudit.Liouville.Generated.ExpFamily05]
+  let mut seen : Array Nat := #[]
+  let mut generated : Nat := 0
   for modName in modules do
     let some idx := env.getModuleIdx? modName
       | throwError "missing module {modName}"
     for declName in env.header.moduleData[idx.toNat]!.constNames do
       let info ← Lean.getConstInfo declName
-      if original.contains modName && declName.getPrefix == `CasAudit.Findings &&
-          declName.getString!.startsWith "f" then
-        unless info.isTheorem do throwError "{declName} is not a theorem"
-        count := count + 1
+      if findings.contains modName && declName.getPrefix == `CasAudit.Findings then
+        if let some n := findingNumber? declName.getString! then
+          unless info.isTheorem do throwError "{declName} is not a theorem"
+          unless seen.contains n do seen := seen.push n
+      if declName.getPrefix == `CasAudit.Liouville.Generated && info.isTheorem then
+        generated := generated + 1
       if info.isTheorem then checkAxioms declName
-  unless count == 25 do
-    throwError "expected 25 verified finding theorems in CasAudit.Findings, found {count}"
+  unless seen.size == 28 && (List.range 28).all (fun i => seen.contains (i + 1)) do
+    throwError "expected theorems for findings 1 to 28 in CasAudit.Findings, found {seen}"
+  unless generated == 120 do
+    throwError "expected 120 generated Liouville certificates, found {generated}"
   for declName in #[``ast_f06_refutes_offcut, ``ast_f07_refutes_offcut, ``ast_f11_refutes_offcut] do
     checkAxioms declName
 
