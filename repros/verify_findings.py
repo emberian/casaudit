@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone reproducer for confirmed CAS wrong answers F01-F23.
+"""Standalone reproducer for confirmed CAS wrong answers F01-F25.
 
 Checks each finding against both:
 1. The live target CAS binary (SymPy, SageMath, FriCAS, Maxima, Giac) on PATH, and
@@ -190,12 +190,13 @@ def check_fricas(fricas_bin: str) -> list[tuple[str, bool, str]]:
         'print(concat(["FR08|", unparse(sinh(acoth(z))::InputForm)]))',
         'print(concat(["FR09|", unparse(sin(asec(z))::InputForm)]))',
         'print(concat(["FR10|", unparse(sinh(acosh(z))::InputForm)]))',
+        'print(concat(["FR24|", unparse(normalize(asin(sin(z)))::InputForm)]))',
         ")quit",
     ]) + "\n"
     raw = run_cmd([fricas_bin, "-nosman"], stdin=script, timeout=90)
     kv: dict[str, str] = {}
     for line in raw.splitlines():
-        for tag in ("FR06", "FR07", "FR08", "FR09", "FR10"):
+        for tag in ("FR06", "FR07", "FR08", "FR09", "FR10", "FR24"):
             if f'"{tag}|' in line:
                 kv[tag] = line.split(f"{tag}|", 1)[1].strip().rstrip('"')
     return [
@@ -204,6 +205,7 @@ def check_fricas(fricas_bin: str) -> list[tuple[str, bool, str]]:
         rewrite("F08 FriCAS sinh(acoth(z))", "sinh(atanh(1/z))", kv["FR08"], z=2),
         rewrite("F09 FriCAS sin(asec(z))", "sin(acos(1/z))", kv["FR09"], z=-2),
         rewrite("F10 FriCAS sinh(acosh(z))", "sinh(acosh(z))", kv["FR10"], z=(-2, 1)),
+        rewrite("F24 FriCAS normalize(asin(sin(z)))", "asin(sin(z))", kv["FR24"], z=Fraction(1, 2)),
     ]
 
 
@@ -224,15 +226,32 @@ def check_maxima(maxima_bin: str) -> list[tuple[str, bool, str]]:
         "s22: ode2('diff(y,x)=2*y*(x*sqrt(y)-1), y, x)$",
         "f22: rhs(ic1(s22, x=0, y=1))$",
         'print("MX22|", string(f22))$',
+        "kill(all)$ display2d:false$ linel:1000$ domain:complex$ m1pbranch:true$",
+        "f25_rf: rectform((1/x)^(2/3))$",
+        'print("MX25_SYM|", string(f25_rf))$',
+        'print("MX25|", string(rectform(subst(x=-2, f25_rf))))$',
+        'print("MX25_GND|", string(rectform((1/(-2))^(2/3))))$',
         "quit()$",
     ]) + "\n"
     raw = run_cmd([maxima_bin, "--very-quiet"], stdin=script, timeout=90)
     kv: dict[str, str] = {}
     for line in raw.splitlines():
-        for tag in ("MX04", "MX11", "MX12", "MX17", "MX19", "MX22"):
+        for tag in ("MX04", "MX11", "MX12", "MX17", "MX19", "MX22", "MX25_SYM", "MX25", "MX25_GND"):
             if f"{tag}|" in line:
                 kv[tag] = line.split(f"{tag}|", 1)[1].strip().strip('" ')
     integral = eval_expr_acb(as_ir(kv["MX17"], ["a"]), witness_env({"a": 1}), 256)
+    label25, ok25_arb, detail25 = rewrite(
+        f"F25 Maxima rectform((1/x)^(2/3)) -> {kv['MX25_SYM']} at x=-2",
+        "(1/x)^(2/3)",
+        kv["MX25"],
+        x=-2,
+    )
+    ok25_same_session = (
+        eval_disjoint_acb(as_ir(kv["MX25_GND"], {}), as_ir(kv["MX25"], {}), {}) is not None
+        and eval_disjoint_acb(
+            as_ir("(1/x)^(2/3)", {"x": 1}), as_ir(kv["MX25_GND"], {}), witness_env({"x": -2})
+        ) is None
+    )
     return [
         rewrite("F04 Maxima sqrt(1/x)-1/sqrt(x)", "sqrt(1/x)-1/sqrt(x)", kv["MX04"], x=-2),
         rewrite("F11 Maxima carg(z*w)", "arg(z*w)", kv["MX11"], z=(-2, 1), w=(-2, 1)),
@@ -241,6 +260,7 @@ def check_maxima(maxima_bin: str) -> list[tuple[str, bool, str]]:
          integral.defined and integral.val.is_finite() and bool(integral.val.real < 0), f"out={kv['MX17']}"),
         ("F19 Maxima solve(log(z)=2*pi*i, z)", kv["MX19"] == "[z = 1]", f"out={kv['MX19']}"),
         ("F22 Maxima ode2+ic1 Venselaar IVP", ivp_residual(kv["MX22"]), f"out={kv['MX22']}"),
+        (label25, ok25_arb and ok25_same_session, f"{detail25}, ground={kv['MX25_GND']}"),
     ]
 
 

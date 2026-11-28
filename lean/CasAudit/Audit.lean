@@ -13,7 +13,7 @@ set_option leancert.trust "kernel"
 
 1. Instantiates `RefutesRewriteOffCut` directly on `CasAudit.CasExpr` trees so the shared
    AST semantics (`eval`, `OffBranchCut`, `EnvSatisfies`) is exercised end-to-end.
-2. Checks the 23 original findings, the expression semantics and the locus, mutation and IVP
+2. Checks the 25 findings, the expression semantics and the locus, mutation and IVP
    proofs with `Lean.collectAxioms`. Every audited theorem must use only `propext`,
    `Classical.choice` and `Quot.sound`.
 -/
@@ -136,8 +136,8 @@ private def checkFindingAxioms : Lean.CoreM Unit := do
         unless info.isTheorem do throwError "{declName} is not a theorem"
         count := count + 1
       if info.isTheorem then checkAxioms declName
-  unless count == 23 do
-    throwError "expected 23 verified finding theorems in CasAudit.Findings, found {count}"
+  unless count == 25 do
+    throwError "expected 25 verified finding theorems in CasAudit.Findings, found {count}"
   for declName in #[``ast_f06_refutes_offcut, ``ast_f07_refutes_offcut, ``ast_f11_refutes_offcut] do
     checkAxioms declName
 
