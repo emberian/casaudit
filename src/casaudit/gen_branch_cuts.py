@@ -212,6 +212,8 @@ def main() -> None:
                     "cas_ground_in": h.cas_ground_in,
                     "cas_sym_out_at_witness": h.cas_sym_out_at_witness,
                     "off_branch_cut": h.off_branch_cut,
+                    "comparison": h.comparison,
+                    "precision": h.precision,
                 }
             )
     if args.out:
