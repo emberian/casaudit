@@ -1,0 +1,116 @@
+Rejected lead  FriCAS 1.4.0  rootSimp(sqrt(z^2)) returns z: documented behaviour
+Reproduce: fricas -nosman < input
+
+Input
+)set messages autoload off
+)set output length 200
+z := (z::Symbol)::Expression(Integer)
+e := sqrt(z^2)
+rootSimp(e)
+simplify(e)
+normalize(e)
+rootSimp(sqrt(z^2))
+eval(e, z = -1)
+eval(rootSimp(e), z = -1)
+rootSimp(sqrt(z)*sqrt(1/z))
+rootSimp(sqrt(z^3))
+rootSimp(sqrt(4*z^2))
+rootSimp(sqrt((z-1)^2))
+rootSimp(sqrt(z^2*(z+1)))
+rootSimp((z^3)^(1/3))
+w := (w::Symbol)::Expression(Complex(Integer))
+rootSimp(sqrt(w^2))
+rootSimp(sqrt(-w^2))
+)show AlgebraicManipulations
+)quit
+
+Output (banner removed, blank lines removed, long runs of spaces shortened)
+(1) -> (1) -> (1) ->
+   (1)  z
+    Type: Expression(Integer)
+(2) ->
+         +--+
+         | 2
+   (2)  \|z
+    Type: Expression(Integer)
+(3) ->
+   (3)  z
+    Type: Expression(Integer)
+(4) ->
+         +--+
+         | 2
+   (4)  \|z
+    Type: Expression(Integer)
+(5) ->
+   (5)  z
+    Type: Expression(Integer)
+(6) ->
+   (6)  z
+    Type: Expression(Integer)
+(7) ->
+   (7)  1
+    Type: Expression(Integer)
+(8) ->
+   (8)  - 1
+    Type: Expression(Integer)
+(9) ->
+   (9)  1
+    Type: Expression(Integer)
+(10) ->
+           +-+
+   (10)  z\|z
+    Type: Expression(Integer)
+(11) ->
+   (11)  2 z
+    Type: Expression(Integer)
+(12) ->
+   (12)  z - 1
+    Type: Expression(Integer)
+(13) ->
+           +-----+
+   (13)  z\|z + 1
+    Type: Expression(Integer)
+(14) ->
+   (14)  z
+    Type: Expression(Integer)
+(15) ->
+   (15)  w
+    Type: Expression(Complex(Integer))
+(16) ->
+   (16)  w
+    Type: Expression(Complex(Integer))
+(17) ->
+   (17)  %i w
+    Type: Expression(Complex(Integer))
+(18) ->  AlgebraicManipulations(R: IntegralDomain,F) where
+   F: Join(Field,ExpressionSpace) with
+       numer : % -> SparseMultivariatePolynomial(R,Kernel(%))
+       denom : % -> SparseMultivariatePolynomial(R,Kernel(%))
+       coerce : SparseMultivariatePolynomial(R,Kernel(%)) -> % is a package constructor
+ Abbreviation for AlgebraicManipulations is ALGMANIP
+ This constructor is exposed in this frame.
+---------------------------------------- Operations ----------------------------------------
+ ratDenom : F -> F    ratDenom : (F, F) -> F
+ ratDenom : (F, List(F)) -> F    ratDenom : (F, List(Kernel(F))) -> F
+ ratPoly : F -> SparseUnivariatePolynomial(F)    rootSplit : F -> F
+ rootFactor : F -> F if F has FS(R) and R has COMPARR and R has GCDDOM and R has RETRACT(INT) and R has UFD
+ rootKerSimp : (BasicOperator, F, NonNegativeInteger) -> F if F has FS(R) and R has COMPARR and R has GCDDOM and R has RETRACT(INT)
+ rootPower : F -> F if F has FS(R) and R has COMPARR and R has GCDDOM and R has RETRACT(INT)
+ rootProduct : F -> F if F has FS(R) and R has COMPARR and R has GCDDOM and R has RETRACT(INT)
+ rootSimp : F -> F if F has FS(R) and R has COMPARR and R has GCDDOM and R has RETRACT(INT)
+(18) ->
+
+Reading
+  (3), (6): rootSimp(sqrt(z^2)) is z.  (4): simplify leaves sqrt(z^2).  (5): normalize gives z.
+  (7), (8): eval at z = -1 gives 1 for the input and -1 for the rootSimp output.
+
+Documentation (FriCAS 1.4.0, src/algebra/manip.spad, package AlgebraicManipulations):
+        rootSimp   : F -> F
+          ++ rootSimp(f) transforms every radical of the form
+          ++ \spad{(a * b^(q*n+r))^(1/n)} appearing in f into
+          ++ \spad{b^q * (a * b^r)^(1/n)}.
+          ++ This transformation is not in general valid for all
+          ++ complex numbers b.
+  With a = 1, b = z, n = 2, q = 1, r = 0 the documented transformation is sqrt(z^2) -> z, and
+  the documentation states that it is not valid for all complex b. The output is the
+  documented behaviour of the command.
