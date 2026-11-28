@@ -1,0 +1,3251 @@
+[
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt(((1) / x)) - ((1) / sqrt(x)))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "sqrt_sq_one_minus_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((((1) - z)) ^ (2))) / ((1) - z))",
+    "output_code": "(complex(-1,0)*((complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*z+complex(-1,0))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.00000000000000 +/- 3e-20] + [+/- 7.56e-78]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "sqrt_sq_one_minus_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((((1) - z)) ^ (2))) / ((1) - z))",
+    "output_code": "(complex(-1,0)*((complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*z+complex(-1,0))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.00000000000000 +/- 3e-20] + [+/- 7.56e-78]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_sq_one_minus_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((((1) - z)) ^ (2))) / ((1) - z))",
+    "output_code": "complex(-1,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.00000000000000 +/- 3e-20] + [+/- 7.56e-78]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_sq_one_minus_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((((1) - z)) ^ (2))) / ((1) - z))",
+    "output_code": "complex(-1,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.00000000000000 +/- 3e-20] + [+/- 7.56e-78]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "sqrt_sq_one_minus_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((((1) - z)) ^ (2))) / ((1) - z))",
+    "output_code": "(complex(-1,0)*((complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*z+complex(-1,0))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.00000000000000 +/- 3e-20] + [+/- 7.56e-78]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "sqrt_fourth_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*((complex(1,0)*z^4)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "3.00000000000000 - 4.00000000000000j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "sqrt_fourth_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*((complex(1,0)*z^4)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "3.00000000000000 - 4.00000000000000j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_fourth_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "3.00000000000000 - 4.00000000000000j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_fourth_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "3.00000000000000 - 4.00000000000000j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "sqrt_fourth_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*((complex(1,0)*z^4)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "3.00000000000000 - 4.00000000000000j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "cpow_exp_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "exp((w) * log(exp(z)))",
+    "output_code": "(complex(1,0)*exp((complex(1,0)*w*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-13.1287830814622 +/- 4.20e-14] + [15.2007844630680 +/- 4.55e-14]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "cpow_exp_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "exp((w) * log(exp(z)))",
+    "output_code": "(complex(1,0)*exp((complex(1,0)*w*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-13.1287830814622 +/- 4.20e-14] + [15.2007844630680 +/- 4.55e-14]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "cpow_exp_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "exp((w) * log(exp(z)))",
+    "output_code": "(complex(1,0)*exp((complex(1,0)*w*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-13.1287830814622 +/- 4.20e-14] + [15.2007844630680 +/- 4.55e-14]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "cpow_exp_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "exp((w) * log(exp(z)))",
+    "output_code": "(complex(1,0)*exp((complex(1,0)*w*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-13.1287830814622 +/- 4.20e-14] + [15.2007844630680 +/- 4.55e-14]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "cpow_exp_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "exp((w) * log(exp(z)))",
+    "output_code": "(complex(1,0)*exp((complex(1,0)*w*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-13.1287830814622 +/- 4.20e-14] + [15.2007844630680 +/- 4.55e-14]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "sqrt_rat_cancel_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2)) - (1)) / sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "(complex(1,0)*z^2+complex(-1,0))/(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.79890743994787 +/- 2.73e-15] + [-1.11178594050284 +/- 2.35e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "sqrt_rat_cancel_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2)) - (1)) / sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "(complex(1,0)*z^2+complex(-1,0))/(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.79890743994787 +/- 2.73e-15] + [-1.11178594050284 +/- 2.35e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_rat_cancel_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2)) - (1)) / sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "(complex(1,0)*z^2+complex(-1,0))/(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.79890743994787 +/- 2.73e-15] + [-1.11178594050284 +/- 2.35e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_rat_cancel_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2)) - (1)) / sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "(complex(1,0)*z^2+complex(-1,0))/(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.79890743994787 +/- 2.73e-15] + [-1.11178594050284 +/- 2.35e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "sqrt_rat_cancel_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2)) - (1)) / sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "(complex(1,0)*z^2+complex(-1,0))/(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.79890743994787 +/- 2.73e-15] + [-1.11178594050284 +/- 2.35e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "sqrt_rat_cancel2_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) / sqrt(((1) - z)))",
+    "output_code": "(complex(1,0)*((complex(-1,0)*z^2+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*((complex(-1,0)*z+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.455089860562227 +/- 3.42e-16] + [1.09868411346781 +/- 3.42e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "sqrt_rat_cancel2_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) / sqrt(((1) - z)))",
+    "output_code": "(complex(1,0)*((complex(-1,0)*z^2+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*((complex(-1,0)*z+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.455089860562227 +/- 3.42e-16] + [1.09868411346781 +/- 3.42e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_rat_cancel2_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) / sqrt(((1) - z)))",
+    "output_code": "(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.455089860562227 +/- 3.42e-16] + [1.09868411346781 +/- 3.42e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_rat_cancel2_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) / sqrt(((1) - z)))",
+    "output_code": "(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.455089860562227 +/- 3.42e-16] + [1.09868411346781 +/- 3.42e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "sqrt_rat_cancel2_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) / sqrt(((1) - z)))",
+    "output_code": "(complex(1,0)*((complex(-1,0)*z^2+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*((complex(-1,0)*z+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.455089860562227 +/- 3.42e-16] + [1.09868411346781 +/- 3.42e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_lorentz_neg",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(x / sqrt(((x) ^ (2))))",
+    "output_code": "complex(1,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "-1.00000000000000",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_lorentz_neg",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(x / sqrt(((x) ^ (2))))",
+    "output_code": "complex(1,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "-1.00000000000000",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "sqrt_lorentz_neg",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(x / sqrt(((x) ^ (2))))",
+    "output_code": "(complex(1,0)*x)/(complex(1,0)*((complex(1,0)*x^2)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "-1.00000000000000",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "log_sq_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (2))) - ((2) * log(z)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z^2)/complex(1,0))+complex(-2,0)*log((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "log_sq_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (2))) - ((2) * log(z)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z^2)/complex(1,0))+complex(-2,0)*log((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_sq_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (2))) - ((2) * log(z)))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "log_sq_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (2))) - ((2) * log(z)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z^2)/complex(1,0))+complex(-2,0)*log((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "log_sq_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (2))) - ((2) * log(z)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z^2)/complex(1,0))+complex(-2,0)*log((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "log_cube_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (3))) - ((3) * log(z)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z^3)/complex(1,0))+complex(-3,0)*log((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 9.50e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "log_cube_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (3))) - ((3) * log(z)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z^3)/complex(1,0))+complex(-3,0)*log((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 9.50e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_cube_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (3))) - ((3) * log(z)))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 9.50e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "log_cube_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (3))) - ((3) * log(z)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z^3)/complex(1,0))+complex(-3,0)*log((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 9.50e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "log_cube_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (3))) - ((3) * log(z)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z^3)/complex(1,0))+complex(-3,0)*log((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 9.50e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "(complex(1,0)*log(complex(1,0)/(complex(1,0)*x))+complex(1,0)*log((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "(complex(1,0)*log(complex(1,0)/(complex(1,0)*x))+complex(1,0)*log((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "(complex(1,0)*log(complex(1,0)/(complex(1,0)*x))+complex(1,0)*log((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "(complex(1,0)*log(complex(1,0)/(complex(1,0)*x))+complex(1,0)*log((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "log_prod_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((log((z * w)) - log(z)) - log(w))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*w*z)/complex(1,0))+(complex(-1,0)*log((complex(1,0)*z)/complex(1,0))+complex(-1,0)*log((complex(1,0)*w)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "log_prod_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((log((z * w)) - log(z)) - log(w))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*w*z)/complex(1,0))+(complex(-1,0)*log((complex(1,0)*z)/complex(1,0))+complex(-1,0)*log((complex(1,0)*w)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_prod_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((log((z * w)) - log(z)) - log(w))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "log_prod_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((log((z * w)) - log(z)) - log(w))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*w*z)/complex(1,0))+(complex(-1,0)*log((complex(1,0)*z)/complex(1,0))+complex(-1,0)*log((complex(1,0)*w)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "log_prod_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((log((z * w)) - log(z)) - log(w))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*w*z)/complex(1,0))+(complex(-1,0)*log((complex(1,0)*z)/complex(1,0))+complex(-1,0)*log((complex(1,0)*w)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "log_prod_xy_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "y",
+        "negative"
+      ]
+    ],
+    "input_code": "((log((x * y)) - log(x)) - log(y))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*x*y)/complex(1,0))+(complex(-1,0)*log((complex(1,0)*y)/complex(1,0))+complex(-1,0)*log((complex(1,0)*x)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[+/- 4.32e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "log_prod_xy_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "y",
+        "negative"
+      ]
+    ],
+    "input_code": "((log((x * y)) - log(x)) - log(y))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*x*y)/complex(1,0))+(complex(-1,0)*log((complex(1,0)*y)/complex(1,0))+complex(-1,0)*log((complex(1,0)*x)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[+/- 4.32e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_prod_xy_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "y",
+        "negative"
+      ]
+    ],
+    "input_code": "((log((x * y)) - log(x)) - log(y))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[+/- 4.32e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "log_prod_xy_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "y",
+        "negative"
+      ]
+    ],
+    "input_code": "((log((x * y)) - log(x)) - log(y))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*x*y)/complex(1,0))+(complex(-1,0)*log((complex(1,0)*y)/complex(1,0))+complex(-1,0)*log((complex(1,0)*x)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[+/- 4.32e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "log_prod_xy_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "y",
+        "negative"
+      ]
+    ],
+    "input_code": "((log((x * y)) - log(x)) - log(y))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*x*y)/complex(1,0))+(complex(-1,0)*log((complex(1,0)*y)/complex(1,0))+complex(-1,0)*log((complex(1,0)*x)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[+/- 4.32e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "log_quot_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(log((z / w)) - (log(z) - log(w)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z)/(complex(1,0)*w))+(complex(-1,0)*log((complex(1,0)*z)/complex(1,0))+complex(1,0)*log((complex(1,0)*w)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[+/- 1.35e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "log_quot_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(log((z / w)) - (log(z) - log(w)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z)/(complex(1,0)*w))+(complex(-1,0)*log((complex(1,0)*z)/complex(1,0))+complex(1,0)*log((complex(1,0)*w)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[+/- 1.35e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_quot_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(log((z / w)) - (log(z) - log(w)))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[+/- 1.35e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "log_quot_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(log((z / w)) - (log(z) - log(w)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z)/(complex(1,0)*w))+(complex(-1,0)*log((complex(1,0)*z)/complex(1,0))+complex(1,0)*log((complex(1,0)*w)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[+/- 1.35e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "log_quot_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(log((z / w)) - (log(z) - log(w)))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*z)/(complex(1,0)*w))+(complex(-1,0)*log((complex(1,0)*z)/complex(1,0))+complex(1,0)*log((complex(1,0)*w)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[+/- 1.35e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "log_exp_z",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp(z))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "log_exp_z",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp(z))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_exp_z",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "log_exp_z",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp(z))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "log_exp_z",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp(z))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "log_exp_2pi_i",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp((z + (((2) * %pi) * %i))))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z+complex(0,2)*pi())/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "log_exp_2pi_i",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp((z + (((2) * %pi) * %i))))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z+complex(0,2)*pi())/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_exp_2pi_i",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp((z + (((2) * %pi) * %i))))",
+    "output_code": "(complex(1,0)*z+complex(0,2)*pi())/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "log_exp_2pi_i",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp((z + (((2) * %pi) * %i))))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z+complex(0,2)*pi())/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "log_exp_2pi_i",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp((z + (((2) * %pi) * %i))))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z+complex(0,2)*pi())/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "asin_sin_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asin(sin(z))",
+    "output_code": "(complex(1,0)*asin((complex(1,0)*sin((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-1.14159265358979 +/- 3.24e-15] + [-1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "asin_sin_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asin(sin(z))",
+    "output_code": "(complex(1,0)*asin((complex(1,0)*sin((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-1.14159265358979 +/- 3.24e-15] + [-1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "asin_sin_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asin(sin(z))",
+    "output_code": "(complex(-1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-1.14159265358979 +/- 3.24e-15] + [-1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "asin_sin_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asin(sin(z))",
+    "output_code": "(complex(1,0)*asin((complex(1,0)*sin((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-1.14159265358979 +/- 3.24e-15] + [-1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "acos_cos_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acos(cos(z))",
+    "output_code": "(complex(1,0)*acos((complex(1,0)*cos((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.00000000000000 +/- 1e-19] + [-1.00000000000000 +/- 1e-19]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "acos_cos_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acos(cos(z))",
+    "output_code": "(complex(1,0)*acos((complex(1,0)*cos((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.00000000000000 +/- 1e-19] + [-1.00000000000000 +/- 1e-19]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acos_cos_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acos(cos(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.00000000000000 +/- 1e-19] + [-1.00000000000000 +/- 1e-19]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "acos_cos_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acos(cos(z))",
+    "output_code": "(complex(1,0)*acos((complex(1,0)*cos((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.00000000000000 +/- 1e-19] + [-1.00000000000000 +/- 1e-19]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "atan_tan_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atan(tan(z))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*tan((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "atan_tan_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atan(tan(z))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*sin((complex(1,0)*z)/complex(1,0)))/(complex(1,0)*cos((complex(1,0)*z)/complex(1,0)))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "atan_tan_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atan(tan(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "atan_tan_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atan(tan(z))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*tan((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "atan_tan_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atan(tan(z))",
+    "output_code": "(complex(0,1)*log(complex(1,0)/(complex(1,0)*exp((complex(0,1)*z)/complex(1,0))^2)))/complex(2,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "asin_sin_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "asin(sin(x))",
+    "output_code": "(complex(1,0)*asin((complex(1,0)*sin((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "asin_sin_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "asin(sin(x))",
+    "output_code": "(complex(1,0)*asin((complex(1,0)*sin((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "asin_sin_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "asin(sin(x))",
+    "output_code": "(complex(-1,0)*x)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "asin_sin_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "asin(sin(x))",
+    "output_code": "(complex(1,0)*asin((complex(1,0)*sin((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "acos_cos_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "acos(cos(x))",
+    "output_code": "(complex(1,0)*acos((complex(1,0)*cos((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "acos_cos_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "acos(cos(x))",
+    "output_code": "(complex(1,0)*acos((complex(1,0)*cos((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acos_cos_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "acos(cos(x))",
+    "output_code": "(complex(1,0)*x)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "acos_cos_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "acos(cos(x))",
+    "output_code": "(complex(1,0)*acos((complex(1,0)*cos((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "atan_tan_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "atan(tan(x))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*tan((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "atan_tan_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "atan(tan(x))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*sin((complex(1,0)*x)/complex(1,0)))/(complex(1,0)*cos((complex(1,0)*x)/complex(1,0)))))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "atan_tan_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "atan(tan(x))",
+    "output_code": "(complex(1,0)*x)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "atan_tan_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "atan(tan(x))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*tan((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "atan_tan_r",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "atan(tan(x))",
+    "output_code": "(complex(0,1)*log(complex(1,0)/(complex(1,0)*exp((complex(0,1)*x)/complex(1,0))^2)))/complex(2,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.14159265358979 +/- 3.24e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "asinh_sinh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asinh(sinh(z))",
+    "output_code": "(complex(1,0)*asinh((complex(1,0)*sinh((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 3e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "asinh_sinh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asinh(sinh(z))",
+    "output_code": "(complex(1,0)*asinh((complex(1,0)*sinh((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 3e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "asinh_sinh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asinh(sinh(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 3e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "asinh_sinh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asinh(sinh(z))",
+    "output_code": "(complex(1,0)*asinh((complex(1,0)*sinh((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 3e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "acosh_cosh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acosh(cosh(z))",
+    "output_code": "(complex(1,0)*acosh((complex(1,0)*cosh((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19] + [-1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "acosh_cosh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acosh(cosh(z))",
+    "output_code": "(complex(1,0)*acosh((complex(1,0)*cosh((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19] + [-1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acosh_cosh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acosh(cosh(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19] + [-1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "acosh_cosh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acosh(cosh(z))",
+    "output_code": "(complex(1,0)*acosh((complex(1,0)*cosh((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19] + [-1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "atanh_tanh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atanh(tanh(z))",
+    "output_code": "(complex(1,0)*atanh((complex(1,0)*tanh((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "atanh_tanh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atanh(tanh(z))",
+    "output_code": "(complex(1,0)*atanh((complex(1,0)*sinh((complex(1,0)*z)/complex(1,0)))/(complex(1,0)*cosh((complex(1,0)*z)/complex(1,0)))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "atanh_tanh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atanh(tanh(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "atanh_tanh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atanh(tanh(z))",
+    "output_code": "(complex(1,0)*atanh((complex(1,0)*tanh((complex(1,0)*z)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "atanh_tanh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atanh(tanh(z))",
+    "output_code": "(complex(1,0)*log((complex(1,0)*exp((complex(1,0)*z)/complex(1,0))^2)/complex(1,0)))/complex(2,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.00000000000000 +/- 1e-19] + [1.00000000000000 +/- 3e-20]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "acosh_cosh_neg",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "acosh(cosh(x))",
+    "output_code": "(complex(1,0)*acosh((complex(1,0)*cosh((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "acosh_cosh_neg",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "acosh(cosh(x))",
+    "output_code": "(complex(1,0)*acosh((complex(1,0)*cosh((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acosh_cosh_neg",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "acosh(cosh(x))",
+    "output_code": "(complex(1,0)*x)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "acosh_cosh_neg",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "acosh(cosh(x))",
+    "output_code": "(complex(1,0)*acosh((complex(1,0)*cosh((complex(1,0)*x)/complex(1,0)))/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "acosh_log_form_c",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(acosh(z) - log((z + sqrt((((z) ^ (2)) - (1))))))",
+    "output_code": "(complex(-1,0)*log((complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0)))+complex(1,0)*z)/complex(1,0))+complex(1,0)*acosh((complex(1,0)*z)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.93870348873637 +/- 5.47e-16] + [5.26847270074530 +/- 2.65e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acosh_log_form_c",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(acosh(z) - log((z + sqrt((((z) ^ (2)) - (1))))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.93870348873637 +/- 5.47e-16] + [5.26847270074530 +/- 2.65e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "acosh_log_form_c",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(acosh(z) - log((z + sqrt((((z) ^ (2)) - (1))))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.93870348873637 +/- 5.47e-16] + [5.26847270074530 +/- 2.65e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acosh_log_form_neg",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(acosh(x) - log((x + sqrt((((x) ^ (2)) - (1))))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.63391579384963 +/- 3.42e-15] + [+/- 3.46e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "acosh_log_form_neg",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(acosh(x) - log((x + sqrt((((x) ^ (2)) - (1))))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.63391579384963 +/- 3.42e-15] + [+/- 3.46e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "atan_sum_r",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "real"
+      ],
+      [
+        "y",
+        "real"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(y))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*y)/complex(1,0))+complex(1,0)*atan((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[-2.21429743558818 +/- 1.01e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "atan_sum_r",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "real"
+      ],
+      [
+        "y",
+        "real"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(y))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*y)/complex(1,0))+complex(1,0)*atan((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[-2.21429743558818 +/- 1.01e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "atan_sum_r",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "real"
+      ],
+      [
+        "y",
+        "real"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(y))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*y)/complex(1,0))+complex(1,0)*atan((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[-2.21429743558818 +/- 1.01e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "atan_sum_r",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "real"
+      ],
+      [
+        "y",
+        "real"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(y))",
+    "output_code": "(complex(1,0)*atan((complex(1,0)*y)/complex(1,0))+complex(1,0)*atan((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[-2.21429743558818 +/- 1.01e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "atan_sum_r",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "real"
+      ],
+      [
+        "y",
+        "real"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(y))",
+    "output_code": "(complex(0,1)*log((complex(-1,0)*y+complex(0,-1))/(complex(1,0)*y+complex(0,-1)))+complex(0,1)*log((complex(-1,0)*x+complex(0,-1))/(complex(1,0)*x+complex(0,-1))))/complex(2,0)",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[-2.21429743558818 +/- 1.01e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "atan_inv_neg",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(((1) / x)))",
+    "output_code": "(complex(1,0)*atan(complex(1,0)/(complex(1,0)*x))+complex(1,0)*atan((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.57079632679490 +/- 3.39e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "atan_inv_neg",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(((1) / x)))",
+    "output_code": "(complex(1,0)*atan(complex(1,0)/(complex(1,0)*x))+complex(1,0)*atan((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.57079632679490 +/- 3.39e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "atan_inv_neg",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(((1) / x)))",
+    "output_code": "(complex(-1,0)*pi())/complex(2,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.57079632679490 +/- 3.39e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "atan_inv_neg",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(((1) / x)))",
+    "output_code": "(complex(1,0)*atan(complex(1,0)/(complex(1,0)*x))+complex(1,0)*atan((complex(1,0)*x)/complex(1,0)))/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.57079632679490 +/- 3.39e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "atan_inv_neg",
+    "family": "inv_trig_add",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(atan(x) + atan(((1) / x)))",
+    "output_code": "(complex(0,1)*log((complex(1,0)*x+complex(0,-1))/(complex(1,0)*x+complex(0,1)))+complex(0,1)*log((complex(-1,0)*x+complex(0,-1))/(complex(1,0)*x+complex(0,-1))))/complex(2,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.57079632679490 +/- 3.39e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "cos_acos_ok_vs_sin",
+    "family": "inv_trig_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "sin(acos(z))",
+    "output_code": "(complex(1,0)*((complex(-1,0)*z^2+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.11178594050284 +/- 2.35e-15] + [1.79890743994787 +/- 2.73e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "cos_acos_ok_vs_sin",
+    "family": "inv_trig_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "sin(acos(z))",
+    "output_code": "(complex(1,0)*((complex(-1,0)*z^2+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.11178594050284 +/- 2.35e-15] + [1.79890743994787 +/- 2.73e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "cos_acos_ok_vs_sin",
+    "family": "inv_trig_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "sin(acos(z))",
+    "output_code": "(complex(0,1)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.11178594050284 +/- 2.35e-15] + [1.79890743994787 +/- 2.73e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "cos_acos_ok_vs_sin",
+    "family": "inv_trig_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "sin(acos(z))",
+    "output_code": "(complex(0,1)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.11178594050284 +/- 2.35e-15] + [1.79890743994787 +/- 2.73e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "cos_acos_ok_vs_sin",
+    "family": "inv_trig_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "sin(acos(z))",
+    "output_code": "(complex(1,0)*((complex(-1,0)*z^2+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.11178594050284 +/- 2.35e-15] + [1.79890743994787 +/- 2.73e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.59781487989573 +/- 4.55e-15] + [2.22357188100568 +/- 4.69e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.59781487989573 +/- 4.55e-15] + [2.22357188100568 +/- 4.69e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.59781487989573 +/- 4.55e-15] + [2.22357188100568 +/- 4.69e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.59781487989573 +/- 4.55e-15] + [2.22357188100568 +/- 4.69e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.59781487989573 +/- 4.55e-15] + [2.22357188100568 +/- 4.69e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "sinh_acosh_neg",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sinh(acosh(x)) / sqrt((((x) ^ (2)) - (1))))",
+    "output_code": "complex(1,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.00000000000000 +/- 3e-20] + [+/- 3.27e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "sinh_acosh_neg",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sinh(acosh(x)) / sqrt((((x) ^ (2)) - (1))))",
+    "output_code": "complex(1,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.00000000000000 +/- 3e-20] + [+/- 3.27e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sinh_acosh_neg",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sinh(acosh(x)) / sqrt((((x) ^ (2)) - (1))))",
+    "output_code": "complex(1,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.00000000000000 +/- 3e-20] + [+/- 3.27e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sinh_acosh_neg",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sinh(acosh(x)) / sqrt((((x) ^ (2)) - (1))))",
+    "output_code": "complex(1,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.00000000000000 +/- 3e-20] + [+/- 3.27e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "sinh_acosh_neg",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sinh(acosh(x)) / sqrt((((x) ^ (2)) - (1))))",
+    "output_code": "complex(1,0)/complex(1,0)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.00000000000000 +/- 3e-20] + [+/- 3.27e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0 + (0.0)*i",
+    "off_branch_cut": false
+  }
+]

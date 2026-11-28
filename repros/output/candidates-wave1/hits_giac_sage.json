@@ -1,0 +1,313 @@
+[
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "auto",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt((QQ(1) / x)) - (QQ(1) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "7.3117428928037929e-19 + 1.4142135623730950*I",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": false
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log((QQ(1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "6.2831853071795865*I",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": false
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_full",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log((QQ(1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "6.2831853071795865*I",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": false
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_trig",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log((QQ(1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "6.2831853071795865*I",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": false
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_rectform",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log((QQ(1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "6.2831853071795865*I",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": false
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_real",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log((QQ(1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "6.2831853071795865*I",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": false
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_real",
+    "case_id": "log_prod_xy_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "y",
+        "negative"
+      ]
+    ],
+    "input_code": "((log((x * y)) - log(x)) - log(y))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[+/- 4.32e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "-6.2831853071795865*I",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": false
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((arg((z * w)) - arg(z)) - arg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "-6.2831853071795865",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": true
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_full",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((arg((z * w)) - arg(z)) - arg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "-6.2831853071795865",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": true
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_trig",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((arg((z * w)) - arg(z)) - arg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "-6.2831853071795865",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": true
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_rectform",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((arg((z * w)) - arg(z)) - arg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "-6.2831853071795865",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": true
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "auto",
+    "case_id": "atanh_log_quot_r",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "(arctanh(x) - ((log((QQ(1) + x)) - log((QQ(1) - x))) / QQ(2)))",
+    "output_code": "arctanh(x) - 1/2*log(x + 1) + 1/2*log(-x + 1)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 1.73e-77] + [+/- 1.73e-77]j",
+    "cas_ground_in": "-3.1415926535897932*I",
+    "cas_sym_out_at_witness": "-3.1415926535897932*I",
+    "off_branch_cut": false
+  },
+  {
+    "system": "SageMath",
+    "version": "10.10",
+    "operation": "simplify_real",
+    "case_id": "conj_log_neg",
+    "family": "conj_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(conjugate(log(x)) - log(conjugate(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "-6.2831853071795865*I",
+    "cas_sym_out_at_witness": "0.00000000000000000",
+    "off_branch_cut": false
+  }
+]

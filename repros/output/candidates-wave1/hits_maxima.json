@@ -1,0 +1,2923 @@
+[
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_3_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_3_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_3_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_3_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_3_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_3_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_3_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "%i*sin((3*atan2(0,x))/2)*abs(x)^(3/2)+cos((3*atan2(0,x))/2)*abs(x)^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_3_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_3_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_3_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_3_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_3_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_3_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_3_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "-(%i*(-x)^(3/2))",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[2.82842712474619 +/- 9.78e-17]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.828427124746190097603377448419396157139e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_-1_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_-1_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_-1_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_-1_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_-1_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_-1_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_-1_1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "cos(atan2(0,x)/2)/sqrt(abs(x))-(%i*sin(atan2(0,x)/2))/sqrt(abs(x))",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_-1_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_-1_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_-1_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_-1_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_-1_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_-1_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "1/sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_-1_1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "-(%i/sqrt(-x))",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.707106781186548 +/- 4.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-7.071067811865475244008443621048490392848e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_-1_2_3_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((2)/(3)))",
+    "output_code": "(%i*sin((2*atan2(0,x/sqrt(x^2)))/3))/x^(2/3)+cos((2*atan2(0,x/sqrt(x^2)))/3)/x^(2/3)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.314980262473718 +/- 2.92e-16] + [0.545561817985861 +/- 2.99e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "6.299605249474365823836053036391141752851e-1 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_3_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_3_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_3_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_3_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_3_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_3_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_3_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "%i*sin((9*atan2(0,x))/4)*abs(x)^(9/4)+cos((9*atan2(0,x))/4)*abs(x)^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_3_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_3_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_3_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_3_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_3_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_3_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "x^(9/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_3_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((3)/(4)))",
+    "output_code": "(%i*(-x)^(9/4))/sqrt(2)+(-x)^(9/4)/sqrt(2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-3.36358566101486 +/- 1.83e-15] + [3.36358566101486 +/- 1.83e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "3.36358566101485817212450190493285958016e0 + (3.36358566101485817212450190493285958016e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_-1_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_-1_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_-1_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_-1_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_-1_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_-1_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_-1_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "cos((3*atan2(0,x))/4)/abs(x)^(3/4)-(%i*sin((3*atan2(0,x))/4))/abs(x)^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_-1_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_-1_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_-1_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_-1_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_-1_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_-1_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "1/x^(3/4)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_-1_3_4_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((3)/(4)))",
+    "output_code": "-(%i/(sqrt(2)*(-x)^(3/4)))-1/(sqrt(2)*(-x)^(3/4))",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.420448207626857 +/- 2.72e-16] + [0.420448207626857 +/- 2.72e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-4.2044820762685727151556273811660744752e-1 + (-4.2044820762685727151556273811660744752e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_3_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_3_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_3_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_3_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_3_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_3_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_3_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "cos((3*atan2(0,x))/2)/abs(x)^(3/2)-(%i*sin((3*atan2(0,x))/2))/abs(x)^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_3_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_3_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_3_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_3_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_3_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_3_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "1/x^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_3_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "%i/(-x)^(3/2)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-0.353553390593274 +/- 2.38e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.535533905932737622004221810524245196424e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_-1_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_-1_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_-1_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_-1_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_-1_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_-1_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_-1_-1_2_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "%i*sin(atan2(0,x)/2)*sqrt(abs(x))+cos(atan2(0,x)/2)*sqrt(abs(x))",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_-1_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "pow_int_rat_-1_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "pow_int_rat_-1_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "pow_int_rat_-1_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "pow_int_rat_-1_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "pow_int_rat_-1_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "sqrt(x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "pow_int_rat_-1_-1_2_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "((((x) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "%i*sqrt(-x)",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (1.41421356237309504880168872420969807857e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt(((1) / x)) - ((1) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt(((1) / x)) - ((1) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt(((1) / x)) - ((1) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt(((1) / x)) - ((1) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt(((1) / x)) - ((1) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt(((1) / x)) - ((1) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "sqrt_inv_x_neg",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt(((1) / x)) - ((1) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[1.41421356237310 +/- 4.96e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "exp_log_prod",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z * w)) ^ (((1)/(2)))) - (sqrt(z) * sqrt(w)))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[4.00000000000000 +/- 3e-19] + [-2.00000000000000 +/- 3e-19]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "exp_log_prod",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z * w)) ^ (((1)/(2)))) - (sqrt(z) * sqrt(w)))",
+    "output_code": "%i*(sqrt(abs(w)*abs(z))*sin((carg(z)+carg(w))/2)-sqrt(abs(w))*cos(carg(w)/2)*sqrt(abs(z))*sin(carg(z)/2)-sqrt(abs(w))*sin(carg(w)/2)*sqrt(abs(z))*cos(carg(z)/2))+sqrt(abs(w)*abs(z))*cos((carg(z)+carg(w))/2)+sqrt(abs(w))*sin(carg(w)/2)*sqrt(abs(z))*sin(carg(z)/2)-sqrt(abs(w))*cos(carg(w)/2)*sqrt(abs(z))*cos(carg(z)/2)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[4.00000000000000 +/- 3e-19] + [-2.00000000000000 +/- 3e-19]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (-2.29588740394978028900143854926219858949e-41)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "sqrt_prod_zw",
+    "family": "rad_prod",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt((z * w)) / (sqrt(z) * sqrt(w)))",
+    "output_code": "1",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-1.00000000000000 +/- 1e-19] + [+/- 7.17e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "sqrt_prod_zw",
+    "family": "rad_prod",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt((z * w)) / (sqrt(z) * sqrt(w)))",
+    "output_code": "%i*((cos(carg(w)/2)*((sqrt(abs(w)*abs(z))*cos(carg(z)/2)*sin((carg(z)+carg(w))/2))/sqrt(abs(z))-(sqrt(abs(w)*abs(z))*sin(carg(z)/2)*cos((carg(z)+carg(w))/2))/sqrt(abs(z))))/sqrt(abs(w))-(sin(carg(w)/2)*((sqrt(abs(w)*abs(z))*sin(carg(z)/2)*sin((carg(z)+carg(w))/2))/sqrt(abs(z))+(sqrt(abs(w)*abs(z))*cos(carg(z)/2)*cos((carg(z)+carg(w))/2))/sqrt(abs(z))))/sqrt(abs(w)))+(cos(carg(w)/2)*((sqrt(abs(w)*abs(z))*sin(carg(z)/2)*sin((carg(z)+carg(w))/2))/sqrt(abs(z))+(sqrt(abs(w)*abs(z))*cos(carg(z)/2)*cos((carg(z)+carg(w))/2))/sqrt(abs(z))))/sqrt(abs(w))+(sin(carg(w)/2)*((sqrt(abs(w)*abs(z))*cos(carg(z)/2)*sin((carg(z)+carg(w))/2))/sqrt(abs(z))-(sqrt(abs(w)*abs(z))*sin(carg(z)/2)*cos((carg(z)+carg(w))/2))/sqrt(abs(z))))/sqrt(abs(w))",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-1.00000000000000 +/- 1e-19] + [+/- 7.17e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0e0 + (1.147943701974890144500719274631099294745e-41)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "sqrt_prod_xy_neg",
+    "family": "rad_prod",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "y",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt((x * y)) - (sqrt(x) * sqrt(y)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[4.00000000000000 +/- 3e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "sqrt_quot_zw",
+    "family": "rad_quot",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt((z / w)) - (sqrt(z) / sqrt(w)))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[2.04016608641757 +/- 1.08e-15] + [-1.47046851723129 +/- 3.16e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "sqrt_quot_zw",
+    "family": "rad_quot",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt((z / w)) - (sqrt(z) / sqrt(w)))",
+    "output_code": "%i*(sqrt(abs(z)/abs(w))*sin((carg(z)-2*%pi*ceiling((-carg(w)-%pi)/(2*%pi))-carg(w))/2)-(cos(carg(w)/2)*sqrt(abs(z))*sin(carg(z)/2))/sqrt(abs(w))+(sin(carg(w)/2)*sqrt(abs(z))*cos(carg(z)/2))/sqrt(abs(w)))+sqrt(abs(z)/abs(w))*cos((carg(z)-2*%pi*ceiling((-carg(w)-%pi)/(2*%pi))-carg(w))/2)-(sin(carg(w)/2)*sqrt(abs(z))*sin(carg(z)/2))/sqrt(abs(w))-(cos(carg(w)/2)*sqrt(abs(z))*cos(carg(z)/2))/sqrt(abs(w))",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[2.04016608641757 +/- 1.08e-15] + [-1.47046851723129 +/- 3.16e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "4.591774807899560578002877098524397178979e-41 + (9.183549615799121156005754197048794357958e-41)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "sqrt_quot_xz_neg",
+    "family": "rad_quot",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt((z / x)) - (sqrt(z) / sqrt(x)))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2",
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[1.55377397403004 +/- 2.70e-15] + [0.643594252905583 +/- 3.76e-16]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "sqrt_quot_xz_neg",
+    "family": "rad_quot",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt((z / x)) - (sqrt(z) / sqrt(x)))",
+    "output_code": "%i*(sqrt(-(abs(z)/x))*sin((carg(z)+%pi)/2)+(sqrt(abs(z))*cos(carg(z)/2))/sqrt(-x))+sqrt(-(abs(z)/x))*cos((carg(z)+%pi)/2)-(sqrt(abs(z))*sin(carg(z)/2))/sqrt(-x)",
+    "witness": {
+      "x": "-2",
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 6.28e-77] + [+/- 1.34e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-2.058171027271492250321981047580450421239e0 + (4.858682717566456781828638758945325621924e-1)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "sqrt_diff_sq_c",
+    "family": "rad_quad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt((((z) ^ (2)) - (1))) - (sqrt((z - (1))) * sqrt((z + (1)))))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[3.59781487989573 +/- 4.55e-15] + [-2.22357188100568 +/- 4.69e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "sqrt_diff_sq_neg",
+    "family": "rad_quad",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sqrt((((x) ^ (2)) - (1))) / (sqrt((x - (1))) * sqrt((x + (1)))))",
+    "output_code": "1",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.00000000000000 +/- 1e-19]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "log_sq_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (2))) - ((2) * log(z)))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "log_cube_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (3))) - ((3) * log(z)))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 9.50e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "log_inv_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(log(((1) / x)) + log(x))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "log_prod_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((log((z * w)) - log(z)) - log(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "log_prod_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((log((z * w)) - log(z)) - log(w))",
+    "output_code": "log(abs(w)*abs(z))-log(abs(z))-log(abs(w))",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.46e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "log_prod_xy_neg",
+    "family": "log_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ],
+      [
+        "y",
+        "negative"
+      ]
+    ],
+    "input_code": "((log((x * y)) - log(x)) - log(y))",
+    "output_code": "0",
+    "witness": {
+      "x": "-2",
+      "y": "-2"
+    },
+    "arb_true": "[+/- 4.32e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "log_quot_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(log((z / w)) - (log(z) - log(w)))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[+/- 1.35e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "log_quot_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(log((z / w)) - (log(z) - log(w)))",
+    "output_code": "log(abs(z)/abs(w))-log(abs(z))+log(abs(w))-2*%i*%pi*ceiling((-carg(w)-%pi)/(2*%pi))",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[+/- 1.35e-77] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "-1.147943701974890144500719274631099294745e-41 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "auto",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((carg((z * w)) - carg(z)) - carg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "ratsimp",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((carg((z * w)) - carg(z)) - carg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((carg((z * w)) - carg(z)) - carg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((carg((z * w)) - carg(z)) - carg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigsimp",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((carg((z * w)) - carg(z)) - carg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "trigreduce",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((carg((z * w)) - carg(z)) - carg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rectform",
+    "case_id": "arg_prod_zw",
+    "family": "arg_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((carg((z * w)) - carg(z)) - carg(w))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[-6.28318530717959 +/- 3.53e-15]",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "atanh_log_quot_r",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "(atanh(x) - ((log(((1) + x)) - log(((1) - x))) / (2)))",
+    "output_code": "(log(-((x-1)/(x+1)))+2*atanh(x))/2",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 1.73e-77] + [+/- 1.73e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (3.141592653589793238462643383279502884197e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "0",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.59781487989573 +/- 4.55e-15] + [2.22357188100568 +/- 4.69e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": true
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "rootscontract",
+    "case_id": "sinh_acosh_neg",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(sinh(acosh(x)) / sqrt((((x) ^ (2)) - (1))))",
+    "output_code": "1",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[-1.00000000000000 +/- 3e-20] + [+/- 3.27e-77]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "1.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  },
+  {
+    "system": "Maxima",
+    "version": "5.50.0",
+    "operation": "logcontract",
+    "case_id": "conj_log_neg",
+    "family": "conj_cut",
+    "vars": [
+      [
+        "x",
+        "negative"
+      ]
+    ],
+    "input_code": "(conjugate(log(x)) - log(conjugate(x)))",
+    "output_code": "log(-1)-%i*%pi",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[+/- 2.16e-78] + [-6.28318530717959 +/- 3.53e-15]j",
+    "cas_ground_in": "see repro",
+    "cas_sym_out_at_witness": "0.0e0 + (0.0e0)*i",
+    "off_branch_cut": false
+  }
+]

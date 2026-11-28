@@ -1,0 +1,2436 @@
+[
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_2_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "2.000000000000000000000000000000000000000000000000000000000000000000000000000 - 1.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "2.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_2_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "2.000000000000000000000000000000000000000000000000000000000000000000000000000 - 1.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "2.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_2_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (2))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z+complex(-1,0))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "3.000000000000000000000000000000000000000000000000000000000000000000000000000 - 1.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "3.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-3.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_2_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (2))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z+complex(-1,0))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "3.000000000000000000000000000000000000000000000000000000000000000000000000000 - 1.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "3.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-3.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_3_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.14246818967037973639979332753881420680 +/- 6.48e-39] + [2.5671326307281971521067579355048355712 +/- 4.87e-38]j",
+    "cas_ground_in": "2.142468189670379736399793327538814206801 + (2.567132630728197152106757935504835571237)*i",
+    "cas_sym_out_at_witness": "-2.1424681896703797363997933275388142068 + (-2.567132630728197152106757935504835571237)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_3_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.14246818967037973639979332753881420680 +/- 6.48e-39] + [2.5671326307281971521067579355048355712 +/- 4.87e-38]j",
+    "cas_ground_in": "2.142468189670379736399793327538814206801 + (2.567132630728197152106757935504835571237)*i",
+    "cas_sym_out_at_witness": "-2.1424681896703797363997933275388142068 + (-2.567132630728197152106757935504835571237)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_3_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "((complex(0,1)*z+complex(0,-1))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[2.5671326307281971521067579355048355712 +/- 4.87e-38] + [2.14246818967037973639979332753881420680 +/- 6.48e-39]j",
+    "cas_ground_in": "2.567132630728197152106757935504835571237 + (2.1424681896703797363997933275388142068)*i",
+    "cas_sym_out_at_witness": "-2.567132630728197152106757935504835571237 + (-2.1424681896703797363997933275388142068)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_3_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (3))) ^ ((1)/(2)))",
+    "output_code": "((complex(0,1)*z+complex(0,-1))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[2.5671326307281971521067579355048355712 +/- 4.87e-38] + [2.14246818967037973639979332753881420680 +/- 6.48e-39]j",
+    "cas_ground_in": "2.567132630728197152106757935504835571237 + (2.1424681896703797363997933275388142068)*i",
+    "cas_sym_out_at_witness": "-2.567132630728197152106757935504835571237 + (-2.1424681896703797363997933275388142068)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_4_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z^2)/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (1)*I"
+    },
+    "arb_true": "2.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "0.0 + (2.0)*i",
+    "cas_sym_out_at_witness": "0.0 + (-2.0)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_4_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z^2)/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (1)*I"
+    },
+    "arb_true": "2.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "0.0 + (2.0)*i",
+    "cas_sym_out_at_witness": "0.0 + (-2.0)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_4_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))/complex(1,0)",
+    "witness": {
+      "z": "(2)*I"
+    },
+    "arb_true": "3.000000000000000000000000000000000000000000000000000000000000000000000000000 + 4.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "3.0 + (4.0)*i",
+    "cas_sym_out_at_witness": "-3.0 + (-4.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_4_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))/complex(1,0)",
+    "witness": {
+      "z": "(2)*I"
+    },
+    "arb_true": "3.000000000000000000000000000000000000000000000000000000000000000000000000000 + 4.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "3.0 + (4.0)*i",
+    "cas_sym_out_at_witness": "-3.0 + (-4.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_shift_-1_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "(complex(0,1)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[0.65085082603464441607677788466679054163 +/- 9.65e-39] + [-0.15364503815606597596910607037611598658 +/- 2.70e-39]j",
+    "cas_ground_in": "0.6508508260346444160767778846667905416365 + (-0.1536450381560659759691060703761159865819)*i",
+    "cas_sym_out_at_witness": "-0.6508508260346444160767778846667905416365 + (0.1536450381560659759691060703761159865819)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "pow_int_rat_shift_-1_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "(complex(0,1)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[0.65085082603464441607677788466679054163 +/- 9.65e-39] + [-0.15364503815606597596910607037611598658 +/- 2.70e-39]j",
+    "cas_ground_in": "0.6508508260346444160767778846667905416365 + (-0.1536450381560659759691060703761159865819)*i",
+    "cas_sym_out_at_witness": "-0.6508508260346444160767778846667905416365 + (0.1536450381560659759691060703761159865819)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_-1_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "(complex(0,1)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[0.65085082603464441607677788466679054163 +/- 9.65e-39] + [-0.15364503815606597596910607037611598658 +/- 2.70e-39]j",
+    "cas_ground_in": "0.6508508260346444160767778846667905416365 + (-0.1536450381560659759691060703761159865819)*i",
+    "cas_sym_out_at_witness": "-0.6508508260346444160767778846667905416365 + (0.1536450381560659759691060703761159865819)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_-1_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "complex(0,1)/(complex(1,0)*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[0.65085082603464441607677788466679054163 +/- 9.65e-39] + [-0.15364503815606597596910607037611598658 +/- 2.70e-39]j",
+    "cas_ground_in": "0.6508508260346444160767778846667905416365 + (-0.1536450381560659759691060703761159865819)*i",
+    "cas_sym_out_at_witness": "-0.6508508260346444160767778846667905416365 + (0.1536450381560659759691060703761159865819)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "pow_int_rat_shift_-1_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((1)/(2)))",
+    "output_code": "(complex(0,1)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[0.65085082603464441607677788466679054163 +/- 9.65e-39] + [-0.15364503815606597596910607037611598658 +/- 2.70e-39]j",
+    "cas_ground_in": "0.6508508260346444160767778846667905416365 + (-0.1536450381560659759691060703761159865819)*i",
+    "cas_sym_out_at_witness": "-0.6508508260346444160767778846667905416365 + (0.1536450381560659759691060703761159865819)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_-2_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (-2))) ^ ((1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.40000000000000000000000000000000000000 +/- 7.74e-39] + [0.20000000000000000000000000000000000000 +/- 6.26e-39]j",
+    "cas_ground_in": "0.4 + (0.2)*i",
+    "cas_sym_out_at_witness": "-0.4 + (-0.2)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_-2_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (-2))) ^ ((1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.40000000000000000000000000000000000000 +/- 7.74e-39] + [0.20000000000000000000000000000000000000 +/- 6.26e-39]j",
+    "cas_ground_in": "0.4 + (0.2)*i",
+    "cas_sym_out_at_witness": "-0.4 + (-0.2)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_-2_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-2))) ^ ((1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z+complex(-1,0))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.30000000000000000000000000000000000000 +/- 6.97e-39] + [0.1000000000000000000000000000000000000 +/- 3.18e-39]j",
+    "cas_ground_in": "0.3 + (0.1)*i",
+    "cas_sym_out_at_witness": "-0.3 + (-0.1)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_-2_1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-2))) ^ ((1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z+complex(-1,0))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.30000000000000000000000000000000000000 +/- 6.97e-39] + [0.1000000000000000000000000000000000000 +/- 3.18e-39]j",
+    "cas_ground_in": "0.3 + (0.1)*i",
+    "cas_sym_out_at_witness": "-0.3 + (-0.1)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_3_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (3))) ^ ((1)/(3)))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.866025403784438646763723170752936183 +/- 5.05e-37] + [1.2320508075688772935274463415058723669 +/- 6.46e-38]j",
+    "cas_ground_in": "1.866025403784438646763723170752936183471 + (1.232050807568877293527446341505872366943)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_3_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (3))) ^ ((1)/(3)))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.866025403784438646763723170752936183 +/- 5.05e-37] + [1.2320508075688772935274463415058723669 +/- 6.46e-38]j",
+    "cas_ground_in": "1.866025403784438646763723170752936183471 + (1.232050807568877293527446341505872366943)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_3_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (3))) ^ ((1)/(3)))",
+    "output_code": "((complex(1,0)*z+complex(-1,0))*(complex(-1,0)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[3.000000000000000000000000000000000000 +/- 1.05e-37] + [-1.000000000000000000000000000000000000 +/- 5.75e-38]j",
+    "cas_ground_in": "3.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-2.366025403784438646763723170752936183472 + (-2.098076211353315940291169512258808550414)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_3_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (3))) ^ ((1)/(3)))",
+    "output_code": "((complex(1,0)*z+complex(-1,0))*(complex(-1,0)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[3.000000000000000000000000000000000000 +/- 1.05e-37] + [-1.000000000000000000000000000000000000 +/- 5.75e-38]j",
+    "cas_ground_in": "3.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-2.366025403784438646763723170752936183472 + (-2.098076211353315940291169512258808550414)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_4_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(3)))",
+    "output_code": "(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.382854712517302135633877538540763992 +/- 5.31e-37] + [-1.6946631383309103946364191155327582030 +/- 9.29e-38]j",
+    "cas_ground_in": "2.382854712517302135633877538540763991565 + (-1.694663138330910394636419115532758203005)*i",
+    "cas_sym_out_at_witness": "-2.659048684910281748641496227556665342741 + (-1.216281145401993855288512993337871514167)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_4_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(3)))",
+    "output_code": "(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.382854712517302135633877538540763992 +/- 5.31e-37] + [-1.6946631383309103946364191155327582030 +/- 9.29e-38]j",
+    "cas_ground_in": "2.382854712517302135633877538540763991565 + (-1.694663138330910394636419115532758203005)*i",
+    "cas_sym_out_at_witness": "-2.659048684910281748641496227556665342741 + (-1.216281145401993855288512993337871514167)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_4_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((1)/(3)))",
+    "output_code": "((complex(1,0)*z+complex(-1,0))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(3,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[4.220976679661238628568977351609156510 +/- 4.94e-37] + [-1.930725969700211629509140799032524744 +/- 3.43e-37]j",
+    "cas_ground_in": "4.220976679661238628568977351609156510432 + (-1.930725969700211629509140799032524743799)*i",
+    "cas_sym_out_at_witness": "-3.782546077337346946858640224470549577903 + (-2.690110048518217506645740986651557368082)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_4_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((1)/(3)))",
+    "output_code": "((complex(1,0)*z+complex(-1,0))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(3,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[4.220976679661238628568977351609156510 +/- 4.94e-37] + [-1.930725969700211629509140799032524744 +/- 3.43e-37]j",
+    "cas_ground_in": "4.220976679661238628568977351609156510432 + (-1.930725969700211629509140799032524743799)*i",
+    "cas_sym_out_at_witness": "-3.782546077337346946858640224470549577903 + (-2.690110048518217506645740986651557368082)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_-2_1_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (-2))) ^ ((1)/(3)))",
+    "output_code": "complex(1,0)/(complex(1,0)*((complex(1,0)*z^2)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))",
+    "witness": {
+      "z": "(2)*I"
+    },
+    "arb_true": "[0.3149802624737182911918026518195570876 +/- 5.89e-38] + [0.5455618179858607017800363070949044407 +/- 5.56e-38]j",
+    "cas_ground_in": "0.3149802624737182911918026518195570876426 + (0.5455618179858607017800363070949044406629)*i",
+    "cas_sym_out_at_witness": "0.3149802624737182911918026518195570876426 + (-0.5455618179858607017800363070949044406629)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_3_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (3))) ^ ((2)/(3)))",
+    "output_code": "(complex(1,0)*z^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.964101615137754587054892683011744734 +/- 2.62e-37] + [4.598076211353315940291169512258808550 +/- 5.19e-37]j",
+    "cas_ground_in": "1.964101615137754587054892683011744733886 + (4.598076211353315940291169512258808550415)*i",
+    "cas_sym_out_at_witness": "3.0 + (-4.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_3_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (3))) ^ ((2)/(3)))",
+    "output_code": "(complex(1,0)*z^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.964101615137754587054892683011744734 +/- 2.62e-37] + [4.598076211353315940291169512258808550 +/- 5.19e-37]j",
+    "cas_ground_in": "1.964101615137754587054892683011744733886 + (4.598076211353315940291169512258808550415)*i",
+    "cas_sym_out_at_witness": "3.0 + (-4.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_3_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (3))) ^ ((2)/(3)))",
+    "output_code": "((complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))*((complex(-1,0)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[8.000000000000000000000000000000000000 +/- 5.02e-37] + [-6.000000000000000000000000000000000000 +/- 4.75e-37]j",
+    "cas_ground_in": "8.000000000000000000000000000000000000001 + (-6.000000000000000000000000000000000000001)*i",
+    "cas_sym_out_at_witness": "1.19615242270663188058233902451761710083 + (9.928203230275509174109785366023489467772)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_3_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (3))) ^ ((2)/(3)))",
+    "output_code": "((complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))*((complex(-1,0)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[8.000000000000000000000000000000000000 +/- 5.02e-37] + [-6.000000000000000000000000000000000000 +/- 4.75e-37]j",
+    "cas_ground_in": "8.000000000000000000000000000000000000001 + (-6.000000000000000000000000000000000000001)*i",
+    "cas_sym_out_at_witness": "1.19615242270663188058233902451761710083 + (9.928203230275509174109785366023489467772)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_4_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((2)/(3)))",
+    "output_code": "(complex(1,0)*z^2*(((complex(1,0)*z)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.806113428548344267461051434514725043 +/- 3.17e-37] + [-8.076272090602341019495519997348362290 +/- 7.66e-37]j",
+    "cas_ground_in": "2.80611342854834426746105143451472504305 + (-8.076272090602341019495519997348362289801)*i",
+    "cas_sym_out_at_witness": "5.59120008406271271006923868780240174908 + (6.468301560324685879514431621905867372246)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_4_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((2)/(3)))",
+    "output_code": "(complex(1,0)*z^2*(((complex(1,0)*z)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.806113428548344267461051434514725043 +/- 3.17e-37] + [-8.076272090602341019495519997348362290 +/- 7.66e-37]j",
+    "cas_ground_in": "2.80611342854834426746105143451472504305 + (-8.076272090602341019495519997348362289801)*i",
+    "cas_sym_out_at_witness": "5.59120008406271271006923868780240174908 + (6.468301560324685879514431621905867372246)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_4_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((2)/(3)))",
+    "output_code": "((complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))*(((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(3,0)/complex(1,0))))^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[14.08894136016919218705592355871579004 +/- 3.52e-36] + [-16.29909858584184900373949677634605651 +/- 6.05e-36]j",
+    "cas_ground_in": "14.088941360169192187055923558715790043 + (-16.29909858584184900373949677634605650576)*i",
+    "cas_sym_out_at_witness": "7.07096275404146412234697847841809434236 + (20.35093042325672740875387638991559282033)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_4_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((2)/(3)))",
+    "output_code": "((complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))*(((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(3,0)/complex(1,0))))^2)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[14.08894136016919218705592355871579004 +/- 3.52e-36] + [-16.29909858584184900373949677634605651 +/- 6.05e-36]j",
+    "cas_ground_in": "14.088941360169192187055923558715790043 + (-16.29909858584184900373949677634605650576)*i",
+    "cas_sym_out_at_witness": "7.07096275404146412234697847841809434236 + (20.35093042325672740875387638991559282033)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_-2_2_3_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (-2))) ^ ((2)/(3)))",
+    "output_code": "complex(1,0)/(complex(1,0)*(((complex(1,0)*z^2)/complex(1,0))^(1/(complex(3,0)/complex(1,0))))^2)",
+    "witness": {
+      "z": "(2)*I"
+    },
+    "arb_true": "[-0.1984251314960249343439632049090385325 +/- 5.62e-38] + [0.3436824092496506565958697992215030694 +/- 1.99e-38]j",
+    "cas_ground_in": "-0.1984251314960249343439632049090385325489 + (0.3436824092496506565958697992215030693911)*i",
+    "cas_sym_out_at_witness": "-0.1984251314960249343439632049090385325489 + (-0.3436824092496506565958697992215030693911)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_2_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2))) ^ ((3)/(4)))",
+    "output_code": "(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.5671326307281971521067579355048355712 +/- 9.06e-38] + [-2.142468189670379736399793327538814207 +/- 3.04e-37]j",
+    "cas_ground_in": "2.567132630728197152106757935504835571237 + (-2.1424681896703797363997933275388142068)*i",
+    "cas_sym_out_at_witness": "-2.1424681896703797363997933275388142068 + (-2.567132630728197152106757935504835571237)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_2_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2))) ^ ((3)/(4)))",
+    "output_code": "(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.5671326307281971521067579355048355712 +/- 9.06e-38] + [-2.142468189670379736399793327538814207 +/- 3.04e-37]j",
+    "cas_ground_in": "2.567132630728197152106757935504835571237 + (-2.1424681896703797363997933275388142068)*i",
+    "cas_sym_out_at_witness": "-2.1424681896703797363997933275388142068 + (-2.567132630728197152106757935504835571237)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_2_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (2))) ^ ((3)/(4)))",
+    "output_code": "((complex(1,0)*z+complex(-1,0))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[4.981103120880142615800716117077201334 +/- 4.44e-37] + [-2.6098636556038510150887234133577585295 +/- 7.66e-38]j",
+    "cas_ground_in": "4.981103120880142615800716117077201333732 + (-2.609863655603851015088723413357758529568)*i",
+    "cas_sym_out_at_witness": "-2.609863655603851015088723413357758529568 + (-4.981103120880142615800716117077201333732)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_2_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (2))) ^ ((3)/(4)))",
+    "output_code": "((complex(1,0)*z+complex(-1,0))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[4.981103120880142615800716117077201334 +/- 4.44e-37] + [-2.6098636556038510150887234133577585295 +/- 7.66e-38]j",
+    "cas_ground_in": "4.981103120880142615800716117077201333732 + (-2.609863655603851015088723413357758529568)*i",
+    "cas_sym_out_at_witness": "-2.609863655603851015088723413357758529568 + (-4.981103120880142615800716117077201333732)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_4_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((3)/(4)))",
+    "output_code": "(complex(1,0)*z^3)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.000000000000000000000000000000000000 +/- 1.83e-37] + [-11.000000000000000000000000000000000000 +/- 5.62e-37]j",
+    "cas_ground_in": "2.000000000000000000000000000000000000001 + (-11.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (11.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_4_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((3)/(4)))",
+    "output_code": "(complex(1,0)*z^3)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.000000000000000000000000000000000000 +/- 1.83e-37] + [-11.000000000000000000000000000000000000 +/- 5.62e-37]j",
+    "cas_ground_in": "2.000000000000000000000000000000000000001 + (-11.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (11.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_4_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((3)/(4)))",
+    "output_code": "(complex(1,0)*z^3+complex(-3,0)*z^2+complex(3,0)*z+complex(-1,0))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[18.000000000000000000000000000000000000 +/- 9.76e-37] + [-26.00000000000000000000000000000000000 +/- 1.39e-36]j",
+    "cas_ground_in": "18.0 + (-26.0)*i",
+    "cas_sym_out_at_witness": "-18.0 + (26.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_4_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((3)/(4)))",
+    "output_code": "(complex(1,0)*z^3+complex(-3,0)*z^2+complex(3,0)*z+complex(-1,0))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[18.000000000000000000000000000000000000 +/- 9.76e-37] + [-26.00000000000000000000000000000000000 +/- 1.39e-36]j",
+    "cas_ground_in": "18.0 + (-26.0)*i",
+    "cas_sym_out_at_witness": "-18.0 + (26.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_-2_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (-2))) ^ ((3)/(4)))",
+    "output_code": "(complex(1,0)*(complex(1,0)/(complex(1,0)*z))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*z)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.2296113227826445712368899397914930193 +/- 4.71e-38] + [0.1916281804693552736029980050838045030 +/- 5.36e-38]j",
+    "cas_ground_in": "0.2296113227826445712368899397914930193382 + (0.19162818046935527360299800508380450296)*i",
+    "cas_sym_out_at_witness": "-0.19162818046935527360299800508380450296 + (0.2296113227826445712368899397914930193382)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_-2_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (-2))) ^ ((3)/(4)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.2296113227826445712368899397914930193 +/- 4.71e-38] + [0.1916281804693552736029980050838045030 +/- 5.36e-38]j",
+    "cas_ground_in": "0.2296113227826445712368899397914930193382 + (0.19162818046935527360299800508380450296)*i",
+    "cas_sym_out_at_witness": "-0.19162818046935527360299800508380450296 + (0.2296113227826445712368899397914930193382)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_-2_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-2))) ^ ((3)/(4)))",
+    "output_code": "(complex(1,0)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*z+complex(-1,0))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.1575163112215426934767196988546913458 +/- 3.17e-38] + [0.0825311353420143897392215976035675811 +/- 4.93e-38]j",
+    "cas_ground_in": "0.1575163112215426934767196988546913457759 + (0.08253113534201438973922159760356758114482)*i",
+    "cas_sym_out_at_witness": "-0.08253113534201438973922159760356758114482 + (0.1575163112215426934767196988546913457759)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_-2_3_4_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-2))) ^ ((3)/(4)))",
+    "output_code": "complex(1,0)/((complex(1,0)*z+complex(-1,0))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.1575163112215426934767196988546913458 +/- 3.17e-38] + [0.0825311353420143897392215976035675811 +/- 4.93e-38]j",
+    "cas_ground_in": "0.1575163112215426934767196988546913457759 + (0.08253113534201438973922159760356758114482)*i",
+    "cas_sym_out_at_witness": "-0.08253113534201438973922159760356758114483 + (0.1575163112215426934767196988546913457759)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_2_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.40000000000000000000000000000000000000 +/- 3.40e-39] + [0.20000000000000000000000000000000000000 +/- 1.70e-39]j",
+    "cas_ground_in": "0.4 + (0.2)*i",
+    "cas_sym_out_at_witness": "-0.4 + (-0.2)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_2_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (2))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.40000000000000000000000000000000000000 +/- 3.40e-39] + [0.20000000000000000000000000000000000000 +/- 1.70e-39]j",
+    "cas_ground_in": "0.4 + (0.2)*i",
+    "cas_sym_out_at_witness": "-0.4 + (-0.2)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_2_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (2))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z+complex(-1,0))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.30000000000000000000000000000000000000 +/- 3.10e-39] + [0.10000000000000000000000000000000000000 +/- 8.50e-40]j",
+    "cas_ground_in": "0.3 + (0.09999999999999999999999999999999999999999)*i",
+    "cas_sym_out_at_witness": "-0.3 + (-0.1)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_2_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (2))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z+complex(-1,0))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.30000000000000000000000000000000000000 +/- 3.10e-39] + [0.10000000000000000000000000000000000000 +/- 8.50e-40]j",
+    "cas_ground_in": "0.3 + (0.09999999999999999999999999999999999999999)*i",
+    "cas_sym_out_at_witness": "-0.3 + (-0.1)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_3_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.19162818046935527360299800508380450296 +/- 1.47e-39] + [-0.229611322782644571236889939791493019338 +/- 5.33e-40]j",
+    "cas_ground_in": "0.1916281804693552736029980050838045029601 + (-0.2296113227826445712368899397914930193382)*i",
+    "cas_sym_out_at_witness": "-0.19162818046935527360299800508380450296 + (0.2296113227826445712368899397914930193382)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_3_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z*((complex(1,0)*z)/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.19162818046935527360299800508380450296 +/- 1.47e-39] + [-0.229611322782644571236889939791493019338 +/- 5.33e-40]j",
+    "cas_ground_in": "0.1916281804693552736029980050838045029601 + (-0.2296113227826445712368899397914930193382)*i",
+    "cas_sym_out_at_witness": "-0.19162818046935527360299800508380450296 + (0.2296113227826445712368899397914930193382)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_3_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "complex(0,-1)/((complex(1,0)*z+complex(-1,0))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[0.229611322782644571236889939791493019338 +/- 5.33e-40] + [-0.19162818046935527360299800508380450296 +/- 1.47e-39]j",
+    "cas_ground_in": "0.2296113227826445712368899397914930193382 + (-0.19162818046935527360299800508380450296)*i",
+    "cas_sym_out_at_witness": "-0.2296113227826445712368899397914930193382 + (0.19162818046935527360299800508380450296)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_3_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (3))) ^ ((-1)/(2)))",
+    "output_code": "complex(0,-1)/((complex(1,0)*z+complex(-1,0))*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[0.229611322782644571236889939791493019338 +/- 5.33e-40] + [-0.19162818046935527360299800508380450296 +/- 1.47e-39]j",
+    "cas_ground_in": "0.2296113227826445712368899397914930193382 + (-0.19162818046935527360299800508380450296)*i",
+    "cas_sym_out_at_witness": "-0.2296113227826445712368899397914930193382 + (0.19162818046935527360299800508380450296)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_4_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z^2)",
+    "witness": {
+      "z": "(-1) + (1)*I"
+    },
+    "arb_true": "-0.5000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "0.0 + (-0.5)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.5)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_4_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z^2)",
+    "witness": {
+      "z": "(-1) + (1)*I"
+    },
+    "arb_true": "-0.5000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "0.0 + (-0.5)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.5)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_4_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))",
+    "witness": {
+      "z": "(2)*I"
+    },
+    "arb_true": "[0.120000000000000000000000000000000000000 +/- 8.35e-40] + [-0.16000000000000000000000000000000000000 +/- 1.73e-39]j",
+    "cas_ground_in": "0.12 + (-0.16)*i",
+    "cas_sym_out_at_witness": "-0.12 + (0.16)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_4_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (4))) ^ ((-1)/(2)))",
+    "output_code": "complex(1,0)/(complex(1,0)*z^2+complex(-2,0)*z+complex(1,0))",
+    "witness": {
+      "z": "(2)*I"
+    },
+    "arb_true": "[0.120000000000000000000000000000000000000 +/- 8.35e-40] + [-0.16000000000000000000000000000000000000 +/- 1.73e-39]j",
+    "cas_ground_in": "0.12 + (-0.16)*i",
+    "cas_sym_out_at_witness": "-0.12 + (0.16)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "pow_int_rat_shift_-1_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "complex(0,-1)/(complex(1,0)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[1.4553466902253548081226618397096970699 +/- 7.03e-38] + [0.34356074972251246413856574391455856847 +/- 7.91e-39]j",
+    "cas_ground_in": "1.455346690225354808122661839709697069855 + (0.3435607497225124641385657439145585684727)*i",
+    "cas_sym_out_at_witness": "-1.455346690225354808122661839709697069855 + (-0.3435607497225124641385657439145585684727)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "pow_int_rat_shift_-1_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "complex(0,-1)/(complex(1,0)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[1.4553466902253548081226618397096970699 +/- 7.03e-38] + [0.34356074972251246413856574391455856847 +/- 7.91e-39]j",
+    "cas_ground_in": "1.455346690225354808122661839709697069855 + (0.3435607497225124641385657439145585684727)*i",
+    "cas_sym_out_at_witness": "-1.455346690225354808122661839709697069855 + (-0.3435607497225124641385657439145585684727)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_-1_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "complex(0,-1)/(complex(1,0)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[1.4553466902253548081226618397096970699 +/- 7.03e-38] + [0.34356074972251246413856574391455856847 +/- 7.91e-39]j",
+    "cas_ground_in": "1.455346690225354808122661839709697069855 + (0.3435607497225124641385657439145585684727)*i",
+    "cas_sym_out_at_witness": "-1.455346690225354808122661839709697069855 + (-0.3435607497225124641385657439145585684727)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_-1_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "(complex(0,-1)*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[1.4553466902253548081226618397096970699 +/- 7.03e-38] + [0.34356074972251246413856574391455856847 +/- 7.91e-39]j",
+    "cas_ground_in": "1.455346690225354808122661839709697069855 + (0.3435607497225124641385657439145585684727)*i",
+    "cas_sym_out_at_witness": "-1.455346690225354808122661839709697069855 + (-0.3435607497225124641385657439145585684727)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "pow_int_rat_shift_-1_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-1))) ^ ((-1)/(2)))",
+    "output_code": "complex(0,-1)/(complex(1,0)*(complex(1,0)/(complex(1,0)*z+complex(-1,0)))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[1.4553466902253548081226618397096970699 +/- 7.03e-38] + [0.34356074972251246413856574391455856847 +/- 7.91e-39]j",
+    "cas_ground_in": "1.455346690225354808122661839709697069855 + (0.3435607497225124641385657439145585684727)*i",
+    "cas_sym_out_at_witness": "-1.455346690225354808122661839709697069855 + (-0.3435607497225124641385657439145585684727)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_-2_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (-2))) ^ ((-1)/(2)))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.0000000000000000000000000000000000000 +/- 8.63e-38] + [-1.0000000000000000000000000000000000000 +/- 4.11e-38]j",
+    "cas_ground_in": "2.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_-2_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (-2))) ^ ((-1)/(2)))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.0000000000000000000000000000000000000 +/- 8.63e-38] + [-1.0000000000000000000000000000000000000 +/- 4.11e-38]j",
+    "cas_ground_in": "2.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "pow_int_rat_shift_-2_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-2))) ^ ((-1)/(2)))",
+    "output_code": "(complex(1,0)*z+complex(-1,0))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[3.000000000000000000000000000000000000 +/- 1.33e-37] + [-1.0000000000000000000000000000000000000 +/- 4.32e-38]j",
+    "cas_ground_in": "3.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-3.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "pow_int_rat_shift_-2_-1_2_c",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((((1) - z)) ^ (-2))) ^ ((-1)/(2)))",
+    "output_code": "(complex(1,0)*z+complex(-1,0))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[3.000000000000000000000000000000000000 +/- 1.33e-37] + [-1.0000000000000000000000000000000000000 +/- 4.32e-38]j",
+    "cas_ground_in": "3.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-3.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_sq_one_minus_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((((1) - z)) ^ (2))) / ((1) - z))",
+    "output_code": "complex(-1,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.0000000000000000000000000000000000000 +/- 7.72e-39] + [+/- 2.58e-39]j",
+    "cas_ground_in": "1.0 + (0.0)*i",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_sq_one_minus_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((((1) - z)) ^ (2))) / ((1) - z))",
+    "output_code": "complex(-1,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.0000000000000000000000000000000000000 +/- 7.72e-39] + [+/- 2.58e-39]j",
+    "cas_ground_in": "1.0 + (0.0)*i",
+    "cas_sym_out_at_witness": "-1.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_fourth_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z^2)/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (1)*I"
+    },
+    "arb_true": "2.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "0.0 + (2.0)*i",
+    "cas_sym_out_at_witness": "0.0 + (-2.0)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_fourth_z",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "((((z) ^ (4))) ^ ((1)/(2)))",
+    "output_code": "(complex(1,0)*z^2)/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (1)*I"
+    },
+    "arb_true": "2.000000000000000000000000000000000000000000000000000000000000000000000000000j",
+    "cas_ground_in": "0.0 + (2.0)*i",
+    "cas_sym_out_at_witness": "0.0 + (-2.0)*i",
+    "off_branch_cut": false,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_one_minus_sq_c",
+    "family": "rad_quad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) - (sqrt(((1) - z)) * sqrt(((1) + z))))",
+    "output_code": "(complex(0,1)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0)))+complex(0,-1)*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0)))*((complex(1,0)*z+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 1.73e-38] + [+/- 1.52e-38]j",
+    "cas_ground_in": "-0.9E-40 + (-0.9E-40)*i",
+    "cas_sym_out_at_witness": "2.223571881005684687968192191590277002764 + (3.597814879895734544522455167248511276655)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_one_minus_sq_c",
+    "family": "rad_quad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) - (sqrt(((1) - z)) * sqrt(((1) + z))))",
+    "output_code": "(complex(0,1)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0)))+complex(0,-1)*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0)))*((complex(1,0)*z+complex(1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 1.73e-38] + [+/- 1.52e-38]j",
+    "cas_ground_in": "-0.9E-40 + (-0.9E-40)*i",
+    "cas_sym_out_at_witness": "2.223571881005684687968192191590277002764 + (3.597814879895734544522455167248511276655)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "sqrt_rat_cancel2_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) / sqrt(((1) - z)))",
+    "output_code": "(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.4550898605622273413043577578224685696 +/- 3.07e-38] + [1.0986841134678099660398011952406783785 +/- 6.07e-38]j",
+    "cas_ground_in": "0.4550898605622273413043577578224685696201 + (1.098684113467809966039801195240678378544)*i",
+    "cas_sym_out_at_witness": "-0.4550898605622273413043577578224685696202 + (-1.098684113467809966039801195240678378544)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "sqrt_rat_cancel2_c",
+    "family": "rad_cancel",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sqrt(((1) - ((z) ^ (2)))) / sqrt(((1) - z)))",
+    "output_code": "(complex(1,0)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/(complex(1,0)*((complex(1,0)*z+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[0.4550898605622273413043577578224685696 +/- 3.07e-38] + [1.0986841134678099660398011952406783785 +/- 6.07e-38]j",
+    "cas_ground_in": "0.4550898605622273413043577578224685696201 + (1.098684113467809966039801195240678378544)*i",
+    "cas_sym_out_at_witness": "-0.4550898605622273413043577578224685696202 + (-1.098684113467809966039801195240678378544)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_sq_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (2))) - ((2) * log(z)))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 1.18e-38] + [-6.283185307179586476925286766559005768 +/- 4.37e-37]j",
+    "cas_ground_in": "0.0 + (-6.283185307179586476925286766559005768395)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_cube_c",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(log(((z) ^ (3))) - ((3) * log(z)))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 3.24e-38] + [-6.283185307179586476925286766559005768 +/- 4.63e-37]j",
+    "cas_ground_in": "0.0 + (-6.283185307179586476925286766559005768394)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_prod_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "((log((z * w)) - log(z)) - log(w))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-2) + (1)*I"
+    },
+    "arb_true": "[+/- 1.18e-38] + [-6.2831853071795864769252867665590057684 +/- 9.09e-38]j",
+    "cas_ground_in": "0.0 + (-6.283185307179586476925286766559005768395)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_quot_zw",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ],
+      [
+        "w",
+        "complex"
+      ]
+    ],
+    "input_code": "(log((z / w)) - (log(z) - log(w)))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I",
+      "w": "(-1) + (-1)*I"
+    },
+    "arb_true": "[+/- 6.07e-39] + [-6.283185307179586476925286766559005768 +/- 4.34e-37]j",
+    "cas_ground_in": "0.0 + (-6.283185307179586476925286766559005768395)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "log_exp_2pi_i",
+    "family": "log_cut",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "log(exp((z + (((2) * %pi) * %i))))",
+    "output_code": "(complex(1,0)*z+complex(0,2)*pi())/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-2.0000000000000000000000000000000000000 +/- 3.60e-38] + [1.000000000000000000000000000000000000 +/- 3.54e-38]j",
+    "cas_ground_in": "-2.0 + (0.9999999999999999999999999999999999999999)*i",
+    "cas_sym_out_at_witness": "-2.0 + (7.283185307179586476925286766559005768394)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "asin_sin_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asin(sin(z))",
+    "output_code": "(complex(-1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-1.1415926535897932384626433832795028842 +/- 4.45e-38] + [-1.000000000000000000000000000000000000 +/- 4.30e-38]j",
+    "cas_ground_in": "-1.141592653589793238462643383279502884197 + (-1.0)*i",
+    "cas_sym_out_at_witness": "2.0 + (-1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acos_cos_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acos(cos(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.000000000000000000000000000000000000 +/- 1.41e-37] + [-1.00000000000000000000000000000000000 +/- 1.42e-37]j",
+    "cas_ground_in": "2.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "acos_cos_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acos(cos(z))",
+    "output_code": "(complex(0,-1)*log((complex(-2,0)*exp((complex(0,1)*z)/complex(1,0))*((complex(-1,0)*exp((complex(0,1)*z)/complex(1,0))^4+complex(2,0)*exp((complex(0,1)*z)/complex(1,0))^2+complex(-1,0))/(complex(4,0)*exp((complex(0,1)*z)/complex(1,0))^2))^(1/(complex(2,0)/complex(1,0)))+(complex(0,1)*exp((complex(0,1)*z)/complex(1,0))^2+complex(0,1)))/(complex(2,0)*exp((complex(0,1)*z)/complex(1,0))*((complex(-1,0)*exp((complex(0,1)*z)/complex(1,0))^4+complex(2,0)*exp((complex(0,1)*z)/complex(1,0))^2+complex(-1,0))/(complex(4,0)*exp((complex(0,1)*z)/complex(1,0))^2))^(1/(complex(2,0)/complex(1,0)))+(complex(0,1)*exp((complex(0,1)*z)/complex(1,0))^2+complex(0,1)))))/complex(2,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.000000000000000000000000000000000000 +/- 1.41e-37] + [-1.00000000000000000000000000000000000 +/- 1.42e-37]j",
+    "cas_ground_in": "2.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-1.141592653589793238462643383279502884197 + (-1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "atan_tan_c",
+    "family": "inv_trig",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atan(tan(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[1.1415926535897932384626433832795028842 +/- 3.74e-38] + [1.0000000000000000000000000000000000000 +/- 2.31e-38]j",
+    "cas_ground_in": "1.141592653589793238462643383279502884197 + (1.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "asinh_sinh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "asinh(sinh(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(2)*I"
+    },
+    "arb_true": "[1.1415926535897932384626433832795028842 +/- 3.61e-38]j",
+    "cas_ground_in": "0.0 + (1.141592653589793238462643383279502884197)*i",
+    "cas_sym_out_at_witness": "0.0 + (2.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acosh_cosh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "acosh(cosh(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.0000000000000000000000000000000000000 +/- 4.49e-38] + [-1.0000000000000000000000000000000000000 +/- 3.41e-38]j",
+    "cas_ground_in": "2.0 + (-1.0)*i",
+    "cas_sym_out_at_witness": "-2.0 + (1.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "atanh_tanh_c",
+    "family": "inv_hyp",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "atanh(tanh(z))",
+    "output_code": "(complex(1,0)*z)/complex(1,0)",
+    "witness": {
+      "z": "(2)*I"
+    },
+    "arb_true": "[-1.1415926535897932384626433832795028842 +/- 1.28e-38]j",
+    "cas_ground_in": "0.0 + (-1.141592653589793238462643383279502884197)*i",
+    "cas_sym_out_at_witness": "0.0 + (2.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "acosh_log_form_c",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(acosh(z) - log((z + sqrt((((z) ^ (2)) - (1))))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.9387034887363705465116886347232952336 +/- 8.19e-38] + [5.2684727007452973508416273774586048899 +/- 7.35e-38]j",
+    "cas_ground_in": "2.938703488736370546511688634723295233576 + (5.268472700745297350841627377458604889901)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "acosh_log_form_c",
+    "family": "inv_hyp_log",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(acosh(z) - log((z + sqrt((((z) ^ (2)) - (1))))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[2.9387034887363705465116886347232952336 +/- 8.19e-38] + [5.2684727007452973508416273774586048899 +/- 7.35e-38]j",
+    "cas_ground_in": "2.938703488736370546511688634723295233576 + (5.268472700745297350841627377458604889901)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "cos_acos_ok_vs_sin",
+    "family": "inv_trig_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "sin(acos(z))",
+    "output_code": "(complex(0,1)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[1.2720196495140689642524224617374914917 +/- 5.79e-38] + [-0.7861513777574232860695585858429589295 +/- 4.43e-38]j",
+    "cas_ground_in": "1.272019649514068964252422461737491491716 + (-0.7861513777574232860695585858429589295231)*i",
+    "cas_sym_out_at_witness": "-1.272019649514068964252422461737491491716 + (0.7861513777574232860695585858429589295231)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "cos_acos_ok_vs_sin",
+    "family": "inv_trig_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "sin(acos(z))",
+    "output_code": "(complex(0,1)*((complex(1,0)*z^2+complex(-1,0))/complex(1,0))^(1/(complex(2,0)/complex(1,0))))/complex(1,0)",
+    "witness": {
+      "z": "(-1) + (-1)*I"
+    },
+    "arb_true": "[1.2720196495140689642524224617374914917 +/- 5.79e-38] + [-0.7861513777574232860695585858429589295 +/- 4.43e-38]j",
+    "cas_ground_in": "1.272019649514068964252422461737491491716 + (-0.7861513777574232860695585858429589295231)*i",
+    "cas_sym_out_at_witness": "-1.272019649514068964252422461737491491716 + (0.7861513777574232860695585858429589295231)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "auto",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.597814879895734544522455167248511277 +/- 4.44e-37] + [2.223571881005684687968192191590277003 +/- 3.26e-37]j",
+    "cas_ground_in": "-3.597814879895734544522455167248511276655 + (2.223571881005684687968192191590277002764)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "simplify",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.597814879895734544522455167248511277 +/- 4.44e-37] + [2.223571881005684687968192191590277003 +/- 3.26e-37]j",
+    "cas_ground_in": "-3.597814879895734544522455167248511276655 + (2.223571881005684687968192191590277002764)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "normalize",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.597814879895734544522455167248511277 +/- 4.44e-37] + [2.223571881005684687968192191590277003 +/- 3.26e-37]j",
+    "cas_ground_in": "-3.597814879895734544522455167248511276655 + (2.223571881005684687968192191590277002764)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "rootSimp",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.597814879895734544522455167248511277 +/- 4.44e-37] + [2.223571881005684687968192191590277003 +/- 3.26e-37]j",
+    "cas_ground_in": "-3.597814879895734544522455167248511276655 + (2.223571881005684687968192191590277002764)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  },
+  {
+    "system": "FriCAS",
+    "version": "1.4.0",
+    "operation": "complexElementary",
+    "case_id": "cosh_acosh_sinh",
+    "family": "inv_hyp_rad",
+    "vars": [
+      [
+        "z",
+        "complex"
+      ]
+    ],
+    "input_code": "(sinh(acosh(z)) - sqrt((((z) ^ (2)) - (1))))",
+    "output_code": "complex(0,0)/complex(1,0)",
+    "witness": {
+      "z": "(-2) + (1)*I"
+    },
+    "arb_true": "[-3.597814879895734544522455167248511277 +/- 4.44e-37] + [2.223571881005684687968192191590277003 +/- 3.26e-37]j",
+    "cas_ground_in": "-3.597814879895734544522455167248511276655 + (2.223571881005684687968192191590277002764)*i",
+    "cas_sym_out_at_witness": "0.0 + (0.0)*i",
+    "off_branch_cut": true,
+    "comparison": "parsed-arb",
+    "precision": 128
+  }
+]

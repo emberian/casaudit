@@ -1,0 +1,24 @@
+[
+  {
+    "system": "SymPy",
+    "version": "1.14.0",
+    "operation": "radsimp",
+    "case_id": "pow_int_rat_-2_3_4_r",
+    "family": "pow_nest",
+    "vars": [
+      [
+        "x",
+        "real"
+      ]
+    ],
+    "input_code": "((((x) ** sp.Integer(-2))) ** sp.Rational(3, 4))",
+    "output_code": "Abs(x)**(3/2)/x**3",
+    "witness": {
+      "x": "-2"
+    },
+    "arb_true": "[0.353553390593274 +/- 2.38e-16]",
+    "cas_ground_in": "0.3535533905932738",
+    "cas_sym_out_at_witness": "-0.3535533905932738",
+    "off_branch_cut": true
+  }
+]
