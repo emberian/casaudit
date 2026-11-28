@@ -2,6 +2,7 @@ import Lean
 import CasAudit.Expr
 import CasAudit.Findings.BranchCuts
 import CasAudit.Findings.CalculusAndSolvers
+import CasAudit.Findings.SpecBridge
 import CasAudit.Loci
 import CasAudit.Teeth
 import CasAudit.VenselaarUniqueness
@@ -124,7 +125,7 @@ private def checkFindingAxioms : Lean.CoreM Unit := do
   let env ← Lean.getEnv
   let original := #[`CasAudit.Findings.BranchCuts, `CasAudit.Findings.CalculusAndSolvers]
   let modules := original ++ #[`CasAudit.Expr, `CasAudit.Loci, `CasAudit.Teeth,
-    `CasAudit.VenselaarUniqueness]
+    `CasAudit.VenselaarUniqueness, `CasAudit.Findings.SpecBridge]
   let mut count : Nat := 0
   for modName in modules do
     let some idx := env.getModuleIdx? modName
