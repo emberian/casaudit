@@ -1,26 +1,16 @@
-"""Batched runners for free computer algebra systems (SymPy, Sage, Maxima, FriCAS, Giac).
+"""Collect candidate discrepancies from batched CAS commands at rational witnesses.
 
-For every query (Gamma, expr) and every candidate witness z0 satisfying Gamma:
-1. Arb (`flint.acb`, 256-bit) computes the certified ground ball `B_true = [[expr]](z0)`
-   directly on the unmutated AST, checking `DefinedAt` and `OffBranchCut`.
-2. Inside the target CAS, we evaluate BOTH:
-   - `ground_in`: evaluating `expr` directly on the concrete constant `z0` (ground arithmetic), and
-   - `sym_out(z0)`: constructing the symbolic expression under `Gamma`, applying a
-     value-preserving operation (`auto`, `simplify`, `powsimp`, `logcombine`, `radsimp`,
-     `trigsimp`, `ratsimp`, `rectform`, `normalize`, `lncollect`, ...), and substituting `z = z0`.
-3. Any certified non-overlap between `sym_out(z0)` and `B_true` (cross-checked against
-   `ground_in`) is recorded as a confirmed discrepancy.
-
-Documented branch-ignoring commands (SymPy `force=True`, Maxima `radcan`,
-Sage `canonicalize_radical` / `simplify_radical`, Giac `powexpand`) are excluded.
+Decoded outputs are checked independently with Arb. Cut witnesses and undecoded
+outputs also need disagreement between direct and post-rewrite target evaluations.
 """
 
 from __future__ import annotations
 import json
+import re
 import shutil
 import subprocess
 from dataclasses import dataclass
-from fractions import Fraction
+from functools import lru_cache
 from typing import Sequence
 import flint
 
@@ -34,7 +24,8 @@ from .ir import (
     to_sage_str,
     to_sympy_str,
 )
-from .oracle import ComplexRat, eval_expr_acb
+from .oracle import ComplexRat, eval_disjoint_acb, eval_expr_acb
+from .parser import parse_elementary, sympy_to_ir
 
 
 @dataclass(frozen=True)
@@ -60,6 +51,8 @@ class Discrepancy:
     cas_ground_in: str
     cas_sym_out_at_witness: str
     off_branch_cut: bool
+    comparison: str = "legacy-decimal"
+    precision: int | None = None
 
 
 def _format_witness(env: dict[str, ComplexRat]) -> dict[str, str]:
@@ -99,20 +92,93 @@ def _prepare_envs(expr: Expr, envs: list[dict[str, ComplexRat]]) -> list[dict]:
     return out
 
 
-def _decimal_pair_disjoint_from_acb(re_s: str, im_s: str, true_ball: flint.acb, tol: str = "1e-10") -> bool:
-    with flint.ctx.workprec(256):
-        try:
-            scale = abs(true_ball).upper()
-            rel_tol = scale * flint.arb("1e-25")
-            rad = rel_tol if rel_tol > flint.arb(tol) else flint.arb(tol)
-            rb = flint.arb(re_s) + flint.arb(0, rad)
-            ib = flint.arb(im_s) + flint.arb(0, rad)
-            cand = flint.acb(rb, ib)
-        except Exception:
-            return False
-        if not cand.is_finite():
-            return False
-        return not cand.overlaps(true_ball)
+def _ground_expr(expr, env):
+    """Replace leaves before a target simplifier can see an open expression."""
+    if expr.op == "var":
+        real, imag = env[expr.args[0]]
+        point = Expr.lit(real)
+        return point + Expr.i() * Expr.lit(imag) if imag else point
+    return Expr(expr.op, tuple(_ground_expr(a, env) if isinstance(a, Expr) else a for a in expr.args))
+
+
+@lru_cache(maxsize=2048)
+def _decode_output(code, names):
+    import sympy as sp
+
+    try:
+        return sympy_to_ir(parse_elementary(code, {n: sp.Symbol(n) for n in names}))
+    except (SyntaxError, ValueError, TypeError):
+        return None
+
+
+def _native_ball(pair):
+    """Noise allowance on a printed observation, not a certified error bound."""
+    if pair is None:
+        return None
+    try:
+        z = flint.acb(flint.arb(pair[0]), flint.arb(pair[1]))
+        if not z.is_finite():
+            return None
+        pad = flint.arb(0, max(flint.arb(1), abs(z).upper()) * flint.arb("1e-10"))
+        return z + flint.acb(pad, pad)
+    except (ValueError, TypeError):
+        return None
+
+
+class _Candidates:
+    def __init__(self, system, version, cases, prepared, emit):
+        self.system, self.version = system, version
+        self.cases = {c.case_id: c for c in cases}
+        self.prepared, self.emit = prepared, emit
+        self.rows = []
+        self.seen = set()
+
+    def observe(self, cid, op, idx, code, ground, observed):
+        key = (cid, op)
+        if key in self.seen or observed is None:
+            return
+        c = self.cases[cid]
+        point = self.prepared[cid][idx]
+        rhs = _decode_output(code, tuple(v.name for v in c.vars))
+        with flint.ctx.workprec(256):
+            output_ball = _native_ball(observed)
+            if output_ball is None:
+                return
+            native_input = _native_ball(ground)
+            disagree = native_input is not None and not native_input.overlaps(output_ball)
+            input_ball = point["arb_ball"]
+            off_cut, precision = False, None
+            if rhs is None:
+                if not disagree or input_ball.overlaps(output_ball):
+                    return
+                comparison = "native-decimal"
+            else:
+                witness = eval_disjoint_acb(c.expr, rhs, point["env_obj"])
+                if witness is None:
+                    return
+                off_cut = witness.ball_in.off_cut and witness.ball_out.off_cut
+                if not off_cut and not disagree:
+                    return
+                comparison, precision = "parsed-arb", witness.prec
+                input_ball = witness.ball_in.val
+            self.rows.append(Discrepancy(
+                system=self.system, version=self.version, operation=op, case_id=cid,
+                family=c.family, vars=c.vars, input_code=self.emit(c.expr), output_code=code,
+                witness=_format_witness(point["env_obj"]), arb_true=str(input_ball),
+                cas_ground_in=f"{ground[0]} + ({ground[1]})*i" if native_input is not None else "unavailable",
+                cas_sym_out_at_witness=f"{observed[0]} + ({observed[1]})*i",
+                off_branch_cut=off_cut, comparison=comparison, precision=precision,
+            ))
+            self.seen.add(key)
+
+
+def _python_rows(system, cases, prepared, emit, rows):
+    collector = _Candidates(system, "unknown", cases, prepared, emit)
+    for r in rows:
+        collector.version = r["version"]
+        for idx, ground, observed in r["evals"]:
+            collector.observe(r["case_id"], r["operation"], idx, r["output_code"], ground, observed)
+    return collector.rows
 
 
 def run_sympy_batch(
@@ -248,41 +314,13 @@ print(json.dumps(rows))
         input=json.dumps(payload),
         text=True,
         capture_output=True,
-        timeout=180,
+        timeout=max(180, 20 * len(cases)),
         check=False,
     )
     if proc.returncode != 0:
         raise RuntimeError(f"SymPy runner failed: {proc.stderr[:600]}")
 
-    case_map = {c.case_id: c for c in cases}
-    out: list[Discrepancy] = []
-    for r in json.loads(proc.stdout):
-        c = case_map[r["case_id"]]
-        penvs = prepared[c.case_id]
-        for idx, gval, oval in r["evals"]:
-            if oval is None:
-                continue
-            pe = penvs[idx]
-            if _decimal_pair_disjoint_from_acb(oval[0], oval[1], pe["arb_ball"]):
-                out.append(
-                    Discrepancy(
-                        system="SymPy",
-                        version=r["version"],
-                        operation=r["operation"],
-                        case_id=c.case_id,
-                        family=c.family,
-                        vars=c.vars,
-                        input_code=to_sympy_str(c.expr),
-                        output_code=r["output_code"],
-                        witness=_format_witness(pe["env_obj"]),
-                        arb_true=str(pe["arb_ball"]),
-                        cas_ground_in=gval[2] if gval else "n/a",
-                        cas_sym_out_at_witness=oval[2],
-                        off_branch_cut=pe["off_cut"],
-                    )
-                )
-                break
-    return out
+    return _python_rows("SymPy", cases, prepared, to_sympy_str, json.loads(proc.stdout))
 
 
 def run_sage_batch(
@@ -314,22 +352,7 @@ def run_sage_batch(
         )
 
     driver = r"""
-import json, signal, sys
-
-class StepTimeout(Exception):
-    pass
-
-def _on_alarm(signum, frame):
-    raise StepTimeout()
-
-signal.signal(signal.SIGALRM, _on_alarm)
-
-def run_bounded(sec, thunk):
-    signal.setitimer(signal.ITIMER_REAL, sec)
-    try:
-        return thunk()
-    finally:
-        signal.setitimer(signal.ITIMER_REAL, 0.0)
+import json, sys
 
 from sage.all import (
     SR, QQ, CC, ComplexField, I, pi, forget, assume,
@@ -407,7 +430,7 @@ for item in ITEMS:
 
     for op_name, fn in ops:
         try:
-            e_out = run_bounded(2.5, lambda: SR(fn(e_in)))
+            e_out = SR(fn(e_in))
         except Exception:
             continue
         if op_name != "auto" and str(e_out) == str(e_in):
@@ -419,7 +442,7 @@ for item in ITEMS:
                 for k, ((rn, rd), (in_, id_)) in w["env"].items()
             }
             try:
-                ov = run_bounded(1.5, lambda: eval_cf(e_out.subs(subs_map)))
+                ov = eval_cf(e_out.subs(subs_map))
             except Exception:
                 ov = None
             outs.append((idx, ground_vals[idx], ov))
@@ -439,42 +462,14 @@ print(json.dumps(rows))
         input=json.dumps(payload),
         text=True,
         capture_output=True,
-        timeout=240,
+        timeout=max(240, 20 * len(cases)),
         check=False,
     )
     if proc.returncode != 0 or "JSON_START" not in proc.stdout:
         raise RuntimeError(f"Sage runner failed: {proc.stderr[:600]} / {proc.stdout[:300]}")
 
     json_blob = proc.stdout.split("JSON_START", 1)[1].strip()
-    case_map = {c.case_id: c for c in cases}
-    out: list[Discrepancy] = []
-    for r in json.loads(json_blob):
-        c = case_map[r["case_id"]]
-        penvs = prepared[c.case_id]
-        for idx, gval, oval in r["evals"]:
-            if oval is None:
-                continue
-            pe = penvs[idx]
-            if _decimal_pair_disjoint_from_acb(oval[0], oval[1], pe["arb_ball"]):
-                out.append(
-                    Discrepancy(
-                        system="SageMath",
-                        version=r["version"],
-                        operation=r["operation"],
-                        case_id=c.case_id,
-                        family=c.family,
-                        vars=c.vars,
-                        input_code=to_sage_str(c.expr),
-                        output_code=r["output_code"],
-                        witness=_format_witness(pe["env_obj"]),
-                        arb_true=str(pe["arb_ball"]),
-                        cas_ground_in=gval[2] if gval else "n/a",
-                        cas_sym_out_at_witness=oval[2],
-                        off_branch_cut=pe["off_cut"],
-                    )
-                )
-                break
-    return out
+    return _python_rows("SageMath", cases, prepared, to_sage_str, json.loads(json_blob))
 
 
 def _has_odd_rat_pow(e: Expr) -> bool:
@@ -531,6 +526,9 @@ def run_maxima_batch(
             elif v.dom == VarDom.NONZERO_REAL:
                 lines.append(f"assume(notequal({v.name}, 0))$")
         lines.append(f"errcatch(e_in: ({m_expr}))$")
+        for idx, pe in enumerate(penvs):
+            ground = to_maxima_str(_ground_expr(c.expr, pe["env_obj"]))
+            lines.append(f"gr[{idx}]: errcatch(bfloat(rectform({ground})))$")
         for op_name, op_code in ops:
             lines.append(f"e_out: errcatch({op_code})$")
             lines.append("if length(e_out) > 0 then (")
@@ -542,11 +540,11 @@ def run_maxima_batch(
                 subs_s = ", ".join(subs_parts)
                 lines.append(
                     f"  ev_r: errcatch(bfloat(rectform(subst([{subs_s}], eo)))),"
-                    f"  if length(ev_r) > 0 then ("
-                    f"    vv: first(ev_r),"
+                    f"  if length(ev_r) > 0 and length(gr[{idx}]) > 0 then ("
+                    f"    vv: first(ev_r), gv: first(gr[{idx}]),"
                     f"    vr: bfloat(realpart(vv)), vi: bfloat(imagpart(vv)),"
                     f"    if numberp(vr) and numberp(vi) then "
-                    f'      print("MX_ROW|{c.case_id}|{op_name}|{idx}|", sconcat(eo), "|", sconcat(vr), "|", sconcat(vi))'
+                    f'      print("MX_ROW|{c.case_id}|{op_name}|{idx}|", sconcat(eo), "|", sconcat(vr), "|", sconcat(vi), "|", sconcat(bfloat(realpart(gv))), "|", sconcat(bfloat(imagpart(gv))))'
                     f"  ),"
                 )
             lines.append("  0)$")
@@ -557,51 +555,22 @@ def run_maxima_batch(
         input=script,
         text=True,
         capture_output=True,
-        timeout=180,
+        timeout=max(180, 20 * len(cases)),
         check=False,
     )
-    version = "5.50"
-    case_map = {c.case_id: c for c in cases}
-    seen_op: set[tuple[str, str]] = set()
-    out: list[Discrepancy] = []
-    for raw_line in proc.stdout.splitlines():
-        line = raw_line.strip()
-        if line.startswith("MAXIMA_VER"):
-            version = line.split(None, 1)[1].strip().strip('"')
-            continue
-        if "MX_ROW|" not in line:
-            continue
-        frag = line[line.index("MX_ROW|") :]
-        parts = [p.strip() for p in frag.split("|")]
-        if len(parts) < 7:
-            continue
-        _, cid, op_name, idx_s, eo_s, vr_s, vi_s = parts[:7]
-        if (cid, op_name) in seen_op:
-            continue
-        c = case_map[cid]
-        pe = prepared[cid][int(idx_s)]
-        vr_clean = vr_s.replace("b", "e").replace("B", "e").strip('" ')
-        vi_clean = vi_s.replace("b", "e").replace("B", "e").strip('" ')
-        if _decimal_pair_disjoint_from_acb(vr_clean, vi_clean, pe["arb_ball"]):
-            seen_op.add((cid, op_name))
-            out.append(
-                Discrepancy(
-                    system="Maxima",
-                    version=version,
-                    operation=op_name,
-                    case_id=c.case_id,
-                    family=c.family,
-                    vars=c.vars,
-                    input_code=to_maxima_str(c.expr),
-                    output_code=eo_s.strip('" '),
-                    witness=_format_witness(pe["env_obj"]),
-                    arb_true=str(pe["arb_ball"]),
-                    cas_ground_in="see repro",
-                    cas_sym_out_at_witness=f"{vr_clean} + ({vi_clean})*i",
-                    off_branch_cut=pe["off_cut"],
-                )
-            )
-    return out
+    if proc.returncode:
+        raise RuntimeError(f"Maxima runner failed: {proc.stderr[:600]}")
+    collector = _Candidates("Maxima", "unknown", cases, prepared, to_maxima_str)
+    for raw in proc.stdout.splitlines():
+        line = raw.strip()
+        if line.startswith("MAXIMA_VER "):
+            collector.version = line.split(None, 1)[1].strip('" ')
+        if line.startswith("MX_ROW|"):
+            _, cid, op, idx, code, *nums = [p.strip('" ') for p in line.split("|")]
+            if len(nums) == 4:
+                vr, vi, gr, gi = (n.lower().replace("b", "e") for n in nums)
+                collector.observe(cid, op, int(idx), code, (gr, gi), (vr, vi))
+    return collector.rows
 
 
 def run_giac_batch(
@@ -622,86 +591,61 @@ def run_giac_batch(
         ("trigsimplify", "trigsimplify(e_in)"),
         ("ratnormal", "ratnormal(e_in)"),
     ]
-    for c in cases:
+    for case_idx, c in enumerate(cases):
         penvs = _prepare_envs(c.expr, witness_bank[c.case_id])
         if not penvs:
             continue
         prepared[c.case_id] = penvs
-        g_expr = to_giac_str(c.expr)
         any_complex = any(v.dom == VarDom.COMPLEX for v in c.vars) or _has_odd_rat_pow(c.expr)
-        lines.append("purge(z,w,x,y);")
-        lines.append("complex_mode:=1;" if any_complex else "complex_mode:=0;")
-        lines.append("complex_variables:=1;" if any_complex else "complex_variables:=0;")
+        lines.extend(f"purge({v.name});" for v in c.vars)
+        lines.append(f"complex_mode:={int(any_complex)};")
+        lines.append(f"complex_variables:={int(any_complex)};")
         for v in c.vars:
-            if v.dom == VarDom.REAL:
-                lines.append(f"assume({v.name}, real);")
-            elif v.dom == VarDom.POSITIVE:
-                lines.append(f"assume({v.name} > 0);")
-            elif v.dom == VarDom.NEGATIVE:
-                lines.append(f"assume({v.name} < 0);")
-            elif v.dom == VarDom.NONZERO_REAL:
-                lines.append(f"assume({v.name} != 0);")
-        lines.append(f"e_in := ({g_expr});")
-        for op_name, op_code in ops:
-            lines.append(f"eo := {op_code};")
-            for idx, pe in enumerate(penvs):
-                subs_vars = "[" + ",".join(pe["env"].keys()) + "]"
-                subs_vals = (
-                    "["
-                    + ",".join(
-                        f"(({rn})/({rd})) + i*(({in_})/({id_}))"
-                        for (rn, rd), (in_, id_) in pe["env"].values()
-                    )
-                    + "]"
-                )
-                lines.append(
-                    f"vv := evalf(subst(eo, {subs_vars}, {subs_vals}), 35);"
-                    f'print("GIAC_ROW|{c.case_id}|{op_name}|{idx}|" + string(eo) + "|" + string(re(vv)) + "|" + string(im(vv)));'
-                )
+            assumption = {
+                VarDom.COMPLEX: f"{v.name},complex", VarDom.REAL: f"{v.name},real",
+                VarDom.POSITIVE: f"{v.name}>0", VarDom.NEGATIVE: f"{v.name}<0",
+                VarDom.NONZERO_REAL: f"{v.name}!=0",
+            }[v.dom]
+            lines.append(f"assume({assumption});")
+        src = f"casinput{case_idx}"
+        lines.append(f"{src}:={to_giac_str(c.expr)};")
+        points = []
+        for idx, pe in enumerate(penvs):
+            ground = to_giac_str(_ground_expr(c.expr, pe["env_obj"]))
+            lines.append(f"ground{case_idx}p{idx}:=evalf({ground},35);")
+            points.append(",".join(
+                f"(({rn})/({rd})+i*({im})/({den}))"
+                for (rn, rd), (im, den) in pe["env"].values()
+            ))
+        variables = ",".join(v.name for v in c.vars)
+        for op_idx, (op, op_code) in enumerate(ops):
+            eo = f"casout{case_idx}o{op_idx}"
+            lines.append(f"{eo}:={op_code.replace('e_in', src)};")
+            for idx, point in enumerate(points):
+                observed = f"{eo}p{idx}"
+                ground = f"ground{case_idx}p{idx}"
+                lines.append(f"{observed}:=evalf(subst({eo},[{variables}],[{point}]),35);")
+                tag = ",".join(json.dumps(v) for v in ("GIAC_ROW", c.case_id, op, str(idx)))
+                lines.append(f"[{tag},string({eo}),string(re({observed})),string(im({observed})),"
+                             f"string(re({ground})),string(im({ground}))];")
 
     proc = subprocess.run(
         [ic],
         input="\n".join(lines) + "\nquit;\n",
         text=True,
         capture_output=True,
-        timeout=180,
+        timeout=max(180, 20 * len(cases)),
         check=False,
     )
-    case_map = {c.case_id: c for c in cases}
-    seen_op: set[tuple[str, str]] = set()
-    out: list[Discrepancy] = []
-    for raw_line in proc.stdout.splitlines():
-        sline = raw_line.strip().strip('"')
-        if not sline.startswith("GIAC_ROW|"):
-            continue
-        parts = sline.split("|")
-        if len(parts) < 7:
-            continue
-        _, cid, op_name, idx_s, eo_s, vr_s, vi_s = parts[:7]
-        if (cid, op_name) in seen_op:
-            continue
-        c = case_map[cid]
-        pe = prepared[cid][int(idx_s)]
-        if _decimal_pair_disjoint_from_acb(vr_s.strip(), vi_s.strip(), pe["arb_ball"]):
-            seen_op.add((cid, op_name))
-            out.append(
-                Discrepancy(
-                    system="Giac",
-                    version="2.0.0",
-                    operation=op_name,
-                    case_id=c.case_id,
-                    family=c.family,
-                    vars=c.vars,
-                    input_code=to_giac_str(c.expr),
-                    output_code=eo_s.strip(),
-                    witness=_format_witness(pe["env_obj"]),
-                    arb_true=str(pe["arb_ball"]),
-                    cas_ground_in="see repro",
-                    cas_sym_out_at_witness=f"{vr_s.strip()} + ({vi_s.strip()})*i",
-                    off_branch_cut=pe["off_cut"],
-                )
-            )
-    return out
+    if proc.returncode:
+        raise RuntimeError(f"Giac runner failed: {proc.stderr[:600]}")
+    version = re.search(r"readline interface, version ([^\s]+)", proc.stdout)
+    collector = _Candidates("Giac", version[1] if version else "unknown", cases, prepared, to_giac_str)
+    for line in proc.stdout.splitlines():
+        if line.startswith('["GIAC_ROW",'):
+            _, cid, op, idx, code, vr, vi, gr, gi = json.loads(line)
+            collector.observe(cid, op, int(idx), code, (gr, gi), (vr, vi))
+    return collector.rows
 
 
 def run_fricas_batch(
@@ -718,6 +662,10 @@ def run_fricas_batch(
         ")set messages autoload off",
         ")set output length 245",
         "digits(40)",
+        "E ==> Expression(Complex(Integer))",
+        'cfNum(v:Complex(Float)):String == concat([convert(real(v))@String,"|",convert(imag(v))@String])',
+        'pointRow(tag:String,code:String,v:Complex(Float),g:Complex(Float)):Void == '
+        'print(concat([tag,code,"|",cfNum(v),"|",cfNum(g)]))',
     ]
     ops = [
         ("auto", "e_in"),
@@ -726,8 +674,9 @@ def run_fricas_batch(
         ("rootSimp", "rootSimp(e_in)"),
         ("complexElementary", "complexElementary(e_in)"),
     ]
-    supported_cases: list[QueryCase] = []
-    for c in cases:
+    for case_idx, c in enumerate(cases):
+        if any(v.dom != VarDom.COMPLEX for v in c.vars):
+            continue
         try:
             f_expr = to_fricas_str(c.expr)
         except ValueError:
@@ -735,64 +684,48 @@ def run_fricas_batch(
         penvs = _prepare_envs(c.expr, witness_bank[c.case_id])
         if not penvs:
             continue
-        supported_cases.append(c)
         prepared[c.case_id] = penvs
-        lines.append(f"e_in : Expression(Complex(Integer)) := ({f_expr})")
-        for op_name, op_code in ops:
-            lines.append(f"eo := {op_code}")
-            for idx, pe in enumerate(penvs):
-                eqs = ", ".join(
-                    f"{k} = (({rn})/({rd})) + %i*(({in_})/({id_}))"
-                    for k, ((rn, rd), (in_, id_)) in pe["env"].items()
-                )
-                lines.append(f"vv := eval(eo, [{eqs}])::Complex(Float)")
-                lines.append(
-                    f'print(concat(["FR_ROW|{c.case_id}|{op_name}|{idx}|", '
-                    f'unparse(eo::InputForm), "|", convert(real(vv))@String, "|", convert(imag(vv))@String]))'
-                )
+        src = f"input{case_idx}"
+        lines.append(f"{src} : E := {f_expr}")
+        params = ",".join(f"{v.name}:Complex(Float)" for v in c.vars)
+        direct = f"direct{case_idx}"
+        lines.append(f"{direct}({params}):Complex(Float) == {f_expr}")
+        variables = ",".join(f"'{v.name}::Symbol" for v in c.vars)
+        points = []
+        for idx, pe in enumerate(penvs):
+            coords = []
+            for v in c.vars:
+                (rn, rd), (im, den) = pe["env"][v.name]
+                coords.append(f"(({rn})/({rd})+%i*({im})/({den}))")
+            points.append(",".join(p + "::E" for p in coords))
+            args = ",".join(p + "::Complex(Float)" for p in coords)
+            lines.append(f"ground{case_idx}p{idx} := {direct}({args})")
+        for op_idx, (op, op_code) in enumerate(ops):
+            eo = f"output{case_idx}o{op_idx}"
+            lines.append(f"{eo} := {op_code.replace('e_in', src)}")
+            for idx, point in enumerate(points):
+                specialized = f"eval({eo},[{variables}],[{point}])" if c.vars else eo
+                # All arguments must evaluate before pointRow can print. There is
+                # no shared numeric binding to survive an interpreter error.
+                lines.append(f'pointRow("FR_ROW|{c.case_id}|{op}|{idx}|",unparse({eo}::InputForm),'
+                             f'complexNumeric({specialized}),ground{case_idx}p{idx})')
 
     proc = subprocess.run(
         [fc, "-nosman"],
         input="\n".join(lines) + "\n)quit\n",
         text=True,
         capture_output=True,
-        timeout=240,
+        timeout=max(240, 20 * len(cases)),
         check=False,
     )
-    case_map = {c.case_id: c for c in supported_cases}
-    seen_op: set[tuple[str, str]] = set()
-    out: list[Discrepancy] = []
-    for raw_line in proc.stdout.splitlines():
-        if '"FR_ROW|' not in raw_line:
-            continue
-        frag = raw_line[raw_line.index("FR_ROW|") :].strip().rstrip('"')
-        parts = frag.split("|")
-        if len(parts) < 7:
-            continue
-        _, cid, op_name, idx_s, eo_s, vr_s, vi_s = parts[:7]
-        if (cid, op_name) in seen_op:
-            continue
-        c = case_map[cid]
-        pe = prepared[cid][int(idx_s)]
-        vr_clean = vr_s.replace(" ", "")
-        vi_clean = vi_s.replace(" ", "")
-        if _decimal_pair_disjoint_from_acb(vr_clean, vi_clean, pe["arb_ball"]):
-            seen_op.add((cid, op_name))
-            out.append(
-                Discrepancy(
-                    system="FriCAS",
-                    version="1.4.0",
-                    operation=op_name,
-                    case_id=c.case_id,
-                    family=c.family,
-                    vars=c.vars,
-                    input_code=to_fricas_str(c.expr),
-                    output_code=eo_s.strip(),
-                    witness=_format_witness(pe["env_obj"]),
-                    arb_true=str(pe["arb_ball"]),
-                    cas_ground_in="see repro",
-                    cas_sym_out_at_witness=f"{vr_clean} + ({vi_clean})*i",
-                    off_branch_cut=pe["off_cut"],
-                )
-            )
-    return out
+    if proc.returncode:
+        raise RuntimeError(f"FriCAS runner failed: {proc.stderr[:600]}")
+    version = re.search(r"Version: FriCAS ([^\s]+)", proc.stdout)
+    collector = _Candidates("FriCAS", version[1] if version else "unknown", cases, prepared, to_fricas_str)
+    for match in re.finditer(r'"FR_ROW\|([^"]+)"', proc.stdout):
+        fields = "".join(match[1].split()).split("|")
+        if len(fields) == 8:
+            cid, op, idx, code, *nums = fields
+            vr, vi, gr, gi = (n.replace("_", "") for n in nums)
+            collector.observe(cid, op, int(idx), code, (gr, gi), (vr, vi))
+    return collector.rows
