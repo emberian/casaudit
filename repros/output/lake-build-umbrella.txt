@@ -1,4 +1,4 @@
-ℹ [3819/3822] Built CasAudit.Findings.DroppedLeads (14s)
+ℹ [3786/3826] Replayed CasAudit.Findings.DroppedLeads
 info: CasAudit/Findings/DroppedLeads.lean:541:0: 'CasAudit.Findings.f26_giac_asin_sin_complex_period_index_false' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -12,6 +12,30 @@ info: CasAudit/Findings/DroppedLeads.lean:547:0: 'CasAudit.Findings.f28_sympy_in
  Quot.sound]
 info: CasAudit/Findings/DroppedLeads.lean:548:0: 'CasAudit.Findings.sympy_cpow_mul_first_branch_sound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CasAudit/Findings/DroppedLeads.lean:549:0: 'CasAudit.Findings.fricas_rootSimp_sqrt_sq_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [3820/3822] Built CasAudit.Audit (7.9s)
-✔ [3821/3822] Built CasAudit (6.9s)
-Build completed successfully (3822 jobs).
+ℹ [3815/3826] Built CasAudit.Maxima.Log (25s)
+info: CasAudit/Maxima/Log.lean:288:0: 'CasAudit.Maxima.log_exp_I_mul_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Log.lean:289:0: 'CasAudit.Maxima.log_exp_four_I_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Log.lean:290:0: 'CasAudit.Maxima.log_cpow_inv_int_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Log.lean:291:0: 'CasAudit.Maxima.log_realOddRoot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Log.lean:292:0: 'CasAudit.Maxima.log_prod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3817/3826] Built CasAudit.Liouville.Generated.ExpFamily05 (53s)
+✔ [3818/3826] Built CasAudit.Liouville.Generated.ExpFamily01 (62s)
+✔ [3819/3826] Built CasAudit.Liouville.Generated.ExpFamily03 (62s)
+ℹ [3820/3826] Built CasAudit.Maxima.Power (38s)
+info: CasAudit/Maxima/Power.lean:482:0: 'CasAudit.Maxima.inv_cpow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Power.lean:483:0: 'CasAudit.Maxima.mul_cpow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Power.lean:484:0: 'CasAudit.Maxima.cube_cpow_real_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Power.lean:485:0: 'CasAudit.Maxima.sqrt_exp_I_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Power.lean:486:0: 'CasAudit.Maxima.sqrt_sq_eq_norm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Power.lean:487:0: 'CasAudit.Maxima.abs_cpow_two_thirds_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3821/3826] Built CasAudit.Liouville.Generated.ExpFamily02 (65s)
+✔ [3822/3826] Built CasAudit.Liouville.Generated.ExpFamily04 (65s)
+ℹ [3823/3826] Built CasAudit.Maxima.Rpart (7.4s)
+info: CasAudit/Maxima/Rpart.lean:239:0: 'CasAudit.Maxima.carg_tan_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Rpart.lean:240:0: 'CasAudit.Maxima.carg_tan_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Rpart.lean:241:0: 'CasAudit.Maxima.carg_tanh_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Rpart.lean:242:0: 'CasAudit.Maxima.carg_cpow_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CasAudit/Maxima/Rpart.lean:243:0: 'CasAudit.Maxima.carg_realOddRoot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3824/3826] Built CasAudit.Audit (5.8s)
+✔ [3825/3826] Built CasAudit (5.4s)
+Build completed successfully (3826 jobs).

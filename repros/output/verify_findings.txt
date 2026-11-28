@@ -8,6 +8,7 @@
 [PASS] F22 SymPy dsolve unrestricted family  (out=Eq(y(x), 1/(C1**2*exp(2*x) + 2*C1*x*exp(x) + 2*C1*exp(x) + x**2 + 2*x + 1)), checkodesol(C1=-2)=False)
 [PASS] F22 SymPy dsolve with initial condition  (NotImplementedError: Initial conditions produced too many solutions for constants)
 [PASS] F23 SymPy integrate(1/(x-a)^2, (x,0,2))  (out=-1/(2 - a) - 1/a)
+[PASS] F28 SymPy integrate(x^a*x^b, (x,0,1))  (out=Piecewise((1/(a + b + 1), Ne(a, -b - 1)), (oo, True)), at a=0,b=-2: -1, ground=oo, integral over [2^-30,1]=[1073741823.000000000000000000000000000000000000000000000000000000000000000000 +/- 8.19e-67])
 [PASS] F03 Sage real_nth_root((e^x)^(2*I*pi), 3) at x=1  (out=1, at {'x': 1}, 128 bits: [-0.500000000000000 +/- 3e-20] + [0.866025403784439 +/- 3.54e-16]j vs 1.00000000000000)
 [PASS] F04 Sage sqrt(1/x)-1/sqrt(x)  (out=0, at {'x': -2}, 128 bits: [1.41421356237310 +/- 4.96e-15]j vs 0)
 [PASS] F05 Sage simplify_real log(x*y)-log(x)-log(y)  (out=0, at {'x': -2, 'y': -2}, 128 bits: [+/- 1.33e-38] + [-6.28318530717959 +/- 3.53e-15]j vs 0)
@@ -26,10 +27,12 @@
 [PASS] F19 Maxima solve(log(z)=2*pi*i, z)  (out=[z = 1])
 [PASS] F22 Maxima ode2+ic1 Venselaar IVP  (out=1/(x^2+(2-4*%e^x)*x+4*%e^(2*x)-4*%e^x+1))
 [PASS] F25 Maxima rectform((1/x)^(2/3)) -> (%i*sin((2*atan2(0,x/sqrt(x^2)))/3))/x^(2/3)+cos((2*atan2(0,x/sqrt(x^2)))/3)/x^(2/3) at x=-2  (out=1/2^(2/3), at {'x': -2}, 128 bits: [-0.314980262473718 +/- 2.92e-16] + [0.545561817985861 +/- 2.99e-16]j vs [0.629960524947437 +/- 4.18e-16], ground=(sqrt(3)*%i)/2^(5/3)-1/2^(5/3))
+[PASS] F26 Giac asin(sin(z)), complex mode  (out=(-1)^(floor(z/pi+1/2+i/2))*(z-floor(z/pi+1/2+i/2)*pi), at z=1+4i: [0.0432139182637723 +/- 6.56e-17] + [0.0370951449047923 +/- 3.79e-17]j vs principal [1.00000000000 +/- 2.84e-12] + [4.00000000000 +/- 2.62e-12]j; sin(exact ground result)-sin(z)=-24.1500919836-15.2676998789*i)
+[PASS] F27 Giac integrate(1/(x-1),x,0,2)  (out=0; one-sided truncations ['[-6.931471805599 +/- 5.17e-13]', '[-13.862943611 +/- 2.57e-10]', '[-27.726 +/- 2.96e-4]']; symmetric [+/- 5.30e-10], asymmetric [-0.693147180 +/- 6.74e-10]; integrate(1/x,x,-1,2)=undef)
 [PASS] F07 Giac simplify(ln(z^2)-2*ln(z))  (out=0, at {'z': (-2, 1)}, 128 bits: [+/- 1.18e-38] + [-6.28318530717959 +/- 3.53e-15]j vs 0)
 [PASS] F12 Giac ln(1/x)  (out=-ln(x), at {'x': -2}, 128 bits: [-0.693147180559945 +/- 3.10e-16] + [3.14159265358979 +/- 3.24e-15]j vs [-0.693147180559945 +/- 3.10e-16] + [-3.14159265358979 +/- 3.24e-15]j)
 [PASS] F13 Giac trigsimplify(2*cos(x)+i*sin(x))  (out=sqrt(3)*cos(x), at {'x': 0}, 128 bits: 2.00000000000000 vs [1.73205080756888 +/- 2.71e-15])
 [PASS] F14 Giac sqrt(1+cos(z))  (out=sqrt(2)*abs(cos(z/2)), at {'z': (1, 1)}, 128 bits: [1.39948436322356 +/- 4.67e-15] + [-0.353307879583965 +/- 4.09e-16]j vs [1.44339285736191 +/- 1.54e-15])
 [PASS] F15 Giac ln(2^(i*x))  (out=i*x*ln(2), at {'x': 6}, 128 bits: [+/- 4.52e-38] + [-2.12430222381991 +/- 4.63e-15]j vs [4.15888308335967 +/- 1.86e-15]j)
 
-Verified 33/33 CAS + Arb checks.
+Verified 36/36 CAS + Arb checks.

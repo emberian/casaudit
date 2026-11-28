@@ -16,7 +16,7 @@ Still open, in the order they would be attacked:
 
 ## 2. From CAS output to the certified statement
 
-A generated theorem is about `∑ⱼ aⱼ tʲ` in `k(x)(t)` with `t′ = g′ t`. That this field models the function `x ↦ exp(g(x))` that a CAS integrates is the standard dictionary and is not formalised: there is no Lean statement connecting a `CasExpr` integral, or real-analytic antiderivatives, to the differential-field statement. The comparison in `docs/RISCH-EXP.md` checks each returned closed form numerically (mpmath, 40 digits, three points); a wrong CAS answer that passes at all three points would be missed.
+A generated theorem is about `∑ⱼ aⱼ tʲ` in `k(x)(t)` with `t′ = g′ t`. That this field models the function `x ↦ exp(g(x))` that a CAS integrates is the standard dictionary and is not formalised: there is no Lean statement connecting a `CasExpr` integral, or real-analytic antiderivatives, to the differential-field statement. The comparison in `docs/RISCH-EXP.md` checks each returned closed form numerically (mpmath, 50 digits, three points); a wrong CAS answer that passes at all three points would be missed.
 
 The same seam is open for the findings: the reproducer decodes printed output, and no theorem is produced from a machine-read CAS expression (HORSESHIT §1).
 

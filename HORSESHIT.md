@@ -46,6 +46,6 @@ Within that, one class is decided. For a sum of terms a_j(x)·t^j with j ≠ 0 a
 
 Outside that class there are three isolated certificates (exp(x²), exp(x)/x, x/(exp x − 1)) and one general lemma about residues. No logarithmic integrand has a certificate, because the constants of k(x)(log x) have not been computed. The j = 0 term, denominators in t, rational g, nested extensions and algebraic functions are open. [What remains](OPEN.md)
 
-The comparison with SymPy, Maxima, FriCAS and Sage classifies printed answers by pattern (integral sign, special-function names) and checks each closed form by numerical differentiation at three points. A closed form the checker cannot evaluate is counted as unchecked, and that count is in the report.
+The comparison with SymPy, Maxima, FriCAS and Sage classifies printed answers by pattern (integral sign, special-function names) and checks each closed form by numerical differentiation at three points. A closed form the checker cannot evaluate is counted as unchecked (8), and four Maxima answers in incomplete gamma functions disagree with the checker while agreeing with Maxima's own numerics; that disagreement is unresolved.
 
 Entry 39 still lacks a project implementation of an effective Baker–Wüstholz or Matveev bound with explicit constants and a verified LLL reduction from that bound to a finite search. A qualitative transcendence result or an ineffective constant supplies no executable search limit. [Entry 39 sources](SOURCES.md)

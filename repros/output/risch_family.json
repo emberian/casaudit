@@ -1,0 +1,3964 @@
+[
+ {
+  "name": "fam_000",
+  "integrand": "(2*x - 1)*exp(-x**2)/(x**2 - 2*x + 1)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "-2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-sqrt(pi)*x*exp(x**2)*erf(x)/(x*exp(x**2) - exp(x**2)) + sqrt(pi)*exp(x**2)*erf(x)/(x*exp(x**2) - exp(x**2)) - 1/(x*exp(x**2) - exp(x**2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral((2*x*exp(-x**2) - exp(-x**2))/(x**2 - 2*x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^-x^2*(2*x-1))/(x^2-2*x+1),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(((-1)*x+1)*erf(x)*pi()^(1/2)+(-1)*exp((-1)*x^2))/(x+(-1))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-sqrt(pi)*x*erf(x)*e^(x^2)/(x*e^(x^2) - e^(x^2)) + sqrt(pi)*erf(x)*e^(x^2)/(x*e^(x^2) - e^(x^2)) - 1/(x*e^(x^2) - e^(x^2))",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_001",
+  "integrand": "(-4*x**4 - 2*x**3 - 10*x**2 - 2*x + 2)*exp(-x**2 - x)/(x**6 + 3*x**4 + 3*x**2 + 1)",
+  "g": "x**2 + x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "2*x*exp(-x**2 - x)/(x**4 + 2*x**2 + 1)",
+  "sympy": {
+   "answer": "2*x*exp(-x**2 - x)/(x**4 + 2*x**2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "2*x*exp(-x**2 - x)/(x**4 + 2*x**2 + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(2*%e^(-x^2-x)*x)/(x^4+2*x^2+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(2*x*exp((-1)*x^2+(-1)*x))/(x^4+2*x^2+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*x*e^(-x^2 - x)/(x^4 + 2*x^2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_002",
+  "integrand": "(4*x**7 + 4*x**6 + 8*x**5 + 12*x**4 - 2*x**3 - 6*x - 4)*exp(x**2)/(x**7 + 2*x**6 + 2*x**5 + 2*x**4 + x**3)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((4*x**7*exp(x**2) + 4*x**6*exp(x**2) + 8*x**5*exp(x**2) + 12*x**4*exp(x**2) - 2*x**3*exp(x**2) - 6*x*exp(x**2) - 4*exp(x**2))/(x**7 + 2*x**6 + 2*x**5 + 2*x**4 + x**3), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^x^2*(17*x^4+39*x^3+27*x^2+29*x+12))/(2*x^10+6*x^9+10*x^8+14*x^7+14*x^6+10*x^5+6*x^4+2*x^3),x)+(%e^x^2*(4*x^5+4*x^4+10*x^3+12*x^2+9*x+10))/(2*x^6+4*x^5+4*x^4+4*x^3+2*x^2)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((4*x^7+4*x^6+8*x^5+12*x^4+(-2)*x^3+(-6)*x+(-4))*exp(x^2))/(x^7+2*x^6+2*x^5+2*x^4+x^3),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  }
+ },
+ {
+  "name": "fam_003",
+  "integrand": "(1 - 2*x)*exp(-x)/(x**2 - 2*x + 1)",
+  "g": "x",
+  "elementary": false,
+  "certificates": {
+   "-1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Integral(2*x/(x**2*exp(x) - 2*x*exp(x) + exp(x)), x) - Integral(-1/(x**2*exp(x) - 2*x*exp(x) + exp(x)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-2*x*exp(-x) + exp(-x))/(x**2 - 2*x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(2*%e^-x)/(x-1)-(%e^-1*expintegral_e(2,x-1))/(x-1)]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(exp(1)*exp((-1)*x)+((-1)*x+1)*Ei((-1)*x+1))/((x+(-1))*exp(1))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-e^(-1)*exp_integral_e(2, x - 1)/(x - 1) + 2*e^(-x)/(x - 1)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_004",
+  "integrand": "(-24*x**3 - 28*x**2 - 8*x - 4)*exp(-2*x**2 - 2*x)/x**2",
+  "g": "x**2 + x",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution"
+  },
+  "primitive": "(6*x + 4)*exp(-2*x**2 - 2*x)/x",
+  "sympy": {
+   "answer": "(6*x + 4)*exp(-2*x**2 - 2*x)/x",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(6*x + 4)*exp(-2*x**2 - 2*x)/x",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^(-(2*x^2)-2*x)*(24*x^3+8*x+4))/x^2,x)-7*sqrt(2)*sqrt(%e)*sqrt(%pi)*erf(sqrt(2)*x+1/sqrt(2))]",
+   "class": "unevaluated",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "((6*x+4)*exp((-2)*x^2+(-2)*x))/x",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*(3*x + 2)*e^(-2*x^2 - 2*x)/x",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_005",
+  "integrand": "(-8*x**4 + 11*x**3 - 3*x**2 - 3*x + 1)*exp(-2*x**2)/(x**4 - 3*x**3 + 3*x**2 - x) + (-2*x**4 + 2*x**3 + 5*x**2 + 4*x + 1)*exp(-x**2)/(x**4 + 2*x**3 + x**2)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "-2": "simple_pole",
+   "-1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-2*x**7*exp(-x**2) - 8*x**7*exp(-2*x**2) + 8*x**6*exp(-x**2) - 5*x**6*exp(-2*x**2) - 7*x**5*exp(-x**2) + 11*x**5*exp(-2*x**2) - 3*x**4*exp(-x**2) + 2*x**4*exp(-2*x**2) + 2*x**3*exp(-x**2) - 8*x**3*exp(-2*x**2) + 4*x**2*exp(-x**2) - x**2*exp(-2*x**2) - x*exp(-x**2) + x*exp(-2*x**2) - exp(-x**2))/(x**7 - x**6 - 2*x**5 + 2*x**4 + x**3 - x**2), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^-(2*x^2)*(5*x^2-4*x+2))/(2*x^5-8*x^4+12*x^3-8*x^2+2*x),x)-'integrate((%e^-x^2*(4*x+2))/(x^5+3*x^4+3*x^3+x^2),x)+(%e^-(2*x^2)*(8*x^5+5*x^4-13*x^3-9*x^2+x)+%e^-x^2*(4*x^5-16*x^4+12*x^3+20*x^2-32*x+12))/(4*x^6-4*x^5-8*x^4+8*x^3+4*x^2-4*x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((4*x^3+2*x^2+(-2)*x)*exp((-1)*x^2)^2+(2*x^3+(-6)*x^2+6*x+(-2))*exp((-1)*x^2)+((2*x^4+(-2)*x^3+(-2)*x^2+2*x)*Ei((-1)*x^2)+((-1)*x^4+x^3+x^2+(-1)*x)*Ei((-2)*x^2)))/(2*x^4+(-2)*x^3+(-2)*x^2+2*x)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  }
+ },
+ {
+  "name": "fam_006",
+  "integrand": "(x - 1)*exp(-x**2/2)/x",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "-1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Ei(x**2*exp_polar(I*pi)/2)/2 + sqrt(2)*sqrt(pi)*erf(sqrt(2)*x/2)/2",
+   "class": "special",
+   "derivative": "unchecked: NameError"
+  },
+  "sympy_risch": {
+   "answer": "Integral((x*exp(-x**2/2) - exp(-x**2/2))/x, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(sqrt(%pi)*erf(x/sqrt(2)))/sqrt(2)+gamma_incomplete(0,x^2/2)/2]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(2^(1/2)*erf(x/(2^(1/2)))*pi()^(1/2)+(-1)*Ei(((-1)*x^2)/2))/2",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*sqrt(2)*sqrt(pi)*erf(1/2*sqrt(2)*x) - 1/2*Ei(-1/2*x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_007",
+  "integrand": "(-12*x**2 - 20*x - 7)*exp(-4*x)/(x**2 + 2*x + 1)",
+  "g": "2*x",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution"
+  },
+  "primitive": "(3*x + 2)*exp(-4*x)/(x + 1)",
+  "sympy": {
+   "answer": "(3*x + 2)*exp(-4*x)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(3*x + 2)*exp(-4*x)/(x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^-(4*x)*(x+5))/(x^3+3*x^2+3*x+1),x)+(7*%e^4*expintegral_e(2,4*(x+1)))/(x+1)+(%e^-(4*x)*(3*x^2+5*x))/(x^2+2*x+1)]",
+   "class": "unevaluated",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "((3*x+2)*exp((-4)*x))/(x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "(3*x + 2)*e^(-4*x)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_008",
+  "integrand": "(4*x - 2)*exp(4*x)/x**2",
+  "g": "2*x",
+  "elementary": false,
+  "certificates": {
+   "2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "4*Ei(4*x) + 2*expint(2, -4*x)/x",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral((4*x*exp(4*x) - 2*exp(4*x))/x**2, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-(4*gamma_incomplete(0,-(4*x)))-8*gamma_incomplete(-1,-(4*x))]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(2*exp(4*x)+(-4)*x*Ei(4*x))/x",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "4*Ei(4*x) - 8*gamma(-1, -4*x)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_009",
+  "integrand": "exp(-x**3/3 + x)/(x**4 + 2*x**2 + 1)",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral(exp(x)*exp(-x**3/3)/(x**2 + 1)**2, x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(exp(-x**3/3 + x)/(x**4 + 2*x**2 + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate(%e^(x-x^3/3)/(x^4+2*x^2+1),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(exp(((-1)*x^3+3*x)/3)/(x^4+2*x^2+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate(e^(-1/3*x^3 + x)/(x^2 + 1)^2, x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_010",
+  "integrand": "6*x*exp(3*x**2)",
+  "g": "x**2",
+  "elementary": true,
+  "certificates": {
+   "3": "solution"
+  },
+  "primitive": "exp(3*x**2)",
+  "sympy": {
+   "answer": "exp(3*x**2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "exp(3*x**2)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[%e^(3*x^2)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "exp(3*x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "e^(3*x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_011",
+  "integrand": "(8*x**5 + 7*x**4 + 2*x**3 + 5*x**2 - 4*x - 2)*exp(2*x**2)/(x**6 + 2*x**5 + 2*x**4 + 2*x**3 + x**2) + (36*x**5 - 17*x**4 + 30*x**3 - 10*x**2 + 6*x + 1)*exp(3*x**2)/(x**5 + 2*x**3 + x)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole",
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((36*x**8*exp(3*x**2) + 55*x**7*exp(3*x**2) + 8*x**7*exp(2*x**2) + 32*x**6*exp(3*x**2) + 7*x**6*exp(2*x**2) + 33*x**5*exp(3*x**2) + 10*x**5*exp(2*x**2) + 16*x**4*exp(3*x**2) + 12*x**4*exp(2*x**2) + 3*x**3*exp(3*x**2) - 2*x**3*exp(2*x**2) + 8*x**2*exp(3*x**2) + 3*x**2*exp(2*x**2) + x*exp(3*x**2) - 4*x*exp(2*x**2) - 2*exp(2*x**2))/(x**8 + 2*x**7 + 3*x**6 + 4*x**5 + 3*x**4 + 2*x**3 + x**2), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^(2*x^2)*(24*x^4+43*x^3+21*x^2+21*x+7))/(16*x^9+48*x^8+80*x^7+112*x^6+112*x^5+80*x^4+48*x^3+16*x^2),x)+'integrate((%e^(3*x^2)*(17*x^2+9))/(9*x^7+27*x^5+27*x^3+9*x),x)+(%e^(3*x^2)*(864*x^6+1320*x^5+912*x^4+944*x^3+112*x^2-376*x)+%e^(2*x^2)*(288*x^5+252*x^4+504*x^3+477*x^2+216*x+225))/(144*x^7+288*x^6+432*x^5+576*x^4+432*x^3+288*x^2+144*x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((36*x^8+55*x^7+32*x^6+33*x^5+16*x^4+3*x^3+8*x^2+x)*exp(3*x^2)+(8*x^7+7*x^6+10*x^5+12*x^4+(-2)*x^3+3*x^2+(-4)*x+(-2))*exp(2*x^2))/(x^8+2*x^7+3*x^6+4*x^5+3*x^4+2*x^3+x^2),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  }
+ },
+ {
+  "name": "fam_012",
+  "integrand": "(2*x - 1)*exp(3*x**3)/(x**2 + 1) + (-x**2 + x - 1)*exp(-2*x**3)",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "-2": "degree",
+   "3": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Integral(-x/(x**2*exp(2*x**3) + exp(2*x**3)), x) - Integral(2*x**2/(x**2*exp(2*x**3) + exp(2*x**3)), x) - Integral(-x**3/(x**2*exp(2*x**3) + exp(2*x**3)), x) - Integral(x**4/(x**2*exp(2*x**3) + exp(2*x**3)), x) - Integral(exp(5*x**3)/(x**2*exp(2*x**3) + exp(2*x**3)), x) - Integral(-2*x*exp(5*x**3)/(x**2*exp(2*x**3) + exp(2*x**3)), x) - Integral(1/(x**2*exp(2*x**3) + exp(2*x**3)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-x**4 + x**3 - 2*x**2 + 2*x*exp(5*x**3) + x - exp(5*x**3) - 1)/(x**2*exp(2*x**3) + exp(2*x**3)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^(3*x^3)*(2*x-1))/(x^2+1),x)-gamma_incomplete(2/3,2*x^3)/(3*2^(2/3))+gamma_incomplete(1/3,2*x^3)/(3*2^(1/3))+%e^-(2*x^3)/6]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((2*x+(-1))*exp(3*x^3)+((-1)*x^4+x^3+(-2)*x^2+x+(-1))*exp((-2)*x^3))/(x^2+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "-integrate(x^4/(x^2*e^(2*x^3) + e^(2*x^3)), x) - integrate(-x^3/(x^2*e^(2*x^3) + e^(2*x^3)), x) - integrate(2*x^2/(x^2*e^(2*x^3) + e^(2*x^3)), x) - integrate(-2*x*e^(5*x^3)/(x^2*e^(2*x^3) + e^(2*x^3)), x) - integrate(-x/(x^2*e^(2*x^3) + e^(2*x^3)), x) - integrate(e^(5*x^3)/(x^2*e^(2*x^3) + e^(2*x^3)), x) - integrate(1/(x^2*e^(2*x^3) + e^(2*x^3)), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_013",
+  "integrand": "(9*x**3 - 9*x**2 - 6*x)*exp(3*x)/(x**3 - 3*x**2 + 3*x - 1)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "3": "solution"
+  },
+  "primitive": "3*x**2*exp(3*x)/(x**2 - 2*x + 1)",
+  "sympy": {
+   "answer": "3*x**2*exp(3*x)/(x**2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "3*x**2*exp(3*x)/(x**2 - 2*x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(3*%e^(3*x)*x^2)/(x^2-2*x+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(3*x^2*exp(3*x))/(x^2+(-2)*x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "3*x^2*e^(3*x)/(x^2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_014",
+  "integrand": "(-6*x**3 - x**2 - 6*x)*exp(-2*x)/(x**2 + 1)",
+  "g": "-x",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Integral(6*x/(x**2*exp(2*x) + exp(2*x)), x) - Integral(x**2/(x**2*exp(2*x) + exp(2*x)), x) - Integral(6*x**3/(x**2*exp(2*x) + exp(2*x)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-6*x**3*exp(-2*x) - x**2*exp(-2*x) - 6*x*exp(-2*x))/(x**2 + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(%e^-(2*x)*(3*x^3+2*x^2+3*x))/(x^2+1)-'integrate((%e^-(2*x)*(3*x^2+4*x+3))/(x^4+2*x^2+1),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(((6*x+4)*sin(2)*(-1)^(1/2)+(6*x+4)*cos(2))*exp((-2)*x)+((-1)*(-1)^(1/2)*Ei(2*(-1)^(1/2)+(-2)*x)+((2*cos(2)^2+(-1))*(-1)^(1/2)+(-2)*cos(2)*sin(2))*Ei((-2)*(-1)^(1/2)+(-2)*x)))/(2*sin(2)*(-1)^(1/2)+2*cos(2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-integrate(6*x^3/(x^2*e^(2*x) + e^(2*x)), x) - integrate(x^2/(x^2*e^(2*x) + e^(2*x)), x) - integrate(6*x/(x^2*e^(2*x) + e^(2*x)), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_015",
+  "integrand": "(2*x**2 - 2*x + 2)*exp(-3*x)/(x + 1) + (x - 1)*exp(2*x)/x**2",
+  "g": "-x",
+  "elementary": false,
+  "certificates": {
+   "-2": "degree",
+   "3": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((2*x**4 - 2*x**3 + x**2*exp(5*x) + 2*x**2 - exp(5*x))*exp(-3*x)/(x**2*(x + 1)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((2*x**4*exp(-5*x) - 2*x**3*exp(-5*x) + x**2 + 2*x**2*exp(-5*x) - 1)/(x**3*exp(-2*x) + x**2*exp(-2*x)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^-(3*x)*(24*x+14))/(9*x^2+18*x+9),x)-(%e^-(3*x)*(6*x^2-4*x))/(9*x+9)-gamma_incomplete(0,-(2*x))-2*gamma_incomplete(-1,-(2*x))]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(((-6)*x^2+10*x)*exp((-1)*x)^5+((-9)*x*Ei(2*x)+54*x*exp(3)*Ei((-3)*x+(-3)))*exp((-1)*x)^2+9)/(9*x*exp((-1)*x)^2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "integrate((2*x^4 - 2*x^3 + x^2*e^(5*x) + 2*x^2 - e^(5*x))*e^(-3*x)/((x + 1)*x^2), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_016",
+  "integrand": "(x**2 - 2*x)*exp(-x)",
+  "g": "-x",
+  "elementary": true,
+  "certificates": {
+   "1": "solution"
+  },
+  "primitive": "-x**2*exp(-x)",
+  "sympy": {
+   "answer": "-x**2*exp(-x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "-x**2*exp(-x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[%e^-x*(-x^2-2*x-2)-2*%e^-x*(-x-1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(-1)*x^2*exp((-1)*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-(x^2 + 2*x + 2)*e^(-x) + 2*(x + 1)*e^(-x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_017",
+  "integrand": "(3*x**7 + 3*x**6 + 4*x**5 + 5*x**4 + 3*x**3 + 5*x**2 + 1)*exp(3*x**2/2)/(x**5 + x**4 + 2*x**3 + 2*x**2 + x + 1) + (2*x**6 + 2*x**5 - 2*x**3 - x**2 - 2*x - 1)*exp(-x**2)/(x**4 + 2*x**3 + x**2)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole",
+   "-2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((3*x**10*exp(5*x**2/2) + 2*x**10 + 6*x**9*exp(5*x**2/2) + 2*x**9 + 7*x**8*exp(5*x**2/2) + 4*x**8 + 9*x**7*exp(5*x**2/2) + 2*x**7 + 8*x**6*exp(5*x**2/2) + x**6 + 8*x**5*exp(5*x**2/2) - 4*x**5 + 5*x**4*exp(5*x**2/2) - 3*x**4 + x**3*exp(5*x**2/2) - 6*x**3 + x**2*exp(5*x**2/2) - 3*x**2 - 2*x - 1)/(x**8*exp(x**2) + 2*x**7*exp(x**2) + 3*x**6*exp(x**2) + 4*x**5*exp(x**2) + 3*x**4*exp(x**2) + 2*x**3*exp(x**2) + x**2*exp(x**2)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^((3*x^2)/2)*(3*x^4-29*x^3-18*x^2-9*x-1))/(9*x^8+18*x^7+36*x^6+54*x^5+54*x^4+54*x^3+36*x^2+18*x+9),x)-'integrate((%e^-x^2*(4*x^2+3*x+1))/(4*x^5+12*x^4+12*x^3+4*x^2),x)+(%e^((3*x^2)/2)*(36*x^8+72*x^7+72*x^6+84*x^5+48*x^4+32*x^3+32*x^2)+%e^-x^2*(-(36*x^8)-36*x^7-90*x^6-72*x^5-45*x^4-36*x^3+36*x^2+27))/(36*x^7+72*x^6+108*x^5+144*x^4+108*x^3+72*x^2+36*x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((3*x^10+6*x^9+7*x^8+9*x^7+8*x^6+8*x^5+5*x^4+x^3+x^2)*exp((3*x^2)/2)+(2*x^10+2*x^9+4*x^8+2*x^7+x^6+(-4)*x^5+(-3)*x^4+(-6)*x^3+(-3)*x^2+(-2)*x+(-1))*exp((-1)*x^2))/(x^8+2*x^7+3*x^6+4*x^5+3*x^4+2*x^3+x^2),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  }
+ },
+ {
+  "name": "fam_018",
+  "integrand": "x**3*exp(-4*x)/(x**4 + 2*x**2 + 1)",
+  "g": "2*x",
+  "elementary": false,
+  "certificates": {
+   "-2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral(x**3*exp(-4*x)/(x**2 + 1)**2, x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(x**3*exp(-4*x)/(x**4 + 2*x**2 + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^-(4*x)*(29*x^2-8*x+1))/(32*x^6+96*x^4+96*x^2+32),x)-(%e^-(4*x)*(8*x^3-2*x^2+x))/(32*x^4+64*x^2+32)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((sin(4)*(-1)^(1/2)+cos(4))*exp((-4)*x)+((((-2)*x^2+(-2))*(-1)^(1/2)+(x^2+1))*Ei(4*(-1)^(1/2)+(-4)*x)+(((2*x^2+2)*cos(4)*sin(4)+((4*x^2+4)*cos(4)^2+((-2)*x^2+(-2))))*(-1)^(1/2)+(((-4)*x^2+(-4))*cos(4)*sin(4)+((2*x^2+2)*cos(4)^2+((-1)*x^2+(-1)))))*Ei((-4)*(-1)^(1/2)+(-4)*x)))/((2*x^2+2)*sin(4)*(-1)^(1/2)+(2*x^2+2)*cos(4))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "integrate(x^3*e^(-4*x)/(x^2 + 1)^2, x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_019",
+  "integrand": "(2*x**6 - 2*x**5 - 2*x**4 + x**3 + 3*x**2)*exp(-2*x**3/3 + 2*x)/(x**3 - 3*x**2 + 3*x - 1)",
+  "g": "-x**3/3 + x",
+  "elementary": true,
+  "certificates": {
+   "2": "solution"
+  },
+  "primitive": "-x**3*exp(-2*x**3/3 + 2*x)/(x**2 - 2*x + 1)",
+  "sympy": {
+   "answer": "-x**3*exp(-2*x**3/3 + 2*x)/(x**2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "-x**3*exp(-2*x**3/3 + 2*x)/(x**2 - 2*x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%e^(2*x-(2*x^3)/3)*x^3)/(x^2-2*x+1))]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((-1)*x^3*exp(((-2)*x^3+6*x)/3))/(x^2+(-2)*x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-x^3*e^(-2/3*x^3 + 2*x)/(x^2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_020",
+  "integrand": "(6*x**5 + 4*x**4 - 11*x**3 - 14*x**2 - x - 4)*exp(2*x**3/3 - 2*x)/(x**4 - 2*x**3 + 2*x - 1) + (2*x**6 + 2*x**5 - 2*x + 1)*exp(-2*x**3/3 + 2*x)/(x**4 + x**2)",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole",
+   "-2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((2*x**10*exp(-4*x**3/3 + 4*x) - 2*x**9*exp(-4*x**3/3 + 4*x) + 6*x**9 - 4*x**8*exp(-4*x**3/3 + 4*x) + 4*x**8 + 4*x**7*exp(-4*x**3/3 + 4*x) - 5*x**7 + 2*x**6*exp(-4*x**3/3 + 4*x) - 10*x**6 - 4*x**5*exp(-4*x**3/3 + 4*x) - 12*x**5 + 5*x**4*exp(-4*x**3/3 + 4*x) - 18*x**4 - 2*x**3*exp(-4*x**3/3 + 4*x) - x**3 - 4*x**2*exp(-4*x**3/3 + 4*x) - 4*x**2 + 4*x*exp(-4*x**3/3 + 4*x) - exp(-4*x**3/3 + 4*x))/(x**8*exp(-2*x**3/3 + 2*x) - 2*x**7*exp(-2*x**3/3 + 2*x) + x**6*exp(-2*x**3/3 + 2*x) - x**4*exp(-2*x**3/3 + 2*x) + 2*x**3*exp(-2*x**3/3 + 2*x) - x**2*exp(-2*x**3/3 + 2*x)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^(2*x-(2*x^3)/3)*(2*x^6+2*x^5-2*x+1))/(x^4+x^2)+(%e^((2*x^3)/3-2*x)*(6*x^5+4*x^4-11*x^3-14*x^2-x-4))/(x^4-2*x^3+2*x-1),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((6*x^9+4*x^8+(-5)*x^7+(-10)*x^6+(-12)*x^5+(-18)*x^4+(-1)*x^3+(-4)*x^2)*exp((2*x^3+(-6)*x)/3)+(2*x^10+(-2)*x^9+(-4)*x^8+4*x^7+2*x^6+(-4)*x^5+5*x^4+(-2)*x^3+(-4)*x^2+4*x+(-1))*exp(((-2)*x^3+6*x)/3))/(x^8+(-2)*x^7+x^6+(-1)*x^4+2*x^3+(-1)*x^2),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate((2*x^10*e^(-2/3*x^3 + 2*x) + 6*x^9*e^(2/3*x^3 - 2*x) - 2*x^9*e^(-2/3*x^3 + 2*x) + 4*x^8*e^(2/3*x^3 - 2*x) - 4*x^8*e^(-2/3*x^3 + 2*x) - 5*x^7*e^(2/3*x^3 - 2*x) + 4*x^7*e^(-2/3*x^3 + 2*x) - 10*x^6*e^(2/3*x^3 - 2*x) + 2*x^6*e^(-2/3*x^3 + 2*x) - 12*x^5*e^(2/3*x^3 - 2*x) - 4*x^5*e^(-2/3*x^3 + 2*x) - 18*x^4*e^(2/3*x^3 - 2*x) + 5*x^4*e^(-2/3*x^3 + 2*x) - x^3*e^(2/3*x^3 - 2*x) - 2*x^3*e^(-2/3*x^3 + 2*x) - 4*x^2*e^(2/3*x^3 - 2*x) - 4*x^2*e^(-2/3*x^3 + 2*x) + 4*x*e^(-2/3*x^3 + 2*x) - e^(-2/3*x^3 + 2*x))/((x^2 + 1)*(x + 1)*(x - 1)^3*x^2), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_021",
+  "integrand": "(3*x - 3)*exp(-x)/x",
+  "g": "-x",
+  "elementary": false,
+  "certificates": {
+   "1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-3*Ei(-x) - 3*exp(-x)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral((3*x*exp(-x) - 3*exp(-x))/x, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[3*gamma_incomplete(0,x)-3*%e^-x]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(-3)*exp((-1)*x)+(-3)*Ei((-1)*x)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-3*Ei(-x) - 3*e^(-x)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_022",
+  "integrand": "(24*x**4 - 12*x**3 + 18*x**2 - 6*x + 6)*exp(2*x**2)/(x**4 + 2*x**2 + 1)",
+  "g": "-x**2",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution"
+  },
+  "primitive": "(6*x - 3)*exp(2*x**2)/(x**2 + 1)",
+  "sympy": {
+   "answer": "(6*x - 3)*exp(2*x**2)/(x**2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(6*x - 3)*exp(2*x**2)/(x**2 + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x^2)*(6*x-3))/(x^2+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((6*x+(-3))*exp(2*x^2))/(x^2+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "3*(2*x - 1)*e^(2*x^2)/(x^2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_023",
+  "integrand": "(17*x**4 - 15*x**3 - 3*x**2 - 5*x)*exp(3*x**2)/(x**3 - 3*x**2 + 3*x - 1)",
+  "g": "x**2",
+  "elementary": true,
+  "certificates": {
+   "3": "solution"
+  },
+  "primitive": "(17*x**2 + 2*x - 1)*exp(3*x**2)/(6*x**2 - 12*x + 6)",
+  "sympy": {
+   "answer": "(17*x**2 + 2*x - 1)*exp(3*x**2)/(6*x**2 - 12*x + 6)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(17*x**2 + 2*x - 1)*exp(3*x**2)/(6*x**2 - 12*x + 6)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(3*x^2)*(17*x^2+2*x-1))/(6*x^2-12*x+6)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((17*x^2+2*x+(-1))*exp(3*x^2))/(6*x^2+(-12)*x+6)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/6*(17*x^2 + 2*x - 1)*e^(3*x^2)/(x^2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_024",
+  "integrand": "exp(-x**3/3 + x)/(x - 1)",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral(exp(x)*exp(-x**3/3)/(x - 1), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(exp(-x**3/3 + x)/(x - 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate(%e^(x-x^3/3)/(x-1),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(exp(((-1)*x^3+3*x)/3)/(x+(-1)),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate(e^(-1/3*x^3 + x)/(x - 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_025",
+  "integrand": "(2*x**4 + 2*x**3 + x**2 + 2*x)*exp(x**2)/(x**2 + 2*x + 1)",
+  "g": "x**2",
+  "elementary": true,
+  "certificates": {
+   "1": "solution"
+  },
+  "primitive": "x**2*exp(x**2)/(x + 1)",
+  "sympy": {
+   "answer": "x**2*exp(x**2)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "x**2*exp(x**2)/(x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^x^2*x^2)/(x+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(x^2*exp(x^2))/(x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "x^2*e^(x^2)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_026",
+  "integrand": "(-x**6 - 2*x**5 - 13*x**4 + 10*x**2 + 4*x + 2)*exp(-3*x**2)/(x**4 + 2*x**3 + x**2)",
+  "g": "-x**2",
+  "elementary": false,
+  "certificates": {
+   "3": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-x**6*exp(-3*x**2) - 2*x**5*exp(-3*x**2) - 13*x**4*exp(-3*x**2) + 10*x**2*exp(-3*x**2) + 4*x*exp(-3*x**2) + 2*exp(-3*x**2))/(x**4 + 2*x**3 + x**2), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^-(3*x^2)*(12*x^2+15*x+5))/(216*x^5+648*x^4+648*x^3+216*x^2),x)+(%e^-(3*x^2)*(36*x^4+72*x^3+474*x^2+12*x-427))/(216*x^3+432*x^2+216*x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(((-1)*x^2+(-1)*x)*erf(x*3^(1/2))*pi()^(1/2)+(2*x^3+2*x^2+24*x+(-24))*3^(1/2)*exp((-3)*x^2))/((12*x^2+12*x)*3^(1/2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  }
+ },
+ {
+  "name": "fam_027",
+  "integrand": "(x**2 - x + 1)*exp(2*x)/x",
+  "g": "2*x",
+  "elementary": false,
+  "certificates": {
+   "1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "x*exp(2*x)/2 - 3*exp(2*x)/4 + Ei(2*x)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral((x**2*exp(2*x) - x*exp(2*x) + exp(2*x))/x, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x)*(2*x-1))/4-gamma_incomplete(0,-(2*x))-%e^(2*x)/2]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((2*x+(-3))*exp(2*x)+4*Ei(2*x))/4",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/4*(2*x - 1)*e^(2*x) + Ei(2*x) - 1/2*e^(2*x)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_028",
+  "integrand": "(4*x**3 + 6*x)*exp(2*x**2)",
+  "g": "-x**2",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution"
+  },
+  "primitive": "(x**2 + 1)*exp(2*x**2)",
+  "sympy": {
+   "answer": "(x**2 + 1)*exp(2*x**2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(x**2 + 1)*exp(2*x**2)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x^2)*(2*x^2-1))/2+(3*%e^(2*x^2))/2]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(x^2+1)*exp(2*x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*(2*x^2 - 1)*e^(2*x^2) + 3/2*e^(2*x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_029",
+  "integrand": "(-18*x**3 - 12*x**2 - 4)*exp(-x**2)/x**2",
+  "g": "-x**2",
+  "elementary": false,
+  "certificates": {
+   "1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-2*sqrt(pi)*erf(x) + 9*exp(-x**2) + 4*exp(-x**2)/x",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-18*x**3*exp(-x**2) - 12*x**2*exp(-x**2) - 4*exp(-x**2))/x**2, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(2*gamma_incomplete(-(1/2),x^2)*abs(x))/x-6*sqrt(%pi)*erf(x)+9*%e^-x^2]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((-2)*x*erf(x)*pi()^(1/2)+(9*x+4)*exp((-1)*x^2))/x",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-6*sqrt(pi)*erf(x) + 2*sqrt(x^2)*gamma(-1/2, x^2)/x + 9*e^(-x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_030",
+  "integrand": "exp(x**2/2) + exp(x**2)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "2": "degree",
+   "1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "sqrt(pi)*erfi(x)/2 + sqrt(2)*sqrt(pi)*erfi(sqrt(2)*x/2)/2",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral(exp(x**2/2) + exp(x**2), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-((%i*sqrt(%pi)*erf((%i*x)/sqrt(2)))/sqrt(2))-(%i*sqrt(%pi)*erf(%i*x))/2]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((((-1)/2)^(1/2)*erfi(x)+erf(x*((-1)/2)^(1/2)))*pi()^(1/2))/(2*((-1)/2)^(1/2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/2*I*sqrt(2)*sqrt(pi)*erf(1/2*I*sqrt(2)*x) - 1/2*I*sqrt(pi)*erf(I*x)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_031",
+  "integrand": "(2*x**2 + 1)*exp(2*x)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "2": "solution"
+  },
+  "primitive": "(x**2 - x + 1)*exp(2*x)",
+  "sympy": {
+   "answer": "(x**2 - x + 1)*exp(2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(x**2 - x + 1)*exp(2*x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x)*(2*x^2-2*x+1))/2+%e^(2*x)/2]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(x^2+(-1)*x+1)*exp(2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*(2*x^2 - 2*x + 1)*e^(2*x) + 1/2*e^(2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_032",
+  "integrand": "(-x**5 - 4*x**3 - 4*x**2 + x + 2)*exp(2*x**2)/x**3",
+  "g": "-x**2",
+  "elementary": false,
+  "certificates": {
+   "-2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-x*exp(2*x**2)/4 + sqrt(2)*sqrt(pi)*erfi(sqrt(2)*x)/16 - exp(2*x**2)/x - exp(2*x**2)/x**2",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-x**5*exp(2*x**2) - 4*x**3*exp(2*x**2) - 4*x**2*exp(2*x**2) + x*exp(2*x**2) + 2*exp(2*x**2))/x**3, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[sqrt(2)*%i*sqrt(%pi)*erf(sqrt(2)*%i*x)-(%i*sqrt(%pi)*erf(sqrt(2)*%i*x))/2^(7/2)-(%i*gamma_incomplete(-(1/2),-(2*x^2))*abs(x))/(sqrt(2)*x)-(%e^(2*x^2)*x)/4+2*gamma_incomplete(0,-(2*x^2))+2*gamma_incomplete(-1,-(2*x^2))]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(x^2*erf(x*(-2)^(1/2))*pi()^(1/2)+((-2)*x^3+(-8)*x+(-8))*(-2)^(1/2)*exp(2*x^2))/(8*x^2*(-2)^(1/2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "15/16*I*sqrt(2)*sqrt(pi)*erf(I*sqrt(2)*x) - 1/4*x*e^(2*x^2) - 1/2*sqrt(2)*sqrt(-x^2)*gamma(-1/2, -2*x^2)/x - 2*Ei(2*x^2) + 2*gamma(-1, -2*x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_033",
+  "integrand": "(3*x + 2)*exp(-3*x)/(x + 1) + (x**2 - x + 1)*exp(-2*x)/(x + 1)",
+  "g": "-x",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole",
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((x**2*exp(x) - x*exp(x) + 3*x + exp(x) + 2)*exp(-3*x)/(x + 1), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((x**2*exp(-2*x) - x*exp(-2*x) + 3*x*exp(-3*x) + exp(-2*x) + 2*exp(-3*x))/(x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^-(2*x)*(6*x+3))/(4*x^2+8*x+4),x)+'integrate((%e^-(3*x)*(2*x+3))/(x^2+2*x+1),x)-(%e^-(2*x)*(2*x^2-x)+4*%e^-(3*x)*x)/(4*x+4)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((-4)*exp((-1)*x)^3+((-2)*x+3)*exp((-1)*x)^2+(12*exp(2)*Ei((-2)*x+(-2))+(-4)*exp(3)*Ei((-3)*x+(-3))))/4",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "integrate((x^2*e^x - x*e^x + 3*x + e^x + 2)*e^(-3*x)/(x + 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_034",
+  "integrand": "(-2*x**2 + 2*x)*exp(-2*x)",
+  "g": "2*x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "x**2*exp(-2*x)",
+  "sympy": {
+   "answer": "x**2*exp(-2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "x**2*exp(-2*x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^-(2*x)*(2*x^2+2*x+1))/2-(%e^-(2*x)*(2*x+1))/2]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "x^2*exp((-2)*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*(2*x^2 + 2*x + 1)*e^(-2*x) - 1/2*(2*x + 1)*e^(-2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_035",
+  "integrand": "(-4*x**2 - 4*x + 2)*exp(2*x**2)/(x + 1)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-4*x**2*exp(2*x**2) - 4*x*exp(2*x**2) + 2*exp(2*x**2))/(x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^(2*x^2)*(4*x^2+2*x-3))/(x^2+2*x+1),x)-(%e^(2*x^2)*x)/(x+1)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral((((-4)*x^2+(-4)*x+2)*exp(2*x^2))/(x+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "-2*integrate(2*x^2*e^(2*x^2)/(x + 1), x) - 2*integrate(2*x*e^(2*x^2)/(x + 1), x) - 2*integrate(-e^(2*x^2)/(x + 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_036",
+  "integrand": "-exp(-2*x**2)/x",
+  "g": "-x**2",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Ei(2*x**2*exp_polar(I*pi))/2",
+   "class": "special",
+   "derivative": "unchecked: NameError"
+  },
+  "sympy_risch": {
+   "answer": "Integral(-exp(-2*x**2)/x, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[gamma_incomplete(0,2*x^2)/2]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((-1)*Ei((-2)*x^2))/2",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/2*Ei(-2*x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_037",
+  "integrand": "(-12*x**3 + 12*x**2 + 2)*exp(-3*x**2)/x**2",
+  "g": "-x**2",
+  "elementary": true,
+  "certificates": {
+   "3": "solution"
+  },
+  "primitive": "(2*x - 2)*exp(-3*x**2)/x",
+  "sympy": {
+   "answer": "(2*x - 2)*exp(-3*x**2)/x",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(2*x - 2)*exp(-3*x**2)/x",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[2*sqrt(3)*sqrt(%pi)*erf(sqrt(3)*x)-(sqrt(3)*gamma_incomplete(-(1/2),3*x^2)*abs(x))/x+2*%e^-(3*x^2)]",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "((2*x+(-2))*exp((-3)*x^2))/x",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*sqrt(3)*sqrt(pi)*erf(sqrt(3)*x) - sqrt(3)*sqrt(x^2)*gamma(-1/2, 3*x^2)/x + 2*e^(-3*x^2)",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  }
+ },
+ {
+  "name": "fam_038",
+  "integrand": "(-x**5 - 2*x**4 - 10*x**3 - 33*x**2 - 33*x - 12)*exp(-x)/(x**5 + 2*x**4 + x**3)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "(x**3 + x**2 + 9*x + 6)*exp(-x)/(x**3 + x**2)",
+  "sympy": {
+   "answer": "(x**3 + x**2 + 9*x + 6)*exp(-x)/(x**3 + x**2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(x**3 + x**2 + 9*x + 6)*exp(-x)/(x**3 + x**2)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^-x*(x^3+x^2+9*x+6))/(x^3+x^2)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((x^3+x^2+9*x+6)*exp((-1)*x))/(x^3+x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "(x^3 + x^2 + 9*x + 6)*e^(-x)/(x^3 + x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_039",
+  "integrand": "exp(3*x**2)/x",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Ei(3*x**2)/2",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral(exp(3*x**2)/x, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-(gamma_incomplete(0,-(3*x^2))/2)]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "Ei(3*x^2)/2",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*Ei(3*x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_040",
+  "integrand": "(24*x**4 + 40*x**3 + 10*x**2 - 8*x - 4)*exp(2*x**2)/(x**4 + 2*x**3 + x**2)",
+  "g": "x**2",
+  "elementary": true,
+  "certificates": {
+   "2": "solution"
+  },
+  "primitive": "(6*x + 4)*exp(2*x**2)/(x**2 + x)",
+  "sympy": {
+   "answer": "(6*x + 4)*exp(2*x**2)/(x**2 + x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(6*x + 4)*exp(2*x**2)/(x**2 + x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x^2)*(6*x+4))/(x^2+x)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((6*x+4)*exp(2*x^2))/(x^2+x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*(3*x + 2)*e^(2*x^2)/(x^2 + x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_041",
+  "integrand": "(-x**5 + x**3 - x**2 + 2*x + 1)*exp(3*x)/(x**4 + 2*x**2 + 1) + (4*x**2 + 1)*exp(2*x)/x",
+  "g": "x",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole",
+   "3": "solution"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "2*x*exp(2*x) - exp(2*x) + Ei(2*x) + (-3*x**3 + x**2 + 6*x + 1)*exp(3*x)/(9*x**2 + 9)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral((4*x**2*exp(2*x) + exp(2*x))/x, x) + (-3*x**3 + x**2 + 6*x + 1)*exp(3*x)/(9*x**2 + 9)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%e^(3*x)*(3*x^3-x^2-6*x-1))/(9*x^2+9))+%e^(2*x)*(2*x-1)-gamma_incomplete(0,-(2*x))]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(((-3)*x^3+x^2+6*x+1)*exp(x)^3+(18*x^3+(-9)*x^2+18*x+(-9))*exp(x)^2+(9*x^2+9)*Ei(2*x))/(9*x^2+9)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "(2*x - 1)*e^(2*x) - 1/9*(3*x^3 - x^2 - 6*x - 1)*e^(3*x)/(x^2 + 1) + Ei(2*x)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_042",
+  "integrand": "(-x**2 + x - 1)*exp(x**3)/x",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Ei(x**3)/3 + exp(-I*pi/3)*gamma(1/3)*lowergamma(1/3, x**3*exp_polar(I*pi))/(9*gamma(4/3)) - 2*exp(-2*I*pi/3)*gamma(2/3)*lowergamma(2/3, x**3*exp_polar(I*pi))/(9*gamma(5/3))",
+   "class": "special",
+   "derivative": "unchecked: NameError"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-x**2*exp(x**3) + x*exp(x**3) - exp(x**3))/x, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[gamma_incomplete(2/3,-x^3)/3+gamma_incomplete(1/3,-x^3)/3+gamma_incomplete(0,-x^3)/3]",
+   "class": "special",
+   "derivative": "MISMATCH (relative defect 2.0)",
+   "flag": "derivative of the returned closed form differs from the integrand"
+  },
+  "fricas": {
+   "answer": "(Gamma(2/3,(-1)*x^3)+((-1)*(-1)^(1/3)*Gamma(1/3,(-1)*x^3)+(-1)*((-1)^(1/3))^2*Ei(x^3)))/(3*((-1)^(1/3))^2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/3*x^2*gamma(2/3, -x^3)/(-x^3)^(2/3) - 1/3*x*gamma(1/3, -x^3)/(-x^3)^(1/3) - 1/3*Ei(x^3)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_043",
+  "integrand": "(4*x**4 + 2*x**2 + 8*x - 4)*exp(x**2)/(x**2 + 2*x + 1)",
+  "g": "x**2",
+  "elementary": true,
+  "certificates": {
+   "1": "solution"
+  },
+  "primitive": "(2*x**2 - 2*x + 2)*exp(x**2)/(x + 1)",
+  "sympy": {
+   "answer": "(2*x**2 - 2*x + 2)*exp(x**2)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(2*x**2 - 2*x + 2)*exp(x**2)/(x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^x^2*(2*x^2-2*x+2))/(x+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((2*x^2+(-2)*x+2)*exp(x^2))/(x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*(x^2 - x + 1)*e^(x^2)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_044",
+  "integrand": "(6*x**5 - 6*x**3 + 4*x + 2)*exp(2*x**3)/(x**4 + 2*x**3 + x**2)",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "2*(Integral(exp(2*x**3)/(x**4 + 2*x**3 + x**2), x) + Integral(2*x*exp(2*x**3)/(x**4 + 2*x**3 + x**2), x) + Integral(-3*x**3*exp(2*x**3)/(x**4 + 2*x**3 + x**2), x) + Integral(3*x**5*exp(2*x**3)/(x**4 + 2*x**3 + x**2), x))",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((6*x**5*exp(2*x**3) - 6*x**3*exp(2*x**3) + 4*x*exp(2*x**3) + 2*exp(2*x**3))/(x**4 + 2*x**3 + x**2), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x^3)*(x-1))/(x^2+x)+'integrate(%e^(2*x^3)/x^2,x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(((-2)*x^2+(-2)*x)*Gamma(2/3,(-2)*x^3)+(-2)*((-2)^(1/3))^2*exp(2*x^3))/((x^2+x)*((-2)^(1/3))^2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*integrate(3*x^5*e^(2*x^3)/(x^4 + 2*x^3 + x^2), x) + 2*integrate(-3*x^3*e^(2*x^3)/(x^4 + 2*x^3 + x^2), x) + 2*integrate(2*x*e^(2*x^3)/(x^4 + 2*x^3 + x^2), x) + 2*integrate(e^(2*x^3)/(x^4 + 2*x^3 + x^2), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_045",
+  "integrand": "exp(-x**3 + 3*x)/x",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral(exp(3*x)*exp(-x**3)/x, x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(exp(-x**3 + 3*x)/x, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate(%e^(3*x-x^3)/x,x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(exp((-1)*x^3+3*x)/x,x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate(e^(-x^3 + 3*x)/x, x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_046",
+  "integrand": "(-2*x**4 - 2*x + 2)*exp(2*x**3/3 - 2*x) + (2*x**4 - 2*x**3 + 6*x - 4)*exp(x**3/3 - x)",
+  "g": "-x**3/3 + x",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution",
+   "-1": "solution"
+  },
+  "primitive": "(-x**2 - 1)*exp(2*x**3/3 - 2*x) + (2*x**2 - 2*x + 2)*exp(x**3/3 - x)",
+  "sympy": {
+   "answer": "(-x**2 - 1)*exp(2*x**3/3 - 2*x) + (2*x**2 - 2*x + 2)*exp(x**3/3 - x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-x**2 - 1)*exp(2*x**3/3 - 2*x) + (2*x**2 - 2*x + 2)*exp(x**3/3 - x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[%e^(x^3/3-x)*(2*x^2-2*x+2)-%e^((2*x^3)/3-2*x)*(x^2+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((-1)*x^2+(-1))*exp((x^3+(-3)*x)/3)^2+(2*x^2+(-2)*x+2)*exp((x^3+(-3)*x)/3)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-(x^2 + 1)*e^(2/3*x^3 - 2*x) + 2*(x^2 - x + 1)*e^(1/3*x^3 - x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_047",
+  "integrand": "(-6*x**2 - 7*x - 2)*exp(-2*x)/(x + 1)",
+  "g": "2*x",
+  "elementary": false,
+  "certificates": {
+   "-1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Integral(7*x/(x*exp(2*x) + exp(2*x)), x) - Integral(6*x**2/(x*exp(2*x) + exp(2*x)), x) - Integral(2/(x*exp(2*x) + exp(2*x)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-6*x**2*exp(-2*x) - 7*x*exp(-2*x) - 2*exp(-2*x))/(x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^-(2*x)*(3*x+5))/(x^2+2*x+1),x)+(%e^-(2*x)*(3*x^2+5*x))/(x+1)+2*%e^2*expintegral_e(1,2*(x+1))]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(3*x+2)*exp((-2)*x)+(-1)*exp(2)*Ei((-2)*x+(-2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-integrate(6*x^2/(x*e^(2*x) + e^(2*x)), x) - integrate(7*x/(x*e^(2*x) + e^(2*x)), x) - integrate(2/(x*e^(2*x) + e^(2*x)), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_048",
+  "integrand": "(3*x + 2)*exp(-2*x**3/3 + 2*x)/(x**2 - 2*x + 1)",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((3*x + 2)*exp(2*x)*exp(-2*x**3/3)/(x - 1)**2, x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((3*x*exp(-2*x**3/3 + 2*x) + 2*exp(-2*x**3/3 + 2*x))/(x**2 - 2*x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^(2*x-(2*x^3)/3)*(3*x+2))/(x^2-2*x+1),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((3*x+2)*exp(((-2)*x^3+6*x)/3))/(x^2+(-2)*x+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate((3*x + 2)*e^(-2/3*x^3 + 2*x)/(x - 1)^2, x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_049",
+  "integrand": "4*x*exp(2*x)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "2": "solution"
+  },
+  "primitive": "(2*x - 1)*exp(2*x)",
+  "sympy": {
+   "answer": "(2*x - 1)*exp(2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(2*x - 1)*exp(2*x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[%e^(2*x)*(2*x-1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(2*x+(-1))*exp(2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "(2*x - 1)*e^(2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_050",
+  "integrand": "(-x**2 - 2*x + 1)*exp(-x)/(x**3 + 2*x**2 + x)",
+  "g": "-x",
+  "elementary": false,
+  "certificates": {
+   "1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Integral(2*x/(x**3*exp(x) + 2*x**2*exp(x) + x*exp(x)), x) - Integral(x**2/(x**3*exp(x) + 2*x**2*exp(x) + x*exp(x)), x) - Integral(-1/(x**3*exp(x) + 2*x**2*exp(x) + x*exp(x)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-x**2*exp(-x) - 2*x*exp(-x) + exp(-x))/(x**3 + 2*x**2 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate(%e^-x/(x^3+2*x^2+x),x)+%e^-x/(x+1)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(2*exp((-1)*x)+(x+1)*Ei((-1)*x))/(x+1)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-integrate(x^2/(x^3*e^x + 2*x^2*e^x + x*e^x), x) - integrate(2*x/(x^3*e^x + 2*x^2*e^x + x*e^x), x) - integrate(-1/(x^3*e^x + 2*x^2*e^x + x*e^x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_051",
+  "integrand": "2*exp(3*x**2/2)/x**2",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "3": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "sqrt(6)*sqrt(pi)*erfi(sqrt(6)*x/2) - 2*exp(3*x**2/2)/x",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral(2*exp(3*x**2/2)/x**2, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-((sqrt(3)*%i*gamma_incomplete(-(1/2),-((3*x^2)/2))*abs(x))/(sqrt(2)*x))]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(3*x*erf(x*((-3)/2)^(1/2))*pi()^(1/2)+(-2)*((-3)/2)^(1/2)*exp((3*x^2)/2))/(x*((-3)/2)^(1/2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-sqrt(3/2)*sqrt(-x^2)*gamma(-1/2, -3/2*x^2)/x",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_052",
+  "integrand": "4*x*exp(x**2) + (4*x**3 + 4*x**2 + 2*x + 1)*exp(-2*x**2)/(x**4 + 2*x**3 + x**2)",
+  "g": "x**2",
+  "elementary": true,
+  "certificates": {
+   "1": "solution",
+   "-2": "solution"
+  },
+  "primitive": "2*exp(x**2) - exp(-2*x**2)/(x**2 + x)",
+  "sympy": {
+   "answer": "((2*x**2 + 2*x)*exp(x**2) - exp(-2*x**2))/(x**2 + x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "((2*x**2 + 2*x)*exp(x**2) - exp(-2*x**2))/(x**2 + x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[2*%e^x^2-%e^-(2*x^2)/(x^2+x)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((2*x^2+2*x)*exp(x^2)^3+(-1))/((x^2+x)*exp(x^2)^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-e^(-2*x^2)/(x^2 + x) + 2*e^(x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_053",
+  "integrand": "(-18*x**3 - 10*x**2 + 3)*exp(-2*x**3) + (-4*x**3 - 4)*exp(-x**3)/x**3",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "-1": "degree",
+   "-2": "solution"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "(9*x + 5)*exp(-2*x**3)/3 - 4*gamma(1/3)*lowergamma(1/3, x**3)/(9*gamma(4/3)) + 8*gamma(-2/3)*lowergamma(2*exp_polar(I*pi)/3, x**3)/(9*gamma(1/3))",
+   "class": "special",
+   "derivative": "unchecked: NameError"
+  },
+  "sympy_risch": {
+   "answer": "(9*x + 5)*exp(-2*x**3)/3 + Integral((-4*x**3*exp(-x**3) - 4*exp(-x**3))/x**3, x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(4*%e^-x^3)/(3*x^2)-(4*'integrate(%e^-x^3/x^3,x))/3+(3*gamma_incomplete(4/3,2*x^3))/2^(1/3)-gamma_incomplete(1/3,2*x^3)/2^(1/3)+(5*%e^-(2*x^3))/3]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((-2)*x^2*Gamma(1/3,x^3)+((9*x^3+5*x^2)*exp((-1)*x^3)^2+6*exp((-1)*x^3)))/(3*x^2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/3*(9*x + 5)*e^(-2*x^3) + 4/3*x*gamma(1/3, x^3)/(x^3)^(1/3) + 4/3*(x^3)^(2/3)*gamma(-2/3, x^3)/x^2",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_054",
+  "integrand": "x*exp(-2*x)",
+  "g": "2*x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "(-x/2 - 1/4)*exp(-2*x)",
+  "sympy": {
+   "answer": "(-2*x - 1)*exp(-2*x)/4",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-2*x - 1)*exp(-2*x)/4",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%e^-(2*x)*(2*x+1))/4)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(((-2)*x+(-1))*exp((-2)*x))/4",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/4*(2*x + 1)*e^(-2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_055",
+  "integrand": "(2*x**3 + 5*x**2 + 6*x + 1)*exp(-2*x)/(x**6 + 3*x**4 + 3*x**2 + 1)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution"
+  },
+  "primitive": "(-x - 1)*exp(-2*x)/(x**4 + 2*x**2 + 1)",
+  "sympy": {
+   "answer": "(-x - 1)*exp(-2*x)/(x**4 + 2*x**2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-x - 1)*exp(-2*x)/(x**4 + 2*x**2 + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%e^-(2*x)*(x+1))/(x^4+2*x^2+1))]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(((-1)*x+(-1))*exp((-2)*x))/(x^4+2*x^2+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-(x + 1)*e^(-2*x)/(x^4 + 2*x^2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_056",
+  "integrand": "(x**2 + 6*x - 2)*exp(6*x)/x**3",
+  "g": "2*x",
+  "elementary": false,
+  "certificates": {
+   "3": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Ei(6*x) - 6*expint(2, -6*x)/x + 2*expint(3, -6*x)/x**2",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral((x**2*exp(6*x) + 6*x*exp(6*x) - 2*exp(6*x))/x**3, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-gamma_incomplete(0,-(6*x))+36*gamma_incomplete(-1,-(6*x))+72*gamma_incomplete(-2,-(6*x))]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(exp(6*x)+x^2*Ei(6*x))/(x^2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "Ei(6*x) + 36*gamma(-1, -6*x) + 72*gamma(-2, -6*x)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_057",
+  "integrand": "2*exp(-4*x)/(x + 1)",
+  "g": "2*x",
+  "elementary": false,
+  "certificates": {
+   "-2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "2*Integral(1/(x*exp(4*x) + exp(4*x)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(2*exp(-4*x)/(x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-(2*%e^4*expintegral_e(1,4*(x+1)))]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "2*exp(4)*Ei((-4)*x+(-4))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-2*e^4*exp_integral_e(1, 4*x + 4)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_058",
+  "integrand": "(-2*x**3 + x**2 + 2*x - 3)*exp(x**3/3 - x)",
+  "g": "-x**3/3 + x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "(1 - 2*x)*exp(x**3/3 - x)",
+  "sympy": {
+   "answer": "(1 - 2*x)*exp(x**3/3 - x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(1 - 2*x)*exp(x**3/3 - x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-(%e^(x^3/3-x)*(2*x-1))]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((-2)*x+1)*exp((x^3+(-3)*x)/3)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-(2*x - 1)*e^(1/3*x^3 - x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_059",
+  "integrand": "(-x**7 - 3*x**5 - x**3 - x**2 - 3*x + 3)*exp(2*x)/(x**6 + 3*x**4 + 3*x**2 + 1)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "2": "solution"
+  },
+  "primitive": "(-2*x**5 + x**4 - 4*x**3 + 2*x**2 + 2*x + 5)*exp(2*x)/(4*x**4 + 8*x**2 + 4)",
+  "sympy": {
+   "answer": "(-2*x**5 + x**4 - 4*x**3 + 2*x**2 + 2*x + 5)*exp(2*x)/(4*x**4 + 8*x**2 + 4)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-2*x**5 + x**4 - 4*x**3 + 2*x**2 + 2*x + 5)*exp(2*x)/(4*x**4 + 8*x**2 + 4)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%e^(2*x)*(2*x^5-x^4+4*x^3-2*x^2-2*x-5))/(4*x^4+8*x^2+4))]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(((-2)*x^5+x^4+(-4)*x^3+2*x^2+2*x+5)*exp(2*x))/(4*x^4+8*x^2+4)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/4*(2*x^5 - x^4 + 4*x^3 - 2*x^2 - 2*x - 5)*e^(2*x)/(x^4 + 2*x^2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_060",
+  "integrand": "2*exp(x**2)/(x + 1)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "2*Integral(exp(x**2)/(x + 1), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(2*exp(x**2)/(x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[2*'integrate(%e^x^2/(x+1),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral((2*exp(x^2))/(x+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "2*integrate(e^(x^2)/(x + 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_061",
+  "integrand": "(-3*x**4 - 6*x**3 - 3*x**2 + 6*x)*exp(-x)/(x**6 + 3*x**4 + 3*x**2 + 1)",
+  "g": "-x",
+  "elementary": true,
+  "certificates": {
+   "1": "solution"
+  },
+  "primitive": "3*x**2*exp(-x)/(x**4 + 2*x**2 + 1)",
+  "sympy": {
+   "answer": "3*x**2*exp(-x)/(x**4 + 2*x**2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "3*x**2*exp(-x)/(x**4 + 2*x**2 + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(3*%e^-x*x^2)/(x^4+2*x^2+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(3*x^2*exp((-1)*x))/(x^4+2*x^2+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "3*x^2*e^(-x)/(x^4 + 2*x^2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_062",
+  "integrand": "(2*x**4 - x**3 + 6*x**2 - x + 2)*exp(x)/(x**5 + 2*x**3 + x)",
+  "g": "x",
+  "elementary": false,
+  "certificates": {
+   "1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((2*x**4 - x**3 + 6*x**2 - x + 2)*exp(x)/(x*(x**2 + 1)**2), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((2*x**4*exp(x) - x**3*exp(x) + 6*x**2*exp(x) - x*exp(x) + 2*exp(x))/(x**5 + 2*x**3 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^x*(58*x^2-24*x+2))/(x^7+3*x^5+3*x^3+x),x)+(%e^x*(2*x^3+x^2+8*x+15))/(x^4+2*x^2+1)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((-1)*exp(x)+(2*x^2+2)*Ei(x))/(x^2+1)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "integrate((2*x^4 - x^3 + 6*x^2 - x + 2)*e^x/((x^2 + 1)^2*x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_063",
+  "integrand": "(6*x - 3)*exp(3*x**3)/(x**2 - 2*x + 1) + (3*x**2 - 3*x + 3)*exp(-x**3)/x",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "3": "degree",
+   "-1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "3*(Integral(-3*x/(x**3*exp(x**3) - 2*x**2*exp(x**3) + x*exp(x**3)), x) + Integral(4*x**2/(x**3*exp(x**3) - 2*x**2*exp(x**3) + x*exp(x**3)), x) + Integral(-3*x**3/(x**3*exp(x**3) - 2*x**2*exp(x**3) + x*exp(x**3)), x) + Integral(x**4/(x**3*exp(x**3) - 2*x**2*exp(x**3) + x*exp(x**3)), x) + Integral(-x*exp(4*x**3)/(x**3*exp(x**3) - 2*x**2*exp(x**3) + x*exp(x**3)), x) + Integral(2*x**2*exp(4*x**3)/(x**3*exp(x**3) - 2*x**2*exp(x**3) + x*exp(x**3)), x) + Integral(1/(x**3*exp(x**3) - 2*x**2*exp(x**3) + x*exp(x**3)), x))",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((3*x**4 - 9*x**3 + 6*x**2*exp(4*x**3) + 12*x**2 - 3*x*exp(4*x**3) - 9*x + 3)/(x**3*exp(x**3) - 2*x**2*exp(x**3) + x*exp(x**3)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^(3*x^3)*(6*x-3))/(x^2-2*x+1),x)-gamma_incomplete(2/3,x^3)+gamma_incomplete(1/3,x^3)-gamma_incomplete(0,x^3)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((6*x^2+(-3)*x)*exp(3*x^3)+(3*x^4+(-9)*x^3+12*x^2+(-9)*x+3)*exp((-1)*x^3))/(x^3+(-2)*x^2+x),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "3*integrate(x^4/(x^3*e^(x^3) - 2*x^2*e^(x^3) + x*e^(x^3)), x) + 3*integrate(-3*x^3/(x^3*e^(x^3) - 2*x^2*e^(x^3) + x*e^(x^3)), x) + 3*integrate(2*x^2*e^(4*x^3)/(x^3*e^(x^3) - 2*x^2*e^(x^3) + x*e^(x^3)), x) + 3*integrate(4*x^2/(x^3*e^(x^3) - 2*x^2*e^(x^3) + x*e^(x^3)), x) + 3*integrate(-x*e^(4*x^3)/(x^3*e^(x^3) - 2*x^2*e^(x^3) + x*e^(x^3)), x) + 3*integrate(-3*x/(x^3*e^(x^3) - 2*x^2*e^(x^3) + x*e^(x^3)), x) + 3*integrate(1/(x^3*e^(x^3) - 2*x^2*e^(x^3) + x*e^(x^3)), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_064",
+  "integrand": "(-3*x**3 + 3*x**2)*exp(-3*x) + (-2*x**2 + 2*x + 1)*exp(-2*x)/x**2",
+  "g": "-x",
+  "elementary": true,
+  "certificates": {
+   "3": "solution",
+   "2": "solution"
+  },
+  "primitive": "x**3*exp(-3*x) + (x - 1)*exp(-2*x)/x",
+  "sympy": {
+   "answer": "(x**4*exp(-3*x) + (x - 1)*exp(-2*x))/x",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(x**4*exp(-3*x) + (x - 1)*exp(-2*x))/x",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[%e^-(3*x)*x^3-2*gamma_incomplete(0,2*x)-2*gamma_incomplete(-1,2*x)+%e^-(2*x)]",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "(x^4*exp((-1)*x)^3+(x+(-1))*exp((-1)*x)^2)/x",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "x^3*e^(-3*x) + 2*Ei(-2*x) + e^(-2*x) - 2*gamma(-1, 2*x)",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  }
+ },
+ {
+  "name": "fam_065",
+  "integrand": "-x*exp(3*x**2/2) + (-2*x**5 - 2*x**3 + 2)*exp(x**2)/x**2",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "3": "solution",
+   "2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-x**2*exp(x**2) - exp(3*x**2/2)/3 + 2*sqrt(pi)*erfi(x) - 2*exp(x**2)/x",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "-exp(3*x**2/2)/3 + Integral((-2*x**5*exp(x**2) - 2*x**3*exp(x**2) + 2*exp(x**2))/x**2, x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%i*gamma_incomplete(-(1/2),-x^2)*abs(x))/x)-%e^x^2*(x^2-1)-%e^((3*x^2)/2)/3-%e^x^2]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(6*x*erfi(x)*pi()^(1/2)+((-1)*x*exp((x^2)/2)^3+((-3)*x^3+(-6))*exp((x^2)/2)^2))/(3*x)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-(x^2 - 1)*e^(x^2) - sqrt(-x^2)*gamma(-1/2, -x^2)/x - 1/3*e^(3/2*x^2) - e^(x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_066",
+  "integrand": "(x - 1)*exp(2*x**3) + (2*x - 1)*exp(3*x**3)",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "2": "degree",
+   "3": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-2**(2/3)*exp(-I*pi/3)*gamma(1/3)*lowergamma(1/3, 2*x**3*exp_polar(I*pi))/(18*gamma(4/3)) - 3**(2/3)*exp(-I*pi/3)*gamma(1/3)*lowergamma(1/3, 3*x**3*exp_polar(I*pi))/(27*gamma(4/3)) + 2**(1/3)*exp(-2*I*pi/3)*gamma(2/3)*lowergamma(2/3, 2*x**3*exp_polar(I*pi))/(9*gamma(5/3)) + 4*3**(1/3)*exp(-2*I*pi/3)*gamma(2/3)*lowergamma(2/3, 3*x**3*exp_polar(I*pi))/(27*gamma(5/3))",
+   "class": "special",
+   "derivative": "unchecked: NameError"
+  },
+  "sympy_risch": {
+   "answer": "Integral(2*x*exp(3*x**3) + x*exp(2*x**3) - exp(3*x**3) - exp(2*x**3), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate(%e^(3*x^3)*(2*x-1),x)-gamma_incomplete(2/3,-(2*x^3))/(3*2^(2/3))-gamma_incomplete(1/3,-(2*x^3))/(3*2^(1/3))]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((-1)*((-3)^(1/3))^2*Gamma(2/3,(-2)*x^3)+((-2)*((-2)^(1/3))^2*Gamma(2/3,(-3)*x^3)+(((-3)^(1/3))^2*(-2)^(1/3)*Gamma(1/3,(-2)*x^3)+(-3)^(1/3)*((-2)^(1/3))^2*Gamma(1/3,(-3)*x^3))))/(3*((-3)^(1/3))^2*((-2)^(1/3))^2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "integrate((2*x - 1)*e^(3*x^3) + (x - 1)*e^(2*x^3), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_067",
+  "integrand": "(8*x**2 - 4*x - 2)*exp(2*x**2 + 2*x) + (-12*x**5 + 6*x**4 - 18*x**3 + 3*x**2 - 6*x - 9)*exp(-2*x**2 - 2*x)/(x**4 + 2*x**2 + 1)",
+  "g": "x**2 + x",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution",
+   "2": "solution"
+  },
+  "primitive": "(2*x - 2)*exp(2*x**2 + 2*x) + (3*x**2 - 3*x + 3)*exp(-2*x**2 - 2*x)/(x**2 + 1)",
+  "sympy": {
+   "answer": "((3*x**2 - 3*x + 3)*exp(-2*x**2 - 2*x) + (2*x**3 - 2*x**2 + 2*x - 2)*exp(2*x**2 + 2*x))/(x**2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "((3*x**2 - 3*x + 3)*exp(-2*x**2 - 2*x) + (2*x**3 - 2*x**2 + 2*x - 2)*exp(2*x**2 + 2*x))/(x**2 + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%i*sqrt(%pi)*erf(sqrt(2)*%i*x+%i/sqrt(2)))/(sqrt(2)*sqrt(%e))+(sqrt(2)*((%i*gamma_incomplete(1/2,-((4*x+2)^2/8))*(4*x+2))/(2*abs(4*x+2))-gamma_incomplete(1,-((4*x+2)^2/8))/sqrt(2)))/sqrt(%e)+(%e^(-(2*x^2)-2*x)*(3*x^2-3*x+3))/(x^2+1)+%e^(2*x^2+2*x)*(2*x-1)]",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "((2*x^3+(-2)*x^2+2*x+(-2))*exp(2*x^2+2*x)^2+(3*x^2+(-3)*x+3))/((x^2+1)*exp(2*x^2+2*x))",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*I*sqrt(2)*sqrt(pi)*erf(I*sqrt(2)*x + 1/2*I*sqrt(2))*e^(-1/2) + 1/2*sqrt(2)*(sqrt(pi)*(2*x + 1)*(erf(sqrt(1/2)*sqrt(-(2*x + 1)^2)) - 1)/sqrt(-(2*x + 1)^2) - sqrt(2)*e^(1/2*(2*x + 1)^2))*e^(-1/2) + (2*x - 1)*e^(2*x^2 + 2*x) + 3*(x^2 - x + 1)*e^(-2*x^2 - 2*x)/(x^2 + 1)",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  }
+ },
+ {
+  "name": "fam_068",
+  "integrand": "(x**5 + 2*x**3 - x**2 + 3*x - 1)*exp(x)/(x**4 + 2*x**2 + 1)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "1": "solution"
+  },
+  "primitive": "(x**3 - x**2 + x - 2)*exp(x)/(x**2 + 1)",
+  "sympy": {
+   "answer": "(x**3 - x**2 + x - 2)*exp(x)/(x**2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(x**3 - x**2 + x - 2)*exp(x)/(x**2 + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^x*(x^3-x^2+x-2))/(x^2+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((x^3+(-1)*x^2+x+(-2))*exp(x))/(x^2+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "(x^3 - x^2 + x - 2)*e^x/(x^2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_069",
+  "integrand": "3*x**2*exp(-2*x**2) + 2*exp(2*x**2)/(x**3 + x**2)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "-2": "degree",
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((3*x**5 + 3*x**4 + 2*exp(4*x**2))*exp(-2*x**2)/(x**2*(x + 1)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((3*x**5 + 3*x**4 + 2*exp(4*x**2))/(x**3*exp(2*x**2) + x**2*exp(2*x**2)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[2*'integrate(%e^(2*x^2)/(x^3+x^2),x)+3*((sqrt(%pi)*erf(sqrt(2)*x))/2^(7/2)-(%e^-(2*x^2)*x)/4)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral((2*exp(2*x^2)+(3*x^5+3*x^4)*exp((-2)*x^2))/(x^3+x^2),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate((3*x^5 + 3*x^4 + 2*e^(4*x^2))*e^(-2*x^2)/((x + 1)*x^2), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_070",
+  "integrand": "(-6*x - 3)*exp(-2*x)/x**2 + (-3*x**3 - 3*x - 2)*exp(-3*x)/x**3",
+  "g": "-x",
+  "elementary": true,
+  "certificates": {
+   "2": "solution",
+   "3": "solution"
+  },
+  "primitive": "3*exp(-2*x)/x + (x**2 + 1)*exp(-3*x)/x**2",
+  "sympy": {
+   "answer": "(3*x**2*exp(-2*x) + (x**3 + x)*exp(-3*x))/x**3",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(3*x**2*exp(-2*x) + (x**3 + x)*exp(-3*x))/x**3",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^-(3*x)*(x^2+1))/x^2+6*gamma_incomplete(0,2*x)+6*gamma_incomplete(-1,2*x)]",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "((x^2+1)*exp((-1)*x)^3+3*x*exp((-1)*x)^2)/(x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "(x^2 + 1)*e^(-3*x)/x^2 - 6*Ei(-2*x) + 6*gamma(-1, 2*x)",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  }
+ },
+ {
+  "name": "fam_071",
+  "integrand": "(x**7 + 3*x**5 + x**3 - 5*x)*exp(-x**2)/(x**6 + 3*x**4 + 3*x**2 + 1) + (-4*x**4 - 4*x**2 + 1)*exp(2*x**2)/(x**4 + x**2)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "-1": "solution",
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "ERROR SympifyError: SympifyError: None",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "ERROR SympifyError: SympifyError: None",
+   "claims_nonelementary": null
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^(2*x^2)*(3*x^2+1))/(4*x^6+8*x^4+4*x^2),x)-(%e^-x^2*(2*x^5+4*x^3-2*x)+%e^(2*x^2)*(4*x^4+9*x^2+5))/(4*x^5+8*x^3+4*x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral((((-4)*x^8+(-12)*x^6+(-11)*x^4+(-2)*x^2+1)*exp(2*x^2)+(x^9+3*x^7+x^5+(-5)*x^3)*exp((-1)*x^2))/(x^8+3*x^6+3*x^4+x^2),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "ERROR SympifyError: SympifyError: None",
+   "class": "failed"
+  }
+ },
+ {
+  "name": "fam_072",
+  "integrand": "(2*x - 1)*exp(2*x**3)",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-2**(2/3)*exp(-I*pi/3)*gamma(1/3)*lowergamma(1/3, 2*x**3*exp_polar(I*pi))/(18*gamma(4/3)) + 2*2**(1/3)*exp(-2*I*pi/3)*gamma(2/3)*lowergamma(2/3, 2*x**3*exp_polar(I*pi))/(9*gamma(5/3))",
+   "class": "special",
+   "derivative": "unchecked: NameError"
+  },
+  "sympy_risch": {
+   "answer": "Integral(2*x*exp(2*x**3) - exp(2*x**3), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-((2^(1/3)*gamma_incomplete(2/3,-(2*x^3)))/3)-gamma_incomplete(1/3,-(2*x^3))/(3*2^(1/3))]",
+   "class": "special",
+   "derivative": "MISMATCH (relative defect 2.44)",
+   "flag": "derivative of the returned closed form differs from the integrand"
+  },
+  "fricas": {
+   "answer": "((-2)*Gamma(2/3,(-2)*x^3)+(-2)^(1/3)*Gamma(1/3,(-2)*x^3))/(3*((-2)^(1/3))^2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/3*2^(1/3)*x^2*gamma(2/3, -2*x^3)/(-x^3)^(2/3) + 1/6*2^(2/3)*x*gamma(1/3, -2*x^3)/(-x^3)^(1/3)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_073",
+  "integrand": "(-4*x**3 - 2*x**2 + 2*x + 3)*exp(-x**2)/(x**2 + 2*x + 1)",
+  "g": "-x**2",
+  "elementary": true,
+  "certificates": {
+   "1": "solution"
+  },
+  "primitive": "(2*x - 1)*exp(-x**2)/(x + 1)",
+  "sympy": {
+   "answer": "(2*x - 1)*exp(-x**2)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(2*x - 1)*exp(-x**2)/(x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^-x^2*(2*x-1))/(x+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((2*x+(-1))*exp((-1)*x^2))/(x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "(2*x - 1)*e^(-x^2)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_074",
+  "integrand": "(-x**6 + 9*x**5 - 3*x**4 + 9*x**3 - 12*x**2 + 2)*exp(x**3)/(x**6 + 3*x**4 + 3*x**2 + 1)",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Integral(-2*exp(x**3)/(x**6 + 3*x**4 + 3*x**2 + 1), x) - Integral(12*x**2*exp(x**3)/(x**6 + 3*x**4 + 3*x**2 + 1), x) - Integral(-9*x**3*exp(x**3)/(x**6 + 3*x**4 + 3*x**2 + 1), x) - Integral(3*x**4*exp(x**3)/(x**6 + 3*x**4 + 3*x**2 + 1), x) - Integral(-9*x**5*exp(x**3)/(x**6 + 3*x**4 + 3*x**2 + 1), x) - Integral(x**6*exp(x**3)/(x**6 + 3*x**4 + 3*x**2 + 1), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-x**6*exp(x**3) + 9*x**5*exp(x**3) - 3*x**4*exp(x**3) + 9*x**3*exp(x**3) - 12*x**2*exp(x**3) + 2*exp(x**3))/(x**6 + 3*x**4 + 3*x**2 + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^x^3*(27*x^4+18*x^3+46*x^2-18*x+7))/(9*x^8+36*x^6+54*x^4+36*x^2+9),x)-(%e^x^3*(3*x^4-27*x^3+9*x^2-25*x))/(9*x^6+27*x^4+27*x^2+9)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((x^4+2*x^2+1)*Gamma(1/3,(-1)*x^3)+9*x*(-1)^(1/3)*exp(x^3))/((3*x^4+6*x^2+3)*(-1)^(1/3))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-integrate(x^6*e^(x^3)/(x^6 + 3*x^4 + 3*x^2 + 1), x) - integrate(-9*x^5*e^(x^3)/(x^6 + 3*x^4 + 3*x^2 + 1), x) - integrate(3*x^4*e^(x^3)/(x^6 + 3*x^4 + 3*x^2 + 1), x) - integrate(-9*x^3*e^(x^3)/(x^6 + 3*x^4 + 3*x^2 + 1), x) - integrate(12*x^2*e^(x^3)/(x^6 + 3*x^4 + 3*x^2 + 1), x) - integrate(-2*e^(x^3)/(x^6 + 3*x^4 + 3*x^2 + 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_075",
+  "integrand": "-exp(-3*x**2)/x",
+  "g": "-x**2",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Ei(3*x**2*exp_polar(I*pi))/2",
+   "class": "special",
+   "derivative": "unchecked: NameError"
+  },
+  "sympy_risch": {
+   "answer": "Integral(-exp(-3*x**2)/x, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[gamma_incomplete(0,3*x^2)/2]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((-1)*Ei((-3)*x^2))/2",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/2*Ei(-3*x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_076",
+  "integrand": "(x**4 + 3*x**2)*exp(x**2/2) + (4*x**2 + 4*x + 2)*exp(x**2)",
+  "g": "x**2/2",
+  "elementary": true,
+  "certificates": {
+   "1": "solution",
+   "2": "solution"
+  },
+  "primitive": "x**3*exp(x**2/2) + (2*x + 2)*exp(x**2)",
+  "sympy": {
+   "answer": "x**3*exp(x**2/2) + (2*x + 2)*exp(x**2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "x**3*exp(x**2/2) + (2*x + 2)*exp(x**2)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[4*((%i*sqrt(%pi)*erf(%i*x))/4+(%e^x^2*x)/2)-%i*sqrt(%pi)*erf(%i*x)+%e^(x^2/2)*x^3+2*%e^x^2]",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "(2*x+2)*exp((x^2)/2)^2+x^3*exp((x^2)/2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "x^3*e^(1/2*x^2) + 2*x*e^(x^2) + 2*e^(x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_077",
+  "integrand": "(3*x**2 - x + 1)*exp(3*x**2/2) + (6*x**4 + 9*x**2 + 4)*exp(x**2)/(x**2 + 1)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole",
+   "3": "solution"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "(3*x - 1)*exp(3*x**2/2)/3 + Integral((6*x**4*exp(x**2) + 9*x**2*exp(x**2) + 4*exp(x**2))/(x**2 + 1), x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "['integrate(%e^x^2/(x^2+1),x)+3*((%i*sqrt(%pi)*erf((sqrt(3)*%i*x)/sqrt(2)))/(sqrt(2)*3^(3/2))+(%e^((3*x^2)/2)*x)/3)-(%i*sqrt(%pi)*erf((sqrt(3)*%i*x)/sqrt(2)))/(sqrt(2)*sqrt(3))+3*%e^x^2*x-%e^((3*x^2)/2)/3]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((3*x^4+(-1)*x^3+4*x^2+(-1)*x+1)*exp((3*x^2)/2)+(6*x^4+9*x^2+4)*exp(x^2))/(x^2+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "1/3*(3*x - 1)*e^(3/2*x^2) + integrate((6*x^4 + 9*x^2 + 4)*e^(x^2)/(x^2 + 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_078",
+  "integrand": "(2*x**2 - 2*x + 2)*exp(2*x)/(x**2 - 2*x + 1) + (x**2 - x + 1)*exp(-x)/x**2",
+  "g": "x",
+  "elementary": false,
+  "certificates": {
+   "2": "degree",
+   "-1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((x**2 - x + 1)*(2*x**2*exp(3*x) + x**2 - 2*x + 1)*exp(-x)/(x**2*(x - 1)**2), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((2*x**4*exp(3*x) + x**4 - 2*x**3*exp(3*x) - 3*x**3 + 2*x**2*exp(3*x) + 4*x**2 - 3*x + 1)/(x**4*exp(x) - 2*x**3*exp(x) + x**2*exp(x)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[3*'integrate(%e^(2*x)/(x^2-2*x+1),x)+(%e^(2*x)*x)/(x-1)+gamma_incomplete(0,x)-gamma_incomplete(-1,x)-%e^-x]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(((-1)*x^2+1)*exp((-1)*x)^3+((6*x^2+(-6)*x)*exp(2)*Ei(2*x+(-2))+((-2)*x^2+2*x)*Ei((-1)*x))*exp((-1)*x)^2+(x^2+(-3)*x))/((x^2+(-1)*x)*exp((-1)*x)^2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "integrate((2*x^2*e^(3*x) + x^2 - 2*x + 1)*(x^2 - x + 1)*e^(-x)/((x - 1)^2*x^2), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_079",
+  "integrand": "(-2*x**2 - 2*x - 1)*exp(x**2)",
+  "g": "-x**2",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "(-x - 1)*exp(x**2)",
+  "sympy": {
+   "answer": "(-x - 1)*exp(x**2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-x - 1)*exp(x**2)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-(2*((%i*sqrt(%pi)*erf(%i*x))/4+(%e^x^2*x)/2))+(%i*sqrt(%pi)*erf(%i*x))/2-%e^x^2]",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "((-1)*x+(-1))*exp(x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-x*e^(x^2) - e^(x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_080",
+  "integrand": "(18*x**4 + 18*x**3 + x**2 - x + 1)*exp(2*x**3)/(x**3 + 2*x**2 + x)",
+  "g": "x**3",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((18*x**4 + 18*x**3 + x**2 - x + 1)*exp(2*x**3)/(x*(x + 1)**2), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((18*x**4*exp(2*x**3) + 18*x**3*exp(2*x**3) + x**2*exp(2*x**3) - x*exp(2*x**3) + exp(2*x**3))/(x**3 + 2*x**2 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(3*%e^(2*x^3))/(x+1)+'integrate(%e^(2*x^3)/x,x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(9*exp(2*x^3)+(x+1)*Ei(2*x^3))/(3*x+3)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "integrate((18*x^4 + 18*x^3 + x^2 - x + 1)*e^(2*x^3)/((x + 1)^2*x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_081",
+  "integrand": "2*exp(3*x**2 + 3*x)/(x**2 + x)",
+  "g": "x**2 + x",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "2*Integral(exp(3*x)*exp(3*x**2)/(x**2 + x), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(2*exp(3*x**2 + 3*x)/(x**2 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[2*'integrate(%e^(3*x^2+3*x)/(x^2+x),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral((2*exp(3*x^2+3*x))/(x^2+x),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "2*integrate(e^(3*x^2 + 3*x)/(x^2 + x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_082",
+  "integrand": "(2*x**2 + 1)*exp(2*x) - 3*exp(3*x)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "2": "solution",
+   "3": "solution"
+  },
+  "primitive": "(x**2 - x + 1)*exp(2*x) - exp(3*x)",
+  "sympy": {
+   "answer": "(x**2 - x + 1)*exp(2*x) - exp(3*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(x**2 - x + 1)*exp(2*x) - exp(3*x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x)*(2*x^2-2*x+1))/2-%e^(3*x)+%e^(2*x)/2]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(-1)*exp(x)^3+(x^2+(-1)*x+1)*exp(x)^2",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*(2*x^2 - 2*x + 1)*e^(2*x) - e^(3*x) + 1/2*e^(2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_083",
+  "integrand": "(-3*x**6 - 3*x**5 + 2*x**4 + 4*x**3 + 8*x**2 - 3*x - 3)*exp(-x**3/3 + x)/(x**4 + 2*x**3 + x**2) + (5*x**4 + 6*x**3 - 6*x**2 - 15*x - 9)*exp(2*x**3/3 - 2*x)/(x**5 + x**4)",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "1": "degree",
+   "-2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-Integral(9*exp(x**3)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(24*x*exp(x**3)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(3*x**2*exp(3*x)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(21*x**2*exp(x**3)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(3*x**3*exp(3*x)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(-8*x**4*exp(3*x)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(-11*x**4*exp(x**3)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(-4*x**5*exp(3*x)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(-5*x**5*exp(x**3)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(-2*x**6*exp(3*x)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(3*x**7*exp(3*x)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x) - Integral(3*x**8*exp(3*x)/(x**6*exp(2*x)*exp(x**3/3) + 2*x**5*exp(2*x)*exp(x**3/3) + x**4*exp(2*x)*exp(x**3/3)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((-3*x**8*exp(-x**3 + 3*x) - 3*x**7*exp(-x**3 + 3*x) + 2*x**6*exp(-x**3 + 3*x) + 4*x**5*exp(-x**3 + 3*x) + 5*x**5 + 8*x**4*exp(-x**3 + 3*x) + 11*x**4 - 3*x**3*exp(-x**3 + 3*x) - 3*x**2*exp(-x**3 + 3*x) - 21*x**2 - 24*x - 9)/(x**6*exp(-2*x**3/3 + 2*x) + 2*x**5*exp(-2*x**3/3 + 2*x) + x**4*exp(-2*x**3/3 + 2*x)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^((2*x^3)/3-2*x)*(5*x^4+6*x^3-6*x^2-15*x-9))/(x^5+x^4)+(%e^(x-x^3/3)*(-(3*x^6)-3*x^5+2*x^4+4*x^3+8*x^2-3*x-3))/(x^4+2*x^3+x^2),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((5*x^5+11*x^4+(-21)*x^2+(-24)*x+(-9))*exp((2*x^3+(-6)*x)/3)+((-3)*x^8+(-3)*x^7+2*x^6+4*x^5+8*x^4+(-3)*x^3+(-3)*x^2)*exp(((-1)*x^3+3*x)/3))/(x^6+2*x^5+x^4),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "-integrate(3*x^8*e^(3*x)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(3*x^7*e^(3*x)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(-2*x^6*e^(3*x)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(-5*x^5*e^(x^3)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(-4*x^5*e^(3*x)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(-11*x^4*e^(x^3)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(-8*x^4*e^(3*x)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(3*x^3*e^(3*x)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(21*x^2*e^(x^3)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(3*x^2*e^(3*x)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(24*x*e^(x^3)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x) - integrate(9*e^(x^3)/(x^6*e^(1/3*x^3 + 2*x) + 2*x^5*e^(1/3*x^3 + 2*x) + x^4*e^(1/3*x^3 + 2*x)), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_084",
+  "integrand": "3*x*exp(x**3/3 - x)",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "-1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "3*Integral(x*exp(-x)*exp(x**3/3), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(3*x*exp(x**3/3 - x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[3*'integrate(%e^(x^3/3-x)*x,x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(3*x*exp((x^3+(-3)*x)/3),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "3*integrate(x*e^(1/3*x^3 - x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_085",
+  "integrand": "(54*x**2 + 63*x + 27)*exp(3*x**2 + 3*x)",
+  "g": "x**2 + x",
+  "elementary": true,
+  "certificates": {
+   "3": "solution"
+  },
+  "primitive": "(9*x + 6)*exp(3*x**2 + 3*x)",
+  "sympy": {
+   "answer": "(9*x + 6)*exp(3*x**2 + 3*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(9*x + 6)*exp(3*x**2 + 3*x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((3^(5/2)*%e^-(3/4)*%i*sqrt(%pi)*erf(sqrt(3)*%i*x+(sqrt(3)*%i)/2))/2)-3^(5/2)*%e^-(3/4)*((%i*gamma_incomplete(3/2,-((6*x+3)^2/12))*(6*x+3))/(3*abs(6*x+3))-(%i*gamma_incomplete(1/2,-((6*x+3)^2/12))*(6*x+3))/(4*abs(6*x+3))+gamma_incomplete(1,-((6*x+3)^2/12))/sqrt(3))-(7*3^(3/2)*%e^-(3/4)*((%i*gamma_incomplete(1/2,-((6*x+3)^2/12))*(6*x+3))/(2*abs(6*x+3))-gamma_incomplete(1,-((6*x+3)^2/12))/sqrt(3)))/2]",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "(9*x+6)*exp(3*x^2+3*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-9/2*I*sqrt(3)*sqrt(pi)*erf(I*sqrt(3)*x + 1/2*I*sqrt(3))*e^(-3/4) - 3/4*sqrt(3)*(4*(2*x + 1)^3*gamma(3/2, -3/4*(2*x + 1)^2)/(-(2*x + 1)^2)^(3/2) - 3*sqrt(pi)*(2*x + 1)*(erf(1/2*sqrt(3)*sqrt(-(2*x + 1)^2)) - 1)/sqrt(-(2*x + 1)^2) + 4*sqrt(3)*e^(3/4*(2*x + 1)^2))*e^(-3/4) - 7/4*sqrt(3)*(3*sqrt(pi)*(2*x + 1)*(erf(1/2*sqrt(3)*sqrt(-(2*x + 1)^2)) - 1)/sqrt(-(2*x + 1)^2) - 2*sqrt(3)*e^(3/4*(2*x + 1)^2))*e^(-3/4)",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  }
+ },
+ {
+  "name": "fam_086",
+  "integrand": "(7*x**2 + 3)*exp(x**2) + (4*x**4 + 4*x**3 + 5*x**2 + 2*x + 3)*exp(2*x**2)/(x**4 + 2*x**2 + 1)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "2": "degree",
+   "1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((7*x**6*exp(x**2) + 4*x**4*exp(2*x**2) + 17*x**4*exp(x**2) + 4*x**3*exp(2*x**2) + 5*x**2*exp(2*x**2) + 13*x**2*exp(x**2) + 2*x*exp(2*x**2) + 3*exp(2*x**2) + 3*exp(x**2))/(x**4 + 2*x**2 + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^(2*x^2)*(8*x^3+7*x^2+3))/(2*x^6+6*x^4+6*x^2+2),x)+7*((%i*sqrt(%pi)*erf(%i*x))/4+(%e^x^2*x)/2)-(3*%i*sqrt(%pi)*erf(%i*x))/2+(%e^(2*x^2)*(2*x^3+2*x^2+3*x))/(2*x^4+4*x^2+2)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((4*x^4+4*x^3+5*x^2+2*x+3)*exp(2*x^2)+(7*x^6+17*x^4+13*x^2+3)*exp(x^2))/(x^4+2*x^2+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  }
+ },
+ {
+  "name": "fam_087",
+  "integrand": "(x + 1)*exp(3*x**2)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "3": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "exp(3*x**2)/6 + sqrt(3)*sqrt(pi)*erfi(sqrt(3)*x)/6",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral(x*exp(3*x**2) + exp(3*x**2), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[%e^(3*x^2)/6-(%i*sqrt(%pi)*erf(sqrt(3)*%i*x))/(2*sqrt(3))]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(3*erf(x*(-3)^(1/2))*pi()^(1/2)+(-3)^(1/2)*exp(3*x^2))/(6*(-3)^(1/2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/6*I*sqrt(3)*sqrt(pi)*erf(I*sqrt(3)*x) + 1/6*e^(3*x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_088",
+  "integrand": "(-2*x**4 - 3*x**3 + 2*x)*exp(-x**2 - x)/(x**2 + 2*x + 1) + (6*x**3 + 9*x**2 + 3*x + 3)*exp(x**2 + x)/(x**2 + 2*x + 1)",
+  "g": "x**2 + x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution",
+   "1": "solution"
+  },
+  "primitive": "x**2*exp(-x**2 - x)/(x + 1) + 3*x*exp(x**2 + x)/(x + 1)",
+  "sympy": {
+   "answer": "((3*x**2 + 3*x)*exp(x**2 + x) + (x**3 + x**2)*exp(-x**2 - x))/(x**2 + 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "((3*x**2 + 3*x)*exp(x**2 + x) + (x**3 + x**2)*exp(-x**2 - x))/(x**2 + 2*x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(-x^2-x)*x^2)/(x+1)+(3*%e^(x^2+x)*x)/(x+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(3*x*exp(x^2+x)^2+x^2)/((x+1)*exp(x^2+x))",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "x^2*e^(-x^2 - x)/(x + 1) + 3*x*e^(x^2 + x)/(x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_089",
+  "integrand": "(12*x + 15)*exp(2*x) + (10*x**3 - 20*x**2 + 10*x - 2)*exp(4*x)/(x**4 - 3*x**3 + 3*x**2 - x)",
+  "g": "2*x",
+  "elementary": false,
+  "certificates": {
+   "1": "solution",
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "(12*x + 9)*exp(2*x)/2 + 2*(Integral(-exp(4*x)/(x**4 - 3*x**3 + 3*x**2 - x), x) + Integral(5*x*exp(4*x)/(x**4 - 3*x**3 + 3*x**2 - x), x) + Integral(-10*x**2*exp(4*x)/(x**4 - 3*x**3 + 3*x**2 - x), x) + Integral(5*x**3*exp(4*x)/(x**4 - 3*x**3 + 3*x**2 - x), x))",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "(12*x + 9)*exp(2*x)/2 + Integral((10*x**3*exp(4*x) - 20*x**2*exp(4*x) + 10*x*exp(4*x) - 2*exp(4*x))/(x**4 - 3*x**3 + 3*x**2 - x), x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-'integrate((%e^(4*x)*(17*x-32))/(16*x^5-64*x^4+96*x^3-64*x^2+16*x),x)+(%e^(4*x)*(40*x^2-70*x+35))/(16*x^3-48*x^2+48*x-16)+3*%e^(2*x)*(2*x-1)+(15*%e^(2*x))/2]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((4*x+(-2))*exp(2*x)^2+(12*x^3+(-15)*x^2+(-6)*x+9)*exp(2*x)+(4*x^2+(-8)*x+4)*Ei(4*x))/(2*x^2+(-4)*x+2)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "3/2*(4*x + 3)*e^(2*x) + 2*integrate(5*x^3*e^(4*x)/(x^4 - 3*x^3 + 3*x^2 - x), x) + 2*integrate(-10*x^2*e^(4*x)/(x^4 - 3*x^3 + 3*x^2 - x), x) + 2*integrate(5*x*e^(4*x)/(x^4 - 3*x^3 + 3*x^2 - x), x) + 2*integrate(-e^(4*x)/(x^4 - 3*x^3 + 3*x^2 - x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_090",
+  "integrand": "x**2*exp(-x**3/3 + x)/(x + 1)",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral(x**2*exp(x)*exp(-x**3/3)/(x + 1), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(x**2*exp(-x**3/3 + x)/(x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^(x-x^3/3)*x^2)/(x+1),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral((x^2*exp(((-1)*x^3+3*x)/3))/(x+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate(x^2*e^(-1/3*x^3 + x)/(x + 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_091",
+  "integrand": "(-12*x**3 + 12*x**2 - 3*x - 3)*exp(-2*x**2)/(x**3 - 3*x**2 + 3*x - 1)",
+  "g": "x**2",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution"
+  },
+  "primitive": "3*x*exp(-2*x**2)/(x**2 - 2*x + 1)",
+  "sympy": {
+   "answer": "3*x*exp(-2*x**2)/(x**2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "3*x*exp(-2*x**2)/(x**2 - 2*x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(3*%e^-(2*x^2)*x)/(x^2-2*x+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(3*x*exp((-2)*x^2))/(x^2+(-2)*x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "3*x*e^(-2*x^2)/(x^2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_092",
+  "integrand": "(x**2 + 1)*exp(x**2)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "x*exp(x**2)/2 + sqrt(pi)*erfi(x)/4",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral(x**2*exp(x**2) + exp(x**2), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(%e^x^2*x)/2-(%i*sqrt(%pi)*erf(%i*x))/4]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(erfi(x)*pi()^(1/2)+2*x*exp(x^2))/4",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*x*e^(x^2) - 1/4*I*sqrt(pi)*erf(I*x)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_093",
+  "integrand": "(9*x + 6)*exp(-x**2 - x)/x**2",
+  "g": "x**2 + x",
+  "elementary": false,
+  "certificates": {
+   "-1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "3*(Integral(2*exp(-x)*exp(-x**2)/x**2, x) + Integral(3*exp(-x)*exp(-x**2)/x, x))",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((9*x*exp(-x**2 - x) + 6*exp(-x**2 - x))/x**2, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^(-x^2-x)*(9*x+6))/x^2,x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((9*x+6)*exp((-1)*x^2+(-1)*x))/(x^2),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "3*integrate(3*e^(-x^2 - x)/x, x) + 3*integrate(2*e^(-x^2 - x)/x^2, x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_094",
+  "integrand": "(3*x**3 + 1)*exp(x**3) + (-6*x**4 + 6*x**2 - x - 3)*exp(-2*x**3)/(x**3 - 3*x**2 + 3*x - 1)",
+  "g": "x**3",
+  "elementary": true,
+  "certificates": {
+   "1": "solution",
+   "-2": "solution"
+  },
+  "primitive": "x*exp(x**3) + (x + 1)*exp(-2*x**3)/(x**2 - 2*x + 1)",
+  "sympy": {
+   "answer": "((x + 1)*exp(-2*x**3) + (x**3 - 2*x**2 + x)*exp(x**3))/(x**2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "((x + 1)*exp(-2*x**3) + (x**3 - 2*x**2 + x)*exp(x**3))/(x**2 - 2*x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^-(2*x^3)*(x+1))/(x^2-2*x+1)-gamma_incomplete(4/3,-x^3)+gamma_incomplete(1/3,-x^3)/3]",
+   "class": "special",
+   "derivative": "MISMATCH (relative defect 1.84)",
+   "flag": "derivative of the returned closed form differs from the integrand"
+  },
+  "fricas": {
+   "answer": "((x^3+(-2)*x^2+x)*exp(x^3)^3+(x+1))/((x^2+(-2)*x+1)*exp(x^3)^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-x^4*gamma(4/3, -x^3)/(-x^3)^(4/3) - 1/3*x*gamma(1/3, -x^3)/(-x^3)^(1/3) + (x + 1)*e^(-2*x^3)/(x^2 - 2*x + 1)",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  }
+ },
+ {
+  "name": "fam_095",
+  "integrand": "(3*x**4 - 3*x**3 - x**2 + x - 2)*exp(-x**3 + 3*x)",
+  "g": "-x**3/3 + x",
+  "elementary": false,
+  "certificates": {
+   "3": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((3*x**4 - 3*x**3 - x**2 + x - 2)*exp(3*x)*exp(-x**3), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(3*x**4*exp(-x**3 + 3*x) - 3*x**3*exp(-x**3 + 3*x) - x**2*exp(-x**3 + 3*x) + x*exp(-x**3 + 3*x) - 2*exp(-x**3 + 3*x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate(%e^(3*x-x^3)*(3*x^4-3*x^3-x^2+x-2),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral((3*x^4+(-3)*x^3+(-1)*x^2+x+(-2))*exp((-1)*x^3+3*x),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate((3*x^4 - 3*x^3 - x^2 + x - 2)*e^(-x^3 + 3*x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_096",
+  "integrand": "-exp(2*x**2)",
+  "g": "-x**2",
+  "elementary": false,
+  "certificates": {
+   "-2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-sqrt(2)*sqrt(pi)*erfi(sqrt(2)*x)/4",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "Integral(-exp(2*x**2), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(%i*sqrt(%pi)*erf(sqrt(2)*%i*x))/2^(3/2)]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((-1)*erf(x*(-2)^(1/2))*pi()^(1/2))/(2*(-2)^(1/2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/4*I*sqrt(2)*sqrt(pi)*erf(I*sqrt(2)*x)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_097",
+  "integrand": "-12*x**2*exp(-2*x**3) + (-18*x**5 - 12*x**4 - 18*x**3 - 18*x**2 - 8*x + 6)*exp(-x**3)/(x**4 + 2*x**2 + 1)",
+  "g": "x**3",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution",
+   "-2": "solution"
+  },
+  "primitive": "(6*x + 4)*exp(-x**3)/(x**2 + 1) + 2*exp(-2*x**3)",
+  "sympy": {
+   "answer": "((6*x + 4)*exp(-x**3) + (2*x**2 + 2)*exp(-2*x**3))/(x**2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "((6*x + 4)*exp(-x**3) + (2*x**2 + 2)*exp(-2*x**3))/(x**2 + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^-x^3*(6*x+4))/(x^2+1)+2*%e^-(2*x^3)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((2*x^2+2)*exp((-1)*x^3)^2+(6*x+4)*exp((-1)*x^3))/(x^2+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*(3*x + 2)*e^(-x^3)/(x^2 + 1) + 2*e^(-2*x^3)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_098",
+  "integrand": "(12*x**5 + 8*x**2 - 8*x + 8)*exp(2*x**2)/(x**4 + 2*x**3 + 2*x**2 + 2*x + 1)",
+  "g": "-x**2",
+  "elementary": false,
+  "certificates": {
+   "-2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((12*x**5*exp(2*x**2) + 8*x**2*exp(2*x**2) - 8*x*exp(2*x**2) + 8*exp(2*x**2))/(x**4 + 2*x**3 + 2*x**2 + 2*x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x^2)*(6*x^4+x))/(2*x^4+4*x^3+4*x^2+4*x+2)-'integrate((%e^(2*x^2)*(16*x^4+9*x^3-13*x^2-x-15))/(2*x^7+6*x^6+10*x^5+14*x^4+14*x^3+10*x^2+6*x+2),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((12*x^5+8*x^2+(-8)*x+8)*exp(2*x^2))/(x^4+2*x^3+2*x^2+2*x+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  }
+ },
+ {
+  "name": "fam_099",
+  "integrand": "(2*x - 2)*exp(3*x**2/2)/(x**2 + x)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "2*(Integral(-exp(3*x**2/2)/(x**2 + x), x) + Integral(x*exp(3*x**2/2)/(x**2 + x), x))",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((2*x*exp(3*x**2/2) - 2*exp(3*x**2/2))/(x**2 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^((3*x^2)/2)*(2*x-2))/(x^2+x),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((2*x+(-2))*exp((3*x^2)/2))/(x^2+x),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "2*integrate(x*e^(3/2*x^2)/(x^2 + x), x) + 2*integrate(-e^(3/2*x^2)/(x^2 + x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_100",
+  "integrand": "(-3*x**3 + 3*x - 2)*exp(-x**3 + 3*x)/x**3",
+  "g": "-x**3/3 + x",
+  "elementary": true,
+  "certificates": {
+   "3": "solution"
+  },
+  "primitive": "exp(-x**3 + 3*x)/x**2",
+  "sympy": {
+   "answer": "exp(-x**3 + 3*x)/x**2",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "exp(-x**3 + 3*x)/x**2",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[%e^(3*x-x^3)/x^2]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "exp((-1)*x^3+3*x)/(x^2)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "e^(-x^3 + 3*x)/x^2",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_101",
+  "integrand": "(8*x**4 + 4*x**3 - 2*x**2 + 10*x + 2)*exp(x**2)/(x**3 + 2*x**2 + x)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((8*x**4*exp(x**2) + 4*x**3*exp(x**2) - 2*x**2*exp(x**2) + 10*x*exp(x**2) + 2*exp(x**2))/(x**3 + 2*x**2 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^x^2*(4*x^2+8*x+2))/(x^4+3*x^3+3*x^2+x),x)+(%e^x^2*(4*x^2+2*x-1))/(x^2+2*x+1)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "((4*x+(-2))*exp(x^2)+(x+1)*Ei(x^2))/(x+1)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*integrate(4*x^4*e^(x^2)/(x^3 + 2*x^2 + x), x) + 2*integrate(2*x^3*e^(x^2)/(x^3 + 2*x^2 + x), x) + 2*integrate(-x^2*e^(x^2)/(x^3 + 2*x^2 + x), x) + 2*integrate(5*x*e^(x^2)/(x^3 + 2*x^2 + x), x) + 2*integrate(e^(x^2)/(x^3 + 2*x^2 + x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_102",
+  "integrand": "(6*x - 3)*exp(-x**2)/(x**2 + x)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "-2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "3*(Integral(2*x/(x**2*exp(x**2) + x*exp(x**2)), x) + Integral(-1/(x**2*exp(x**2) + x*exp(x**2)), x))",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((6*x*exp(-x**2) - 3*exp(-x**2))/(x**2 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^-x^2*(6*x-3))/(x^2+x),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((6*x+(-3))*exp((-1)*x^2))/(x^2+x),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "3*integrate(2*x/(x^2*e^(x^2) + x*e^(x^2)), x) + 3*integrate(-1/(x^2*e^(x^2) + x*e^(x^2)), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_103",
+  "integrand": "(18*x**4 + 6*x)*exp(2*x**3)",
+  "g": "x**3",
+  "elementary": true,
+  "certificates": {
+   "2": "solution"
+  },
+  "primitive": "3*x**2*exp(2*x**3)",
+  "sympy": {
+   "answer": "3*x**2*exp(2*x**3)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "3*x**2*exp(2*x**3)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(3*gamma_incomplete(5/3,-(2*x^3)))/2^(2/3)-2^(1/3)*gamma_incomplete(2/3,-(2*x^3))]",
+   "class": "special",
+   "derivative": "MISMATCH (relative defect 1.73)",
+   "flag": "derivative of the returned closed form differs from the integrand"
+  },
+  "fricas": {
+   "answer": "3*x^2*exp(2*x^3)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-3/2*2^(1/3)*x^5*gamma(5/3, -2*x^3)/(-x^3)^(5/3) - 2^(1/3)*x^2*gamma(2/3, -2*x^3)/(-x^3)^(2/3)",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  }
+ },
+ {
+  "name": "fam_104",
+  "integrand": "(6*x**4 + 6*x**3 + 4*x**2 + 4*x + 2)*exp(3*x**2/2)/(x + 1)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "3": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((6*x**4*exp(3*x**2/2) + 6*x**3*exp(3*x**2/2) + 4*x**2*exp(3*x**2/2) + 4*x*exp(3*x**2/2) + 2*exp(3*x**2/2))/(x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[2*'integrate(%e^((3*x^2)/2)/(x+1),x)+2*%e^((3*x^2)/2)*x^2]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((6*x^4+6*x^3+4*x^2+4*x+2)*exp((3*x^2)/2))/(x+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "2*integrate(3*x^4*e^(3/2*x^2)/(x + 1), x) + 2*integrate(3*x^3*e^(3/2*x^2)/(x + 1), x) + 2*integrate(2*x^2*e^(3/2*x^2)/(x + 1), x) + 2*integrate(2*x*e^(3/2*x^2)/(x + 1), x) + 2*integrate(e^(3/2*x^2)/(x + 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_105",
+  "integrand": "2*x**2*exp(x**2/2)/(x**2 - 2*x + 1)",
+  "g": "x**2/2",
+  "elementary": false,
+  "certificates": {
+   "1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral(2*x**2*exp(x**2/2)/(x**2 - 2*x + 1), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[2*('integrate((%e^(x^2/2)*(x+1))/(x^3-3*x^2+3*x-1),x)+(%e^(x^2/2)*x)/(x^2-2*x+1))]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral((2*x^2*exp((x^2)/2))/(x^2+(-2)*x+1),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "2*integrate(x^2*e^(1/2*x^2)/(x^2 - 2*x + 1), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_106",
+  "integrand": "(-4*x**2 - 6*x - 1)*exp(-2*x**2 - 2*x)",
+  "g": "x**2 + x",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution"
+  },
+  "primitive": "(x + 1)*exp(-2*x**2 - 2*x)",
+  "sympy": {
+   "answer": "(x + 1)*exp(-2*x**2 - 2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(x + 1)*exp(-2*x**2 - 2*x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((sqrt(%e)*sqrt(%pi)*erf(sqrt(2)*x+1/sqrt(2)))/2^(3/2))-sqrt(2)*sqrt(%e)*%i*(-((%i*gamma_incomplete(3/2,(-(4*x)-2)^2/8)*(-(4*x)-2)^3)/(2*(4*x+2)^2*abs(4*x+2)))-(%i*gamma_incomplete(1/2,(-(4*x)-2)^2/8)*(-(4*x)-2))/(4*abs(4*x+2))-(%i*gamma_incomplete(1,(-(4*x)-2)^2/8)*(-(4*x)-2)^2)/(sqrt(2)*(4*x+2)^2))-(3*sqrt(%e)*%i*((%i*gamma_incomplete(1/2,(-(4*x)-2)^2/8)*(-(4*x)-2))/(2*abs(4*x+2))+(%i*gamma_incomplete(1,(-(4*x)-2)^2/8)*(-(4*x)-2)^2)/(sqrt(2)*(4*x+2)^2)))/sqrt(2)]",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "(x+1)*exp((-2)*x^2+(-2)*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/4*sqrt(2)*sqrt(pi)*erf(sqrt(2)*x + 1/2*sqrt(2))*e^(1/2) + 1/4*I*sqrt(2)*(-2*I*(2*x + 1)^3*gamma(3/2, 1/2*(2*x + 1)^2)/((2*x + 1)^2)^(3/2) + I*sqrt(pi)*(2*x + 1)*(erf(sqrt(1/2)*sqrt((2*x + 1)^2)) - 1)/sqrt((2*x + 1)^2) + 2*I*sqrt(2)*e^(-1/2*(2*x + 1)^2))*e^(1/2) + 3/4*I*sqrt(2)*(-I*sqrt(pi)*(2*x + 1)*(erf(sqrt(1/2)*sqrt((2*x + 1)^2)) - 1)/sqrt((2*x + 1)^2) - I*sqrt(2)*e^(-1/2*(2*x + 1)^2))*e^(1/2)",
+   "class": "special",
+   "derivative": "ok",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  }
+ },
+ {
+  "name": "fam_107",
+  "integrand": "(12*x**2 + 19*x + 8)*exp(4*x)/(x**3 + 2*x**2 + x)",
+  "g": "2*x",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral((12*x**2 + 19*x + 8)*exp(4*x)/(x*(x + 1)**2), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral((12*x**2*exp(4*x) + 19*x*exp(4*x) + 8*exp(4*x))/(x**3 + 2*x**2 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^(4*x)*(13*x+8))/(x^4+3*x^3+3*x^2+x),x)+(%e^(4*x)*(6*x+11))/(2*x^2+4*x+2)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "(exp(4*x)+(8*x+8)*Ei(4*x))/(x+1)",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "integrate((12*x^2 + 19*x + 8)*e^(4*x)/((x + 1)^2*x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_108",
+  "integrand": "(2*x**2 + 2)*exp(2*x)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "2": "solution"
+  },
+  "primitive": "(x**2 - x + 3/2)*exp(2*x)",
+  "sympy": {
+   "answer": "(2*x**2 - 2*x + 3)*exp(2*x)/2",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(2*x**2 - 2*x + 3)*exp(2*x)/2",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(2*x)*(2*x^2-2*x+1))/2+%e^(2*x)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((2*x^2+(-2)*x+3)*exp(2*x))/2",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "1/2*(2*x^2 - 2*x + 1)*e^(2*x) + e^(2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_109",
+  "integrand": "(4*x**2 - 4*x - 2)*exp(2*x**2)/(x**3 - 3*x**2 + 3*x - 1)",
+  "g": "-x**2",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution"
+  },
+  "primitive": "exp(2*x**2)/(x**2 - 2*x + 1)",
+  "sympy": {
+   "answer": "exp(2*x**2)/(x**2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "exp(2*x**2)/(x**2 - 2*x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[%e^(2*x^2)/(x^2-2*x+1)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "exp(2*x^2)/(x^2+(-2)*x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "e^(2*x^2)/(x^2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_110",
+  "integrand": "(-x**7 - 3*x**5 + 4*x**4 - 5*x**3 - 8*x**2 + 5*x + 4)*exp(x**2/2)/(x**6 + 3*x**4 + 3*x**2 + 1)",
+  "g": "x**2/2",
+  "elementary": true,
+  "certificates": {
+   "1": "solution"
+  },
+  "primitive": "(-x**4 - 2*x**2 + 4*x - 3)*exp(x**2/2)/(x**4 + 2*x**2 + 1)",
+  "sympy": {
+   "answer": "(-x**4 - 2*x**2 + 4*x - 3)*exp(x**2/2)/(x**4 + 2*x**2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-x**4 - 2*x**2 + 4*x - 3)*exp(x**2/2)/(x**4 + 2*x**2 + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%e^(x^2/2)*(x^4+2*x^2-4*x+3))/(x^4+2*x^2+1))]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(((-1)*x^4+(-2)*x^2+4*x+(-3))*exp((x^2)/2))/(x^4+2*x^2+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-(x^4 + 2*x^2 - 4*x + 3)*e^(1/2*x^2)/(x^4 + 2*x^2 + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_111",
+  "integrand": "exp(-x**2)/(x**2 + x)",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "-1": "simple_pole"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "Integral(exp(-x**2)/(x*(x + 1)), x)",
+   "class": "unevaluated"
+  },
+  "sympy_risch": {
+   "answer": "Integral(exp(-x**2)/(x**2 + x), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate(%e^-x^2/(x^2+x),x)]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(exp((-1)*x^2)/(x^2+x),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "integrate(e^(-x^2)/((x + 1)*x), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_112",
+  "integrand": "3*exp(3*x)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "3": "solution"
+  },
+  "primitive": "exp(3*x)",
+  "sympy": {
+   "answer": "exp(3*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "exp(3*x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[%e^(3*x)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "exp(3*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "e^(3*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_113",
+  "integrand": "(2*x**2 - 4*x + 4)*exp(-2*x)",
+  "g": "2*x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "(-x**2 + x - 3/2)*exp(-2*x)",
+  "sympy": {
+   "answer": "(-2*x**2 + 2*x - 3)*exp(-2*x)/2",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-2*x**2 + 2*x - 3)*exp(-2*x)/2",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%e^-(2*x)*(2*x^2+2*x+1))/2)+%e^-(2*x)*(2*x+1)-2*%e^-(2*x)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(((-2)*x^2+2*x+(-3))*exp((-2)*x))/2",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-1/2*(2*x^2 + 2*x + 1)*e^(-2*x) + (2*x + 1)*e^(-2*x) - 2*e^(-2*x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_114",
+  "integrand": "(2*x + 2)*exp(-2*x**2)/x**3",
+  "g": "x**2",
+  "elementary": false,
+  "certificates": {
+   "-2": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "-2*Ei(2*x**2*exp_polar(I*pi)) - 2*sqrt(2)*sqrt(pi)*erf(sqrt(2)*x) - 2*exp(-2*x**2)/x - exp(-2*x**2)/x**2",
+   "class": "special",
+   "derivative": "unchecked: NameError"
+  },
+  "sympy_risch": {
+   "answer": "Integral((2*x*exp(-2*x**2) + 2*exp(-2*x**2))/x**3, x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "[-((sqrt(2)*gamma_incomplete(-(1/2),2*x^2)*abs(x))/x)-2*gamma_incomplete(-1,2*x^2)]",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((-4)*x^2*erf(x*2^(1/2))*pi()^(1/2)+(((-2)*x+(-1))*2^(1/2)*exp((-2)*x^2)+(-2)*x^2*2^(1/2)*Ei((-2)*x^2)))/(x^2*2^(1/2))",
+   "class": "special",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-sqrt(2)*sqrt(x^2)*gamma(-1/2, 2*x^2)/x - 2*gamma(-1, 2*x^2)",
+   "class": "special",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_115",
+  "integrand": "(-12*x**3 - 2*x**2 + 7*x - 3)*exp(-2*x**2 - 2*x)/(x**3 - 3*x**2 + 3*x - 1) + (-8*x**3 + 2*x + 2)*exp(-x**2 - x)/x**2",
+  "g": "x**2 + x",
+  "elementary": true,
+  "certificates": {
+   "-2": "solution",
+   "-1": "solution"
+  },
+  "primitive": "(3*x + 2)*exp(-2*x**2 - 2*x)/(x**2 - 2*x + 1) + (4*x - 2)*exp(-x**2 - x)/x",
+  "sympy": {
+   "answer": "((3*x**2 + 2*x)*exp(-2*x**2 - 2*x) + (4*x**3 - 10*x**2 + 8*x - 2)*exp(-x**2 - x))/(x**3 - 2*x**2 + x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "((3*x**2 + 2*x)*exp(-2*x**2 - 2*x) + (4*x**3 - 10*x**2 + 8*x - 2)*exp(-x**2 - x))/(x**3 - 2*x**2 + x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^(-(2*x^2)-2*x)*(3*x+2))/(x^2-2*x+1)+(%e^(-x^2-x)*(4*x-2))/x]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((3*x^2+2*x)*exp((-1)*x^2+(-1)*x)^2+(4*x^3+(-10)*x^2+8*x+(-2))*exp((-1)*x^2+(-1)*x))/(x^3+(-2)*x^2+x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "2*(2*x - 1)*e^(-x^2 - x)/x + (3*x + 2)*e^(-2*x^2 - 2*x)/(x^2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_116",
+  "integrand": "(x**4 + 3*x**3 + 2*x**2 - 3*x - 1)*exp(-x)/(x**4 + 2*x**3 + x**2)",
+  "g": "x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "(-x**2 - 2*x + 1)*exp(-x)/(x**2 + x)",
+  "sympy": {
+   "answer": "(-x**2 - 2*x + 1)*exp(-x)/(x**2 + x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-x**2 - 2*x + 1)*exp(-x)/(x**2 + x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[-((%e^-x*(x^2+2*x-1))/(x^2+x))]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "(((-1)*x^2+(-2)*x+1)*exp((-1)*x))/(x^2+x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-(x^2 + 2*x - 1)*e^(-x)/(x^2 + x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_117",
+  "integrand": "(4*x - 2)*exp(x**2) + (2*x**2 + 2)*exp(-2*x**2)/(x**3 + x**2)",
+  "g": "-x**2",
+  "elementary": false,
+  "certificates": {
+   "2": "simple_pole",
+   "-1": "degree"
+  },
+  "primitive": null,
+  "sympy": {
+   "answer": "TIMEOUT",
+   "class": "failed"
+  },
+  "sympy_risch": {
+   "answer": "Integral((4*x**4*exp(3*x**2) + 2*x**3*exp(3*x**2) - 2*x**2*exp(3*x**2) + 2*x**2 + 2)/(x**3*exp(2*x**2) + x**2*exp(2*x**2)), x)",
+   "claims_nonelementary": true
+  },
+  "maxima": {
+   "answer": "['integrate((%e^-(2*x^2)*(2*x+3))/(2*x^4+4*x^3+2*x^2),x)+%i*sqrt(%pi)*erf(%i*x)-%e^-(2*x^2)/(2*x^2+2*x)+2*%e^x^2]",
+   "class": "unevaluated"
+  },
+  "fricas": {
+   "answer": "integral(((4*x^4+2*x^3+(-2)*x^2)*exp(x^2)+(2*x^2+2)*exp((-2)*x^2))/(x^3+x^2),x::Symbol)",
+   "class": "unevaluated"
+  },
+  "sage": {
+   "answer": "2*integrate(2*x^4*e^(3*x^2)/(x^3*e^(2*x^2) + x^2*e^(2*x^2)), x) + 2*integrate(x^3*e^(3*x^2)/(x^3*e^(2*x^2) + x^2*e^(2*x^2)), x) + 2*integrate(-x^2*e^(3*x^2)/(x^3*e^(2*x^2) + x^2*e^(2*x^2)), x) + 2*integrate(x^2/(x^3*e^(2*x^2) + x^2*e^(2*x^2)), x) + 2*integrate(1/(x^3*e^(2*x^2) + x^2*e^(2*x^2)), x)",
+   "class": "unevaluated"
+  }
+ },
+ {
+  "name": "fam_118",
+  "integrand": "(-4*x**4 - 2*x**3 + 2*x + 1)*exp(-x**2)/(x**4 + 2*x**3 + x**2)",
+  "g": "x**2",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "(2*x - 1)*exp(-x**2)/(x**2 + x)",
+  "sympy": {
+   "answer": "(2*x - 1)*exp(-x**2)/(x**2 + x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(2*x - 1)*exp(-x**2)/(x**2 + x)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "[(%e^-x^2*(2*x-1))/(x^2+x)]",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "fricas": {
+   "answer": "((2*x+(-1))*exp((-1)*x^2))/(x^2+x)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "(2*x - 1)*e^(-x^2)/(x^2 + x)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ },
+ {
+  "name": "fam_119",
+  "integrand": "(-x**5 + 3*x**4 - 3*x**3 + 3*x**2 - 4*x - 2)*exp(x)/(x**3 - 3*x**2 + 3*x - 1)",
+  "g": "-x",
+  "elementary": true,
+  "certificates": {
+   "-1": "solution"
+  },
+  "primitive": "(-x**4 + 4*x**3 - 7*x**2 + 8*x - 2)*exp(x)/(x**2 - 2*x + 1)",
+  "sympy": {
+   "answer": "(-x**4 + 4*x**3 - 7*x**2 + 8*x - 2)*exp(x)/(x**2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sympy_risch": {
+   "answer": "(-x**4 + 4*x**3 - 7*x**2 + 8*x - 2)*exp(x)/(x**2 - 2*x + 1)",
+   "claims_nonelementary": false
+  },
+  "maxima": {
+   "answer": "['integrate((%e^x*(4*x-10))/(x^4-4*x^3+6*x^2-4*x+1),x)-(%e^x*(x^5-5*x^4+11*x^3-15*x^2+10*x))/(x^3-3*x^2+3*x-1)+(2*%e*expintegral_e(3,1-x))/(x-1)^2]",
+   "class": "unevaluated",
+   "flag": "elementary primitive exists; not returned in elementary form"
+  },
+  "fricas": {
+   "answer": "(((-1)*x^4+4*x^3+(-7)*x^2+8*x+(-2))*exp(x))/(x^2+(-2)*x+1)",
+   "class": "elementary",
+   "derivative": "ok"
+  },
+  "sage": {
+   "answer": "-(x^4 - 4*x^3 + 7*x^2 - 8*x + 2)*e^x/(x^2 - 2*x + 1)",
+   "class": "elementary",
+   "derivative": "ok"
+  }
+ }
+]

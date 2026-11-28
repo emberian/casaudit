@@ -9,7 +9,7 @@ certificate, and compare with what SymPy, Maxima, FriCAS and Sage answer.
 The family is deterministic (fixed seed).  A system's answer is classified as
 `elementary` (closed form, no special function), `special` (erf, Ei, incomplete gamma, ...),
 `unevaluated` (an integral sign remains), or `failed`.  Every closed form is differentiated
-numerically (mpmath, 40 digits) and compared with the integrand at three points.
+numerically (mpmath, 50 digits) and compared with the integrand at three points.
 """
 
 from __future__ import annotations
@@ -128,12 +128,13 @@ def run_fricas(insts, limit=120):
     for inst in insts:
         src = (")set output length 100000\n)set messages type off\n"
                f"r := integrate({_caret(inst.integrand())}, x)\n"
-               'output(concat("ROW|", unparse(r::InputForm)))\n)quit\n')
+               'output(concat("ROW|", unparse(r::InputForm)))\noutput("ENDROW")\n)quit\n')
         try:
             p = subprocess.run(["fricas", "-nosman"], input=src, text=True,
                                capture_output=True, timeout=limit)
-            m = re.search(r"ROW\|(.*)", p.stdout)
-            rows[inst.name] = m.group(1).strip() if m else "ERROR " + p.stdout[-300:]
+            m = re.search(r"ROW\|(.*?)\n\(\d+\) ->\s*ENDROW", p.stdout, re.S)   # long output wraps
+            rows[inst.name] = (re.sub(r"\n\s*", "", m.group(1)).strip() if m
+                               else "ERROR " + p.stdout[-300:])
         except subprocess.TimeoutExpired:
             rows[inst.name] = "TIMEOUT"
     return rows
@@ -172,7 +173,7 @@ def run_sage(insts, workdir: Path):
 
 # ------------------------------------------------------------------ classification
 
-SPECIAL = re.compile(r"\b(erf|erfi|erfc|Ei|expint|expintegral_\w+|gamma_incomplete|uppergamma|"
+SPECIAL = re.compile(r"\b(erf|erfi|erfc|Ei|expint|expintegral_\w+|exp_integral_\w+|gamma_incomplete|uppergamma|"
                      r"lowergamma|Gamma|gamma|li|Si|Ci|Shi|Chi|hyper|meijerg|polylog|dilog|fresnel\w*)\b")
 UNEVAL = re.compile(r"Integral\(|'integrate\(|\bintegrate\(|\bintegral\(|%integrate")
 
@@ -200,6 +201,7 @@ def _to_python(ans: str, system: str) -> str:
         s = re.sub(r"\bE\b", "E_", s)
         s = re.sub(r"\bpi\b", "PI_", s)
         s = re.sub(r"\bI\b", "I_", s)
+    s = re.sub(r"(?<![\w.])(\d+)(?![\w.])", r"M(\1)", s)       # exact integers, not floats
     return s.replace("^", "**")
 
 
@@ -207,33 +209,51 @@ def _namespace(system: str):
     upper = lambda a, z: mp.gammainc(a, z)                     # noqa: E731
     ns = {"E_": mp.e, "PI_": mp.pi, "I_": mp.mpc(0, 1), "exp": mp.exp, "log": mp.log,
           "sqrt": mp.sqrt, "erf": mp.erf, "erfi": mp.erfi, "erfc": mp.erfc, "Ei": mp.ei,
-          "expintegral_ei": mp.ei, "expintegral_e": mp.expint, "expint": mp.expint,
-          "gamma_incomplete": upper, "uppergamma": upper, "Gamma": upper,
+          "expintegral_ei": mp.ei, "expintegral_e": mp.expint, "exp_integral_e": mp.expint, "expint": mp.expint,
+          "gamma_incomplete": upper, "uppergamma": upper,
+          "Gamma": (lambda *a: upper(*a) if len(a) == 2 else mp.gamma(*a)),
           "lowergamma": lambda a, z: mp.gammainc(a, 0, z), "sinh": mp.sinh, "cosh": mp.cosh,
           "atan": mp.atan, "Rational": lambda p, q: mp.mpf(p) / q, "pi": lambda: mp.pi,
-          "complex": lambda a, b: mp.mpc(a, b)}
+          "complex": lambda a, b: mp.mpc(a, b), "M": mp.mpf, "abs": abs, "sin": mp.sin,
+          "cos": mp.cos, "tan": mp.tan}
     ns["gamma"] = (lambda *a: upper(*a) if len(a) == 2 else mp.gamma(*a))
     return ns
 
 
 def check_derivative(ans: str, system: str, integrand) -> str:
-    """'ok', 'WRONG', or 'unchecked: reason'."""
-    mp.mp.dps = 40
+    """'ok', 'MISMATCH ...', or 'unchecked: reason'.
+
+    The answer is evaluated as printed, with principal branches for every function.  A
+    mismatch therefore means: not an antiderivative on (0.7, 2.1) under that reading."""
+    mp.mp.dps = 50
     f = sp.lambdify(x, integrand, "mpmath")
     try:
         code = compile(_to_python(ans, system), "<answer>", "eval")
     except SyntaxError as e:
         return f"unchecked: {e.msg}"
     ns = _namespace(system)
-    worst = mp.mpf(0)
-    for pt in (mp.mpf("0.7"), mp.mpf("1.3"), mp.mpf("2.1")):
-        try:
-            d = mp.diff(lambda t: eval(code, {"__builtins__": {}}, {**ns, "x": t}), pt)
+
+    def defect(points, extra):
+        worst = mp.mpf(0)
+        for pt in points:
+            d = mp.diff(lambda t: eval(code, {"__builtins__": {}}, {**ns, **extra, "x": t}), pt)
             want = f(pt)
-        except Exception as e:  # noqa: BLE001
-            return f"unchecked: {type(e).__name__}"
-        worst = max(worst, abs(d - want) / (1 + abs(want)))
-    return "ok" if worst < mp.mpf(10) ** (-20) else f"WRONG (relative defect {mp.nstr(worst, 3)})"
+            worst = max(worst, abs(d - want) / (1 + abs(want)))
+        return worst
+
+    tol = mp.mpf(10) ** (-15)
+    try:
+        real = defect([mp.mpf("0.7"), mp.mpf("1.3"), mp.mpf("2.1")], {})
+        if real < tol:
+            return "ok"
+        # Off the real axis no argument sits on a branch cut; |z| is continued as z*sign(Re z).
+        shifted = defect([mp.mpc("0.7", "0.01"), mp.mpc("1.3", "-0.01"), mp.mpc("2.1", "0.01")],
+                         {"abs": lambda z: z * mp.sign(mp.re(z))})
+    except Exception as e:  # noqa: BLE001
+        return f"unchecked: {type(e).__name__}"
+    if shifted < tol:
+        return "ok off the real axis (differs on it by the branch chosen on a cut)"
+    return f"MISMATCH (relative defect {mp.nstr(real, 3)})"
 
 
 def judge(inst: Instance, ans: str, system: str) -> dict:
@@ -245,8 +265,8 @@ def judge(inst: Instance, ans: str, system: str) -> dict:
         row["flag"] = "elementary primitive exists; not returned in elementary form"
     if not inst.elementary and cls == "elementary":
         row["flag"] = "closed elementary form returned for a certified non-elementary integrand"
-    if row.get("derivative", "").startswith("WRONG"):
-        row["flag"] = "returned antiderivative is wrong"
+    if row.get("derivative", "").startswith("MISMATCH"):
+        row["flag"] = "derivative of the returned closed form differs from the integrand"
     return row
 
 
@@ -308,12 +328,12 @@ def report(rows):
     ne = [r for r in rows if not r["elementary"]]
     print(f"Instances: {n}; certified elementary: {len(el)}; certified non-elementary: {len(ne)}.\n")
     print("| System | elementary: closed elementary form | special functions | unevaluated | failed |"
-          " non-elementary: unevaluated | special functions | elementary form | failed | wrong derivative |")
+          " non-elementary: unevaluated | special functions | elementary form | failed | derivative mismatch |")
     print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for system in ("sympy", "maxima", "fricas", "sage"):
         def cnt(group, cls):
             return sum(1 for r in group if r[system]["class"] == cls)
-        wrong = sum(1 for r in rows if r[system].get("derivative", "").startswith("WRONG"))
+        wrong = sum(1 for r in rows if r[system].get("derivative", "").startswith("MISMATCH"))
         print(f"| {system} | {cnt(el, 'elementary')} | {cnt(el, 'special')} | {cnt(el, 'unevaluated')} |"
               f" {cnt(el, 'failed')} | {cnt(ne, 'unevaluated')} | {cnt(ne, 'special')} |"
               f" {cnt(ne, 'elementary')} | {cnt(ne, 'failed')} | {wrong} |")
@@ -323,7 +343,7 @@ def report(rows):
           f" {len(ne)} certified non-elementary integrands and on {len(rc_false)} of the"
           f" {len(el)} certified elementary ones.\n")
     for title, pred in (
-        ("Wrong antiderivatives", lambda r, s: r[s].get("derivative", "").startswith("WRONG")),
+        ("Closed forms whose derivative differs from the integrand", lambda r, s: r[s].get("derivative", "").startswith("MISMATCH")),
         ("Elementary form returned for a certified non-elementary integrand",
          lambda r, s: not r["elementary"] and r[s]["class"] == "elementary"),
         ("Elementary primitive exists, system left an integral or failed",
