@@ -1,4 +1,5 @@
 import CasAudit.Liouville.PolynomialPart
+import Mathlib.Tactic.LinearCombination
 import LeanCert.Tactic.Verification
 
 /-! # Rational Risch obstructions over an arbitrary characteristic-zero constant field -/
