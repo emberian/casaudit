@@ -102,8 +102,11 @@ def _prepare_envs(expr: Expr, envs: list[dict[str, ComplexRat]]) -> list[dict]:
 def _decimal_pair_disjoint_from_acb(re_s: str, im_s: str, true_ball: flint.acb, tol: str = "1e-10") -> bool:
     with flint.ctx.workprec(256):
         try:
-            rb = flint.arb(re_s) + flint.arb(0, tol)
-            ib = flint.arb(im_s) + flint.arb(0, tol)
+            scale = abs(true_ball).upper()
+            rel_tol = scale * flint.arb("1e-25")
+            rad = rel_tol if rel_tol > flint.arb(tol) else flint.arb(tol)
+            rb = flint.arb(re_s) + flint.arb(0, rad)
+            ib = flint.arb(im_s) + flint.arb(0, rad)
             cand = flint.acb(rb, ib)
         except Exception:
             return False
@@ -330,7 +333,7 @@ def run_bounded(sec, thunk):
 
 from sage.all import (
     SR, QQ, CC, ComplexField, I, pi, forget, assume,
-    sqrt, exp, log, arg, abs, conjugate, real_part, imag_part,
+    sqrt, exp, log, arg, conjugate, real_part, imag_part,
     sin, cos, tan, arcsin, arccos, arctan, sinh, cosh, tanh, arcsinh, arccosh, arctanh,
 )
 import sage.version
@@ -499,8 +502,6 @@ def run_maxima_batch(
     ops = [
         ("auto", "e_in"),
         ("ratsimp", "ratsimp(e_in)"),
-        ("rootscontract", "rootscontract(e_in)"),
-        ("logcontract", "logcontract(e_in)"),
         ("trigsimp", "trigsimp(e_in)"),
         ("trigreduce", "trigreduce(e_in)"),
         ("rectform", "rectform(e_in)"),
@@ -618,7 +619,6 @@ def run_giac_batch(
         ("auto", "e_in"),
         ("simplify", "simplify(e_in)"),
         ("normal", "normal(e_in)"),
-        ("lncollect", "lncollect(e_in)"),
         ("trigsimplify", "trigsimplify(e_in)"),
         ("ratnormal", "ratnormal(e_in)"),
     ]
@@ -656,8 +656,7 @@ def run_giac_batch(
                 )
                 lines.append(
                     f"vv := evalf(subst(eo, {subs_vars}, {subs_vals}), 35);"
-                    f'printf("GIAC" + "_ROW|{c.case_id}|{op_name}|{idx}|%s|%s|%s\\n", '
-                    f"string(eo), string(re(vv)), string(im(vv)));"
+                    f'print("GIAC_ROW|{c.case_id}|{op_name}|{idx}|" + string(eo) + "|" + string(re(vv)) + "|" + string(im(vv)));'
                 )
 
     proc = subprocess.run(
@@ -672,7 +671,7 @@ def run_giac_batch(
     seen_op: set[tuple[str, str]] = set()
     out: list[Discrepancy] = []
     for raw_line in proc.stdout.splitlines():
-        sline = raw_line.strip()
+        sline = raw_line.strip().strip('"')
         if not sline.startswith("GIAC_ROW|"):
             continue
         parts = sline.split("|")

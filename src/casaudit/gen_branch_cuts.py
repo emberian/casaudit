@@ -195,7 +195,7 @@ def main() -> None:
         if name not in wanted:
             continue
         hits = fn(cases, wb)
-        print(f"[{name}] {len(hits)} certified discrepancies across {len(cases)} generated cases", flush=True)
+        print(f"[{name}] {len(hits)} candidate discrepancies across {len(cases)} generated cases", flush=True)
         for h in hits:
             all_hits.append(
                 {
