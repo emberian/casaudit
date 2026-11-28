@@ -217,11 +217,11 @@ def to_sage_str(e: Expr) -> str:
     if op == "div":
         return f"({to_sage_str(a[0])} / {to_sage_str(a[1])})"
     if op == "pow_int":
-        return f"(({to_sage_str(a[0])}) ^ ({a[1]}))"
+        return f"(({to_sage_str(a[0])}) ** ({a[1]}))"
     if op == "pow_rat":
-        return f"(({to_sage_str(a[0])}) ^ (QQ({a[1]})/QQ({a[2]})))"
+        return f"(({to_sage_str(a[0])}) ** (QQ({a[1]})/QQ({a[2]})))"
     if op == "cpow":
-        return f"(({to_sage_str(a[0])}) ^ ({to_sage_str(a[1])}))"
+        return f"(({to_sage_str(a[0])}) ** ({to_sage_str(a[1])}))"
     sage_fn = {
         "sqrt": "sqrt", "exp": "exp", "log": "log", "arg": "arg", "abs": "abs",
         "conj": "conjugate", "re": "real_part", "im": "imag_part",
