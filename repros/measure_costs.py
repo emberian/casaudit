@@ -136,16 +136,24 @@ def runners(reps, systems):
     envs = {c.case_id: build_witness_envs(c) for c in cases}
     result = {}
     for system in systems:
-        samples, counts = [], []
+        samples, counts, errors = [], [], []
         run = getattr(batch, "run_" + system + "_batch")
         for i in range(reps + 1):
+            count, error = None, None
             start = perf_counter_ns()
-            hits = run(cases, envs)
+            try:
+                count = len(run(cases, envs))
+            except (RuntimeError, subprocess.TimeoutExpired) as exc:
+                error = type(exc).__name__
             elapsed = perf_counter_ns() - start
             if i:
                 samples.append(elapsed / len(cases))
-                counts.append(len(hits))
-        result[system + "_runner_submitted"] = dict(summarize(samples), hit_counts=counts)
+                counts.append(count)
+                errors.append(error)
+            elif error:
+                print(f"{system} warmup ended with {error}", file=sys.stderr, flush=True)
+        result[system + "_runner_submitted"] = dict(summarize(samples), hit_counts=counts,
+                                                    batch_errors=errors)
         print(f"Measured {system} generator batches", file=sys.stderr, flush=True)
     return result
 
