@@ -38,6 +38,12 @@ Subtract the right side for each polynomial logarithmic derivative. Its leading 
 
 The classical proof treats the finite poles by factoring logarithmic derivatives and comparing pole orders at each irreducible polynomial. Rosenlicht states the elementary-tower theorem on p. 968 and proves the two transcendental steps on pp. 969–970. [Rosenlicht, *Integration in Finite Terms*, 1972](https://doi.org/10.1080/00029890.1972.11993166)
 
+## Finite poles and the original primitive
+
+Fix a monic irreducible $p$. For $p\nmid Dp$, differentiating a pole of order $m>0$ produces a pole of order exactly $m+1$, whereas each logarithmic derivative has pole order at most one. Thus the denominator of the primitive has no such factor. The signed multiplicities of $p$ in the logarithmic arguments also sum to zero when weighted by the coefficients of the representation. The formal proof uses the reduced denominator to express regularity at $p$. [Pole order and residue cancellation](../lean/CasAudit/Liouville/PoleReduction.lean)
+
+In a primitive adjunction, every monic irreducible satisfies $p\nmid Dp$. In an exponential adjunction, a monic polynomial dividing its differential must equal $t^{\deg p}$. Indeed, $p/t^{\deg p}$ has derivative zero and therefore lies in the base. This leaves only $p=t$ as a possible denominator factor, giving a Laurent polynomial. For a base-field integrand, the original rational part has the form $ct+d$ with $Dc=0$ in the primitive case and belongs to the base in the exponential case. [Special irreducibles](../lean/CasAudit/Liouville/Poles.lean) · [Reduction theorems](../lean/CasAudit/Liouville/PoleReduction.lean)
+
 ## Constant fields and obstructions
 
 In $k(x)$, logarithmic derivatives have zero polynomial part. Thus no nonzero integer multiple of either $2x$ or $1$ can be a logarithmic derivative. This checks every integer resonance. A constant in the exponential field must then have signed degree zero in $t$. Its leading coefficient is constant, and subtracting that coefficient leaves a strictly proper constant. Any nonzero such remainder would have negative signed degree, contradicting the same degree-zero result. [Constant-field proofs](../lean/CasAudit/Liouville/Constants.lean)
