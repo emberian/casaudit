@@ -1,0 +1,17 @@
+name = "CasAudit"
+version = "0.1.0"
+defaultTargets = ["CasAudit"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "CasAudit"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[require]]
+name = "LeanCert"
+git = "https://github.com/alerad/leancert"
+rev = "1aefac6670803b7b2dd384dd081c3740ecdfeb69"

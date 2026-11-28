@@ -1,0 +1,9 @@
+/.lake/
+/lean/.lake/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+/scratch/
+/runs/
+.DS_Store
