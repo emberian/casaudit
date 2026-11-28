@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone reproducer for confirmed CAS wrong answers F01-F25.
+"""Standalone reproducer for confirmed CAS wrong answers F01-F28.
 
 Checks each finding against both:
 1. The live target CAS binary (SymPy, SageMath, FriCAS, Maxima, Giac) on PATH, and
@@ -8,6 +8,7 @@ Checks each finding against both:
 
 from __future__ import annotations
 import argparse
+import ast
 from fractions import Fraction
 import json
 import os
@@ -67,6 +68,50 @@ def ivp_residual(emitted):
     residual = sp.diff(y, x) - 2*y*(x*sp.sqrt(y) - 1)
     return eval_disjoint_acb(sympy_to_ir(residual), sympy_to_ir(sp.S.Zero),
                              witness_env({"x": 1})) is not None
+
+
+def certified_floor(x: flint.arb) -> int:
+    """Floor of a real ball, or an error if the ball does not determine it."""
+    n = int(x.mid().floor().unique_fmpz())
+    if not (x > n and x < n + 1):
+        raise ValueError(f"floor not determined by {x}")
+    return n
+
+
+def eval_giac_floor_expr(text: str, z: flint.acb) -> flint.acb:
+    """Enclose a Giac expression in z built from + - * / ^, integers, i, pi and floor.
+
+    Giac's floor acts on each coordinate of a complex number and its power is the principal
+    one; both are checked on the binary in repros/transcripts/F26-giac-asin-sin.txt.
+    """
+    names = {"z": z, "i": flint.acb(0, 1), "pi": flint.acb.pi()}
+
+    def ev(node):
+        if isinstance(node, ast.Constant) and type(node.value) is int:
+            return flint.acb(node.value)
+        if isinstance(node, ast.Name) and node.id in names:
+            return names[node.id]
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -ev(node.operand)
+        if isinstance(node, ast.BinOp):
+            a, b = ev(node.left), ev(node.right)
+            if isinstance(node.op, ast.Add):
+                return a + b
+            if isinstance(node.op, ast.Sub):
+                return a - b
+            if isinstance(node.op, ast.Mult):
+                return a * b
+            if isinstance(node.op, ast.Div):
+                return a / b
+            if isinstance(node.op, ast.Pow):
+                return a ** b
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == "floor" and len(node.args) == 1 and not node.keywords):
+            w = ev(node.args[0])
+            return flint.acb(certified_floor(w.real), certified_floor(w.imag))
+        raise ValueError(f"unsupported Giac syntax: {ast.dump(node)}")
+
+    return ev(ast.parse(text.replace("^", "**"), mode="eval").body)
 
 
 def check_sympy() -> list[tuple[str, bool, str]]:
@@ -135,6 +180,26 @@ def check_sympy() -> list[tuple[str, bool, str]]:
         o23 = sp.integrate(1 / (x - a_u) ** 2, (x, 0, 2))
         ok23 = (o23.subs(a_u, 1) == -2) and (sp.integrate(1 / (x - 1) ** 2, (x, 0, 2)) == sp.oo)
         results.append(("F23 SymPy integrate(1/(x-a)^2, (x,0,2))", ok23, f"out={o23}"))
+
+        # F28: integrate(x**a*x**b, (x, 0, 1)) with unrestricted symbols
+        x_u, b_u = sp.Symbol("x"), sp.Symbol("b")
+        o28 = sp.integrate(x_u ** a_u * x_u ** b_u, (x_u, 0, 1))
+        first = o28.args[0] if isinstance(o28, sp.Piecewise) else None
+        at_witness = o28.subs({a_u: 0, b_u: -2})
+        ground = sp.integrate(x_u ** 0 * x_u ** -2, (x_u, 0, 1))
+        # Independent check: the truncated integral of x^(0-2) over [2^-30, 1] is 2^30 - 1.
+        truncated = flint.acb.integral(lambda t, _: t ** (-2), flint.arb(2) ** (-30), 1)
+        ok28 = (
+            first is not None
+            and first.expr == 1 / (a_u + b_u + 1)
+            and first.cond == sp.Ne(a_u, -b_u - 1)
+            and at_witness == -1
+            and ground == sp.oo
+            and bool(truncated.real > 10 ** 9)
+        )
+        results.append(("F28 SymPy integrate(x^a*x^b, (x,0,1))", ok28,
+                        f"out={o28}, at a=0,b=-2: {at_witness}, ground={ground}, "
+                        f"integral over [2^-30,1]={truncated.real}"))
 
     return results
 
@@ -273,11 +338,47 @@ assume(z, complex);
 ["GI13",trigsimplify(2*cos(x)+i*sin(x))];
 ["GI14",sqrt(1+cos(z))];
 ["GI15",ln(2^(i*x))];
+["GI26",asin(sin(z))];
+["GI26G",evalf(sin(asin(sin(1+4*i))))-evalf(sin(1+4*i))];
+["GI27",integrate(1/(x-1),x,0,2)];
+["GI27N",integrate(1/x,x,-1,2)];
 """
     raw = run_cmd([icas_bin], stdin=script, timeout=90)
     # Piped icas echoes commands with numbered prompts. Only bare result vectors match.
-    kv = dict(re.findall(r'^\["(GI\d+)",(.+)\]\s*$', raw, re.MULTILINE))
+    kv = dict(re.findall(r'^\["(GI\d+[A-Z]?)",(.+)\]\s*$', raw, re.MULTILINE))
+
+    # F26: enclose the printed formula at z = 1+4i and compare with the principal asin(sin(z)).
+    z26 = flint.acb(1, 4)
+    true26 = z26.sin().asin()
+    giac26 = eval_giac_floor_expr(kv["GI26"], z26)
+    ok26 = (
+        true26.is_finite() and giac26.is_finite() and not true26.overlaps(giac26)
+        and true26.contains(z26)
+        # No branch of the inverse sine: the sine of the returned value is not sin(z).
+        and not giac26.sin().overlaps(z26.sin())
+    )
+
+    # F27: Giac prints 0. The one-sided truncations of the integral are log(eps) and grow
+    # without bound; the symmetric pair cancels and an asymmetric pair gives -log(2).
+    def inv(t, _):
+        return 1 / (t - 1)
+    eps = [flint.arb(2) ** (-k) for k in (10, 20, 40)]
+    left = [flint.acb.integral(inv, 0, 1 - e).real for e in eps]
+    sym = flint.acb.integral(inv, 0, 1 - eps[1]) + flint.acb.integral(inv, 1 + eps[1], 2)
+    asym = flint.acb.integral(inv, 0, 1 - eps[1]) + flint.acb.integral(inv, 1 + 2 * eps[1], 2)
+    ok27 = (
+        kv["GI27"].strip() == "0"
+        and all(bool(v < -6.9 * (i + 1)) for i, v in enumerate(left))
+        and sym.contains(0)
+        and (asym.real + flint.arb(2).log()).contains(0) and not asym.contains(0)
+    )
     return [
+        ("F26 Giac asin(sin(z)), complex mode", ok26,
+         f"out={kv['GI26']}, at z=1+4i: {giac26} vs principal {true26}; "
+         f"sin(exact ground result)-sin(z)={kv['GI26G']}"),
+        ("F27 Giac integrate(1/(x-1),x,0,2)", ok27,
+         f"out={kv['GI27']}; one-sided truncations {[str(v) for v in left]}; "
+         f"symmetric {sym.real}, asymmetric {asym.real}; integrate(1/x,x,-1,2)={kv['GI27N']}"),
         rewrite("F07 Giac simplify(ln(z^2)-2*ln(z))", "ln(z^2)-2*ln(z)", kv["GI07"], z=(-2, 1)),
         rewrite("F12 Giac ln(1/x)", "ln(1/x)", kv["GI12"], x=-2),
         rewrite("F13 Giac trigsimplify(2*cos(x)+i*sin(x))", "2*cos(x)+i*sin(x)", kv["GI13"], x=0),
