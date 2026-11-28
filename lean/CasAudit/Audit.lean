@@ -23,6 +23,7 @@ import CasAudit.Liouville.Certificates
 import CasAudit.Liouville.ExpLaurent
 import CasAudit.Liouville.RischDE
 import CasAudit.Liouville.ExpPoly
+import CasAudit.Liouville.Residue
 import CasAudit.Liouville.Generated.ExpFamily00
 import CasAudit.Liouville.Generated.ExpFamily01
 import CasAudit.Liouville.Generated.ExpFamily02
@@ -166,7 +167,7 @@ private def checkFindingAxioms : Lean.CoreM Unit := do
     `CasAudit.Liouville.Transcendental, `CasAudit.Liouville.PoleReduction,
     `CasAudit.Liouville.Tower, `CasAudit.Liouville.Constants,
     `CasAudit.Liouville.Certificates, `CasAudit.Liouville.ExpLaurent,
-    `CasAudit.Liouville.RischDE, `CasAudit.Liouville.ExpPoly,
+    `CasAudit.Liouville.RischDE, `CasAudit.Liouville.ExpPoly, `CasAudit.Liouville.Residue,
     `CasAudit.Liouville.Generated.ExpFamily00, `CasAudit.Liouville.Generated.ExpFamily01,
     `CasAudit.Liouville.Generated.ExpFamily02, `CasAudit.Liouville.Generated.ExpFamily03,
     `CasAudit.Liouville.Generated.ExpFamily04, `CasAudit.Liouville.Generated.ExpFamily05]

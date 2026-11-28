@@ -22,6 +22,7 @@ import CasAudit.Liouville.Certificates
 import CasAudit.Liouville.ExpLaurent
 import CasAudit.Liouville.RischDE
 import CasAudit.Liouville.ExpPoly
+import CasAudit.Liouville.Residue
 import CasAudit.Liouville.Generated.ExpFamily00
 import CasAudit.Liouville.Generated.ExpFamily01
 import CasAudit.Liouville.Generated.ExpFamily02

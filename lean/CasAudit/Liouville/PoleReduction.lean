@@ -321,6 +321,29 @@ theorem residue_cancellation [CharZero F] (hp : Prime p)
   change RatFunc.C z⁻¹ * (RatFunc.C z * logDeriv (ι p)) ∈ R at hm
   rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ he, map_one, one_mul] at hm
 
+/-- Residue criterion. At a normal prime `p` where the integrand has at most a simple
+pole, subtracting `z p′/p` leaves no pole at `p`, where `z = ∑ cᵢ ordₚ(uᵢ)`. -/
+theorem residue_at_simple_pole [CharZero F] (hp : Prime p)
+    (hx : (RatFunc.X : RatFunc F)′ = ι (affine b s)) (hn : ¬p ∣ implicitDeriv (affine b s) p)
+    {I : Type*} [Fintype I] (c : I → F) (u : I → RatFunc F) (v f : RatFunc F)
+    (hf : ¬p ∣ (ι p * f).denom)
+    (h : f = ∑ i, RatFunc.C (c i) * logDeriv (u i) + v′) :
+    ¬p ∣ (f - RatFunc.C (∑ i, c i * (poleExponent p (u i) : F)) * logDeriv (ι p)).denom := by
+  have hv : ¬p ∣ v.denom := mt (denominator_factor_special_of_simple hp hx c u v f hf h) hn
+  have hr := (regularAt hp).sum_mem (t := Finset.univ) (fun i _ =>
+    (regularAt hp).mul_mem ((regularAt hp).algebraMap_mem (c i))
+      (log_remainder_regular hp hx (u i)))
+  have hsum := (regularAt hp).add_mem hr (deriv_regular hp hx hv)
+  have he : f - RatFunc.C (∑ i, c i * (poleExponent p (u i) : F)) * logDeriv (ι p) =
+      (∑ i, algebraMap F (RatFunc F) (c i) *
+        (logDeriv (u i) - RatFunc.C (poleExponent p (u i) : F) * logDeriv (ι p))) + v′ := by
+    rw [h]
+    simp only [map_sum, Finset.sum_mul, map_mul, mul_sub, ← mul_assoc, RatFunc.algebraMap_eq_C,
+      Finset.sum_sub_distrib]
+    abel
+  rw [he]
+  exact hsum
+
 section Reduction
 variable [CharZero F] [ContainConstants F (RatFunc F)]
 variable {I : Type*} [Fintype I]
@@ -433,6 +456,7 @@ end Base
 #assert_trust kernel exponential_laurent
 #assert_trust kernel log_sum_eq_base_laurent
 #assert_trust kernel rde_pole
+#assert_trust kernel residue_at_simple_pole
 #assert_trust kernel exponential_rational_part_in_base
 
 end CasAudit.Liouville
