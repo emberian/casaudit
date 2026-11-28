@@ -11,6 +11,9 @@ import CasAudit.FriCAS.ElemntryKernel
 import CasAudit.FriCAS.Principal
 import CasAudit.FriCAS.ElemntryTrig
 import CasAudit.FriCAS.ElemntryHyp
+import CasAudit.Maxima.Log
+import CasAudit.Maxima.Power
+import CasAudit.Maxima.Rpart
 import CasAudit.Liouville.DeriveRatFunc
 import CasAudit.Liouville.PolynomialPart
 import CasAudit.Liouville.Poles
@@ -162,6 +165,7 @@ private def checkFindingAxioms : Lean.CoreM Unit := do
     `CasAudit.VenselaarUniqueness, `CasAudit.Findings.SpecBridge,
     `CasAudit.FriCAS.ElemntryKernel, `CasAudit.FriCAS.Principal,
     `CasAudit.FriCAS.ElemntryTrig, `CasAudit.FriCAS.ElemntryHyp,
+    `CasAudit.Maxima.Log, `CasAudit.Maxima.Power, `CasAudit.Maxima.Rpart,
     `CasAudit.Liouville.DeriveRatFunc, `CasAudit.Liouville.PolynomialPart,
     `CasAudit.Liouville.Poles, `CasAudit.Liouville.Risch,
     `CasAudit.Liouville.Transcendental, `CasAudit.Liouville.PoleReduction,

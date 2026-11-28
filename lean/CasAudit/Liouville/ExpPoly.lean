@@ -54,6 +54,14 @@ lemma rde_scale (j : ℤ) (g' S : k[X]) (hS : S = (j : k[X]) * g') :
     (j : RatFunc k) * ι g' = ι S := by
   rw [hS, map_mul, map_intCast]
 
+/-- The two verdicts exclude each other: an integrand with a primitive in the field itself
+cannot satisfy the conclusion of a non-integrability certificate, because the field is an
+elementary extension of itself. So no integrand can receive both kinds of certificate. -/
+theorem verdicts_exclusive {F : Type u} [Field F] [Differential F] (f w : F) (hw : w′ = f) :
+    ¬ ∀ {K : Type u} [Field K] [Differential K] [Algebra F K],
+      IsElementaryExtension F K → ¬ ∃ w : K, w′ = algebraMap F K f :=
+  fun h => h (K := F) IsElementaryExtension.refl ⟨w, by simpa using hw⟩
+
 #assert_trust kernel exp_poly_no_elementary
 #assert_trust kernel exp_poly_antiderivative
 

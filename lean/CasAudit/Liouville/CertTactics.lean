@@ -15,7 +15,13 @@ macro "poly_id" : tactic => `(tactic|
     derivative_natCast, Nat.cast_ofNat, map_ofNat, Nat.add_one_sub_one, Nat.reduceSub,
     pow_one, pow_zero]
    try push_cast
-   try ring))
+   try ring
+   done))
 
 macro "poly_deg_le" : tactic => `(tactic|
   first | (compute_degree; done) | (compute_degree; norm_num))
+
+/-- Tooth: `poly_id` must not close a false identity. -/
+example (h : False) : (Polynomial.X ^ 2 : Polynomial ℚ) = Polynomial.X ^ 2 + 1 := by
+  fail_if_success poly_id
+  exact h.elim

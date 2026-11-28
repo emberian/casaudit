@@ -10,6 +10,9 @@ import CasAudit.FriCAS.ElemntryKernel
 import CasAudit.FriCAS.Principal
 import CasAudit.FriCAS.ElemntryTrig
 import CasAudit.FriCAS.ElemntryHyp
+import CasAudit.Maxima.Log
+import CasAudit.Maxima.Power
+import CasAudit.Maxima.Rpart
 import CasAudit.Liouville.DeriveRatFunc
 import CasAudit.Liouville.PolynomialPart
 import CasAudit.Liouville.Poles

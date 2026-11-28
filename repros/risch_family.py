@@ -78,7 +78,7 @@ def _alarm(_s, _f):
     raise Timeout()
 
 
-def run_sympy(insts, limit=60):
+def run_sympy(insts, limit=25):
     from sympy.integrals.risch import NonElementaryIntegral, risch_integrate
     rows = {}
     signal.signal(signal.SIGALRM, _alarm)
@@ -100,6 +100,7 @@ def run_sympy(insts, limit=60):
             finally:
                 signal.alarm(0)
         rows[inst.name] = row
+        print("sympy", inst.name, file=sys.stderr, flush=True)
     return rows
 
 
@@ -163,7 +164,8 @@ json.dump(rows, open(sys.argv[2], "w"))
 def run_sage(insts, workdir: Path):
     (workdir / "sage_in.json").write_text(json.dumps([(i.name, _caret(i.integrand())) for i in insts]))
     (workdir / "sage_run.py").write_text(SAGE_SCRIPT)
-    subprocess.run(["sage", "-python", str(workdir / "sage_run.py"), str(workdir / "sage_in.json"),
+    sage_python = str(Path(shutil.which("sage")).resolve().parent / "python")
+    subprocess.run([sage_python, str(workdir / "sage_run.py"), str(workdir / "sage_in.json"),
                     str(workdir / "sage_out.json")], check=True, timeout=7200)
     return json.loads((workdir / "sage_out.json").read_text())
 
@@ -208,7 +210,8 @@ def _namespace(system: str):
           "expintegral_ei": mp.ei, "expintegral_e": mp.expint, "expint": mp.expint,
           "gamma_incomplete": upper, "uppergamma": upper, "Gamma": upper,
           "lowergamma": lambda a, z: mp.gammainc(a, 0, z), "sinh": mp.sinh, "cosh": mp.cosh,
-          "atan": mp.atan, "Rational": lambda p, q: mp.mpf(p) / q}
+          "atan": mp.atan, "Rational": lambda p, q: mp.mpf(p) / q, "pi": lambda: mp.pi,
+          "complex": lambda a, b: mp.mpc(a, b)}
     ns["gamma"] = (lambda *a: upper(*a) if len(a) == 2 else mp.gamma(*a))
     return ns
 
@@ -263,9 +266,22 @@ def main():
         for exe in ("maxima", "fricas", "sage"):
             if not shutil.which(exe):
                 raise SystemExit(f"{exe} not on PATH")
-        sym = run_sympy(insts)
-        raw = {"maxima": run_maxima(insts), "fricas": run_fricas(insts),
-               "sage": run_sage(insts, out.parent)}
+        from concurrent.futures import ProcessPoolExecutor
+        runs = {"sympy": (run_sympy, insts), "maxima": (run_maxima, insts),
+                "fricas": (run_fricas, insts), "sage": (run_sage, insts, out.parent)}
+        raw = {}
+        with ProcessPoolExecutor(4) as pool:
+            jobs = {}
+            for system, (fn, *args) in runs.items():
+                cache = out.parent / f"raw_{system}.json"
+                if cache.exists():
+                    raw[system] = json.loads(cache.read_text())
+                else:
+                    jobs[system] = pool.submit(fn, *args)
+            for system, job in jobs.items():
+                raw[system] = job.result()
+                (out.parent / f"raw_{system}.json").write_text(json.dumps(raw[system], indent=1))
+        sym = raw.pop("sympy")
         rows = []
         for inst in insts:
             row = {"name": inst.name, "integrand": sp.sstr(inst.integrand()),
