@@ -1,4 +1,5 @@
 import CasAudit.Liouville.DeriveRatFunc
+import Mathlib.FieldTheory.Differential.Basic
 
 /-! # Polynomial part at infinity
 The strictly proper rational functions form a complementary subspace to the polynomials.
