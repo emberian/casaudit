@@ -1,4 +1,5 @@
 import CasAudit.Liouville.Risch
+import Mathlib.Tactic.ApplyFun
 
 /-! # Constants of transcendental exponential extensions
 
