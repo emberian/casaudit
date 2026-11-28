@@ -84,4 +84,19 @@ The mathematical checks use the printed `InputForm` output, including the comple
 
 Both files advertised as Giac runs contain zero Giac rows. A direct `icas` session gave zero for `simplify(ln(z^2)-2*ln(z))`, with −2πi on direct ground input at −2+i. In this build `print("GIAC_ROW|...")` writes the tagged value to stderr and returns 0 on stdout. The runner reads only stdout. The older C-style `printf("...%s...",...)` also leaves the literal conversion specifier in the diagnostic stream. The five `None` results from the standalone Giac reproducer have the same transport problem. Reading ordinary expression return values recovers F07, F12, F13, F14 and F15. None of these hand reproductions increases the archive count.
 
-The mathematical contracts and the scope of each published proof are documented in the [semantic review](reviews/01-documented-semantics-and-framing.md). The per-row accounting is executable in [triage_hits.py](src/casaudit/triage_hits.py).
+## Post-fix runner verification
+
+After repairing `src/casaudit/runners.py` and `src/casaudit/ir.py` (`5d7136c`, `cd06a59`, `b1dbc4f`, `a625c28`) — emitting `**` in `to_sage_str`, returning expression vectors on `stdout` in Giac, passing both FriCAS numeric evaluations into a single typed `pointRow` call (eliminating stale-`vv` carryover) while escaping `_` as `__` in row tags and skipping non-`COMPLEX` FriCAS declarations, decoding supported elementary outputs via `parse_elementary` into adaptive `128 → 256 → 512`-bit `Arb` enclosures, and requiring same-session ground/symbolic disagreement whenever `OffBranchCut` does not hold — re-running the 154-case corpus across all five systems produced **601 admitted candidate rows** across **202 distinct `(system, template)` pairs**:
+
+| System | Admitted rows | Distinct templates | `parsed-arb` | `native-decimal` | `OffBranchCut` | On-cut (same-session disagreement) |
+|---|---:|---:|---:|---:|---:|---:|
+| SymPy 1.14.0 | 1 | 1 | 1 | 0 | 1 | 0 |
+| SageMath 10.10 | 45 | 38 | 45 | 0 | 4 | 41 |
+| Maxima 5.50.0 | 82 | 22 | 73 | 9 | 8 | 74 |
+| Giac 2.0.0 | 372 | 89 | 362 | 10 | 203 | 169 |
+| FriCAS 1.4.0 | 101 | 52 | 101 | 0 | 89 | 12 |
+| **Total** | **601** | **202** | **582** | **19** | **305** | **296** |
+
+Of the 601 candidates, **582 (96.8%)** are separated directly by exact-coordinate `Arb` enclosures on decoded input and output trees (`comparison="parsed-arb"`), with zero stale FriCAS point values and regression coverage in [`repros/test_runner_evidence.py`](repros/test_runner_evidence.py). Notice that candidate admission still tests principal-value preservation: as documented above, FriCAS `normalize`/`rootSimp` rows on algebraic or logarithmic kernels and Maxima `domain:real, radexpand:true` radical denestings require per-command semantic classification rather than automatic bug counting.
+
+The mathematical contracts and the scope of each published proof are documented in the [semantic review](reviews/01-documented-semantics-and-framing.md). The historical per-row accounting is executable in [triage_hits.py](src/casaudit/triage_hits.py).
