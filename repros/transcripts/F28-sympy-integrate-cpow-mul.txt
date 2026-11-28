@@ -1,0 +1,259 @@
+F28  SymPy 1.14.0  integrate(x**a*x**b, (x, 0, 1))
+Reproduce: run the two scripts below with the SymPy 1.14.0 interpreter.
+
+Script 1
+import sympy as sp
+from sympy import *
+print("sympy", sp.__version__)
+x = Symbol("x")
+def show(label, thunk):
+    print(">>>", label)
+    try:
+        print(thunk())
+    except Exception as exc:
+        print(type(exc).__name__ + ":", exc)
+for name, kw in [("plain", {}), ("real", dict(real=True)), ("positive", dict(positive=True))]:
+    a, b = symbols("a b", **kw)
+    print("=== assumptions on a, b:", name)
+    show("integrate(x**a*x**b, (x,0,1))", lambda: integrate(x**a*x**b, (x,0,1)))
+    show("integrate(x**a*x**b, (x,0,1), conds=none)", lambda: integrate(x**a*x**b, (x,0,1), conds="none"))
+    show("integrate(x**a*x**b, (x,0,1), conds=separate)", lambda: integrate(x**a*x**b, (x,0,1), conds="separate"))
+    show("integrate(x**(a+b), (x,0,1))", lambda: integrate(x**(a+b), (x,0,1)))
+    show("integrate(x**a, (x,0,1))", lambda: integrate(x**a, (x,0,1)))
+    show("integrate(x**a, (x,0,1), conds=none)", lambda: integrate(x**a, (x,0,1), conds="none"))
+    show("integrate(x**a*x**b, x)", lambda: integrate(x**a*x**b, x))
+    show("integrate(x**a, x)", lambda: integrate(x**a, x))
+    show("x**a*x**b", lambda: x**a*x**b)
+a, b = symbols("a b")
+r = integrate(x**a*x**b, (x,0,1))
+show("r.subs({a:0,b:-2})", lambda: r.subs({a:0,b:-2}))
+show("r.subs({a:-1,b:-1})", lambda: r.subs({a:-1,b:-1}))
+show("r.subs({a:I,b:-1})", lambda: r.subs({a:I,b:-1}))
+show("integrate(x**-2,(x,0,1))", lambda: integrate(x**-2,(x,0,1)))
+show("integrate(x**(-1+I),(x,0,1))", lambda: integrate(x**(-1+I),(x,0,1)))
+r1 = integrate(x**a, (x,0,1))
+show("r1.subs(a,-2)", lambda: r1.subs(a,-2))
+show("r1.subs(a,-1+I)", lambda: r1.subs(a,-1+I))
+show("r1.subs(a,-1)", lambda: r1.subs(a,-1))
+xp = Symbol("x", positive=True)
+show("positive x: integrate(xp**a*xp**b,(xp,0,1))", lambda: integrate(xp**a*xp**b,(xp,0,1)))
+show("meijerg=True", lambda: integrate(x**a*x**b,(x,0,1), meijerg=True))
+show("meijerg=False", lambda: integrate(x**a*x**b,(x,0,1), meijerg=False))
+show("x**a meijerg=True", lambda: integrate(x**a,(x,0,1), meijerg=True))
+
+Output 1
+sympy 1.14.0
+=== assumptions on a, b: plain
+>>> integrate(x**a*x**b, (x,0,1))
+Piecewise((1/(a + b + 1), Ne(a, -b - 1)), (oo, True))
+>>> integrate(x**a*x**b, (x,0,1), conds=none)
+1/(a + b + 1)
+>>> integrate(x**a*x**b, (x,0,1), conds=separate)
+1/(a + b + 1)
+>>> integrate(x**(a+b), (x,0,1))
+Piecewise((-0**(a + b + 1)/(a + b + 1) + 1/(a + b + 1), Ne(a + b, -1)), (oo, True))
+>>> integrate(x**a, (x,0,1))
+Piecewise((-0**(a + 1)/(a + 1) + 1/(a + 1), (a > -oo) & (a < oo) & Ne(a, -1)), (oo, True))
+>>> integrate(x**a, (x,0,1), conds=none)
+-0**(a + 1)/(a + 1) + 1/(a + 1)
+>>> integrate(x**a*x**b, x)
+Piecewise((x*x**a*x**b/(a + b + 1), Ne(a, -b - 1)), (log(x**b)/b, True))
+>>> integrate(x**a, x)
+Piecewise((x**(a + 1)/(a + 1), Ne(a, -1)), (log(x), True))
+>>> x**a*x**b
+x**a*x**b
+=== assumptions on a, b: real
+>>> integrate(x**a*x**b, (x,0,1))
+Piecewise((1/(a + b + 1), Ne(a, -b - 1)), (oo, True))
+>>> integrate(x**a*x**b, (x,0,1), conds=none)
+1/(a + b + 1)
+>>> integrate(x**a*x**b, (x,0,1), conds=separate)
+1/(a + b + 1)
+>>> integrate(x**(a+b), (x,0,1))
+Piecewise((-0**(a + b + 1)/(a + b + 1) + 1/(a + b + 1), Ne(a + b, -1)), (oo, True))
+>>> integrate(x**a, (x,0,1))
+Piecewise((-0**(a + 1)/(a + 1) + 1/(a + 1), Ne(a, -1)), (oo, True))
+>>> integrate(x**a, (x,0,1), conds=none)
+-0**(a + 1)/(a + 1) + 1/(a + 1)
+>>> integrate(x**a*x**b, x)
+Piecewise((x*x**a*x**b/(a + b + 1), Ne(a, -b - 1)), (log(x**b)/b, True))
+>>> integrate(x**a, x)
+Piecewise((x**(a + 1)/(a + 1), Ne(a, -1)), (log(x), True))
+>>> x**a*x**b
+x**a*x**b
+=== assumptions on a, b: positive
+>>> integrate(x**a*x**b, (x,0,1))
+1/(a + b + 1)
+>>> integrate(x**a*x**b, (x,0,1), conds=none)
+1/(a + b + 1)
+>>> integrate(x**a*x**b, (x,0,1), conds=separate)
+1/(a + b + 1)
+>>> integrate(x**(a+b), (x,0,1))
+1/(a + b + 1)
+>>> integrate(x**a, (x,0,1))
+1/(a + 1)
+>>> integrate(x**a, (x,0,1), conds=none)
+1/(a + 1)
+>>> integrate(x**a*x**b, x)
+x*x**a*x**b/(a + b + 1)
+>>> integrate(x**a, x)
+x**(a + 1)/(a + 1)
+>>> x**a*x**b
+x**a*x**b
+>>> r.subs({a:0,b:-2})
+-1
+>>> r.subs({a:-1,b:-1})
+-1
+>>> r.subs({a:I,b:-1})
+-I
+>>> integrate(x**-2,(x,0,1))
+oo
+>>> integrate(x**(-1+I),(x,0,1))
+Integral(x**(-1 + I), (x, 0, 1))
+>>> r1.subs(a,-2)
+zoo
+>>> r1.subs(a,-1+I)
+TypeError: Invalid comparison of non-real -1 + I
+>>> r1.subs(a,-1)
+oo
+>>> positive x: integrate(xp**a*xp**b,(xp,0,1))
+Piecewise((1/(a + b + 1), Ne(a, -b - 1)), (-log(0**b)/b, True))
+>>> meijerg=True
+gamma(a + b + 1)/gamma(a + b + 2)
+>>> meijerg=False
+Piecewise((1/(a + b + 1), Ne(a, -b - 1)), (-log(0**b)/b, True))
+>>> x**a meijerg=True
+gamma(a + 1)/gamma(a + 2)
+
+Script 2
+import sympy as sp, inspect
+from sympy import *
+x, a, b = symbols("x a b")
+def show(label, e):
+    print(">>>", label); print(e)
+F = integrate(x**a*x**b, x)
+show("F", F)
+F0 = F.args[0][0]
+show("F0.subs(x,0)", F0.subs(x,0))
+show("F0.subs(x,1)", F0.subs(x,1))
+show("0*0**a", 0*S.Zero**a)
+show("Mul(0, 0**a, 0**b)", Mul(S.Zero, S.Zero**a, S.Zero**b))
+show("(x*x**a).subs(x,0)", (x*x**a).subs(x,0))
+show("(x**(a+1)).subs(x,0)", (x**(a+1)).subs(x,0))
+show("(0**(a+1)).subs(a,-2)", (S.Zero**(a+1)).subs(a,-2))
+show("F0._eval_interval(x,0,1)", F0._eval_interval(x, S.Zero, S.One))
+show("(x**(a+1)/(a+1))._eval_interval(x,0,1)", (x**(a+1)/(a+1))._eval_interval(x, S.Zero, S.One))
+show("meijerg=True x^a x^b", integrate(x**a*x**b,(x,0,1), meijerg=True))
+show("meijerg=True x^a", integrate(x**a,(x,0,1), meijerg=True))
+show("risch=False,manual", integrate(x**a*x**b,(x,0,1), manual=True))
+r = integrate(x**a*x**b, (x,0,1))
+for pt in [{a:0,b:-2},{a:-1,b:-1},{a:S.Half,b:-3},{a:I,b:-1}]:
+    show(f"r.subs({pt})", r.subs(pt))
+show("integrate(x**0*x**-2,(x,0,1))", integrate(x**0*x**-2,(x,0,1)))
+show("integrate(x**-2,(x,0,1))", integrate(x**-2,(x,0,1)))
+show("integrate(x**(-S(3)/2),(x,0,1))", integrate(x**(-S(3)/2),(x,0,1)))
+import sympy.core.expr as E, sympy.core.mul as M
+src, ln = inspect.getsourcelines(E.Expr._eval_interval)
+print("Expr._eval_interval at line", ln, "len", len(src))
+doc = integrate.__doc__
+i = doc.find("conds")
+print(doc[i-400:i+1500])
+
+Output 2
+>>> F
+Piecewise((x*x**a*x**b/(a + b + 1), Ne(a, -b - 1)), (log(x), True))
+>>> F0.subs(x,0)
+0
+>>> F0.subs(x,1)
+1/(a + b + 1)
+>>> 0*0**a
+0
+>>> Mul(0, 0**a, 0**b)
+0
+>>> (x*x**a).subs(x,0)
+0
+>>> (x**(a+1)).subs(x,0)
+0**(a + 1)
+>>> (0**(a+1)).subs(a,-2)
+zoo
+>>> F0._eval_interval(x,0,1)
+1/(a + b + 1)
+>>> (x**(a+1)/(a+1))._eval_interval(x,0,1)
+-0**(a + 1)/(a + 1) + 1/(a + 1)
+>>> meijerg=True x^a x^b
+gamma(a + b + 1)/gamma(a + b + 2)
+>>> meijerg=True x^a
+gamma(a + 1)/gamma(a + 2)
+>>> risch=False,manual
+Integral(x**a*x**b, (x, 0, 1))
+>>> r.subs({a: 0, b: -2})
+-1
+>>> r.subs({a: -1, b: -1})
+-1
+>>> r.subs({a: 1/2, b: -3})
+-2/3
+>>> r.subs({a: I, b: -1})
+-I
+>>> integrate(x**0*x**-2,(x,0,1))
+oo
+>>> integrate(x**-2,(x,0,1))
+oo
+>>> integrate(x**(-S(3)/2),(x,0,1))
+oo
+Expr._eval_interval at line 940 len 80
+can be specified, in which case the result is
+    multiple integration. (If var is omitted and the integrand is
+    univariate, the indefinite integral in that variable will be performed.)
+
+    Indefinite integrals are returned without terms that are independent
+    of the integration variables. (see examples)
+
+    Definite improper integrals often entail delicate convergence
+    conditions. Pass conds='piecewise', 'separate' or 'none' to have
+    these returned, respectively, as a Piecewise function, as a separate
+    result (i.e. result will be a tuple), or not at all (default is
+    'piecewise').
+
+    **Strategy**
+
+    SymPy uses various approaches to definite integration. One method is to
+    find an antiderivative for the integrand, and then use the fundamental
+    theorem of calculus. Various functions are implemented to integrate
+    polynomial, rational and trigonometric functions, and integrands
+    containing DiracDelta terms.
+
+    SymPy also implements the part of the Risch algorithm, which is a decision
+    procedure for integrating elementary functions, i.e., the algorithm can
+    either find an elementary antiderivative, or prove that one does not
+    exist.  There is also a (very successful, albeit somewhat slow) general
+    implementation of the heuristic Risch algorithm.  This algorithm will
+    eventually be phased out as more of the full Risch algorithm is
+    implemented. See the docstring of Integral._eval_integral() for more
+    details on computing the antiderivative using algebraic methods.
+
+    The option risch=True can be used to use only the (full) Risch algorithm.
+    This is useful if you want to know if an elementary function has an
+    elementary antiderivative.  If the indefinite Integral returned by this
+    function is an instance of NonElementaryIntegral, that means that the
+    Risch algorithm has proven that integral to be non-elem
+
+Reading
+  For unrestricted and for real symbols a, b the answer is
+  Piecewise((1/(a + b + 1), Ne(a, -b - 1)), (oo, True)); with conds="none" it is 1/(a + b + 1).
+  At a = 0, b = -2 the first branch applies and gives -1; SymPy itself returns oo for
+  integrate(x**0*x**-2, (x,0,1)). With positive=True symbols the answer 1/(a + b + 1) is right.
+  integrate(x**a, (x,0,1)) keeps the boundary term: -0**(a + 1)/(a + 1) + 1/(a + 1), which is
+  zoo at a = -2.
+  Output 2: the antiderivative x*x**a*x**b/(a + b + 1) evaluates to 0 at x = 0 because
+  0*0**a*0**b is 0 in Mul, while x**(a + 1) keeps 0**(a + 1).
+  The second Piecewise branch and the printed antiderivative for a = -b - 1 vary with what the
+  session computed earlier (compare the last lines of Output 1 with the first lines); the
+  first branch does not.
+
+Documentation (docstring of sympy.integrate):
+  "Definite improper integrals often entail delicate convergence conditions. Pass
+   conds=piecewise, separate or none to have these returned, respectively, as a
+   Piecewise function, as a separate result (i.e. result will be a tuple), or not at all
+   (default is piecewise)."
+
+Source: sympy/core/expr.py, Expr._eval_interval, line 967: C = self.subs(x, c)
