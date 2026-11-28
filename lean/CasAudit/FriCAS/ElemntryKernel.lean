@@ -19,6 +19,10 @@ def Column (hyperbolic : Bool) (s c t ct sc cs : F) : Prop :=
   (if hyperbolic then c ^ 2 - s ^ 2 else c ^ 2 + s ^ 2) = 1 ∧
   t = s / c ∧ ct = c / s ∧ sc = c⁻¹ ∧ cs = s⁻¹
 
+/-- Select the defining inverse coordinate from the same six source entries. -/
+def InverseColumn (hyperbolic : Bool) (inverse : Fin 6) (y s c t ct sc cs : F) : Prop :=
+  Column hyperbolic s c t ct sc cs ∧ ![s, c, t, ct, sc, cs] inverse = y
+
 local macro "check_column" : tactic => `(tactic|
   (refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, rfl⟩
    all_goals try dsimp
@@ -26,55 +30,55 @@ local macro "check_column" : tactic => `(tactic|
    all_goals grind))
 
 theorem asin_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = 1 - y ^ 2) :
-    Column false y k (y / k) (k / y) k⁻¹ y⁻¹ ∧ y = y := by
+    InverseColumn false 0 y y k (y / k) (k / y) k⁻¹ y⁻¹ := by
   check_column
 
 #assert_trust kernel asin_kernel
 
 theorem acos_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = 1 - y ^ 2) :
-    Column false k y (k / y) (y / k) y⁻¹ k⁻¹ ∧ y = y := by
+    InverseColumn false 1 y k y (k / y) (y / k) y⁻¹ k⁻¹ := by
   check_column
 
 #assert_trust kernel acos_kernel
 
 theorem atan_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = 1 + y ^ 2) :
-    Column false (y / k) k⁻¹ y y⁻¹ k (k / y) ∧ y = y := by
+    InverseColumn false 2 y (y / k) k⁻¹ y y⁻¹ k (k / y) := by
   check_column
 
 #assert_trust kernel atan_kernel
 
 theorem acot_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = 1 + y ^ 2) :
-    Column false k⁻¹ (y / k) y⁻¹ y (k / y) k ∧ y = y := by
+    InverseColumn false 3 y k⁻¹ (y / k) y⁻¹ y (k / y) k := by
   check_column
 
 #assert_trust kernel acot_kernel
 
 theorem asec_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = y ^ 2 - 1) :
-    Column false (k / y) y⁻¹ k k⁻¹ y (y / k) ∧ y = y := by
+    InverseColumn false 4 y (k / y) y⁻¹ k k⁻¹ y (y / k) := by
   check_column
 
 #assert_trust kernel asec_kernel
 
 theorem acsc_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = y ^ 2 - 1) :
-    Column false y⁻¹ (k / y) k⁻¹ k (y / k) y ∧ y = y := by
+    InverseColumn false 5 y y⁻¹ (k / y) k⁻¹ k (y / k) y := by
   check_column
 
 #assert_trust kernel acsc_kernel
 
 theorem asinh_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = y ^ 2 + 1) :
-    Column true y k (y / k) (k / y) k⁻¹ y⁻¹ ∧ y = y := by
+    InverseColumn true 0 y y k (y / k) (k / y) k⁻¹ y⁻¹ := by
   check_column
 
 #assert_trust kernel asinh_kernel
 
 theorem acosh_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = y ^ 2 - 1) :
-    Column true k y (k / y) (y / k) y⁻¹ k⁻¹ ∧ y = y := by
+    InverseColumn true 1 y k y (k / y) (y / k) y⁻¹ k⁻¹ := by
   check_column
 
 #assert_trust kernel acosh_kernel
 
 theorem atanh_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = 1 - y ^ 2) :
-    Column true (y / k) k⁻¹ y y⁻¹ k (k / y) ∧ y = y := by
+    InverseColumn true 2 y (y / k) k⁻¹ y y⁻¹ k (k / y) := by
   check_column
 
 #assert_trust kernel atanh_kernel
@@ -97,19 +101,19 @@ theorem acoth_kernel_false [CharZero F] (y k : F) (hy : y ≠ 0) (hk : k ≠ 0) 
 #assert_trust kernel acoth_kernel_false
 
 theorem acoth_kernel_repaired (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = y ^ 2 - 1) :
-    Column true k⁻¹ (y / k) y⁻¹ y (k / y) k ∧ y = y := by
+    InverseColumn true 3 y k⁻¹ (y / k) y⁻¹ y (k / y) k := by
   check_column
 
 #assert_trust kernel acoth_kernel_repaired
 
 theorem asech_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = 1 - y ^ 2) :
-    Column true (k / y) y⁻¹ k k⁻¹ y (y / k) ∧ y = y := by
+    InverseColumn true 4 y (k / y) y⁻¹ k k⁻¹ y (y / k) := by
   check_column
 
 #assert_trust kernel asech_kernel
 
 theorem acsch_kernel (y k : F) (_hy : y ≠ 0) (_hk : k ≠ 0) (root : k ^ 2 = y ^ 2 + 1) :
-    Column true y⁻¹ (k / y) k⁻¹ k (y / k) y ∧ y = y := by
+    InverseColumn true 5 y y⁻¹ (k / y) k⁻¹ k (y / k) y := by
   check_column
 
 #assert_trust kernel acsch_kernel
