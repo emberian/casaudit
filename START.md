@@ -9,8 +9,8 @@ The oracle. For compilers it was a second implementation; here it is Mathlib plu
 The `compiler-audit` method pointed at Mathematica, Maple, Sage, FriCAS and SymPy: every finding is an input
 and a proof that the output is false.
 
-**From the catalogues:** `crawl/04` finds 41 (the audit), 40 (a complete Risch algorithm; no system can say
-"no elementary antiderivative" with a certificate), 39 (Baker's finite searches).
+**From the catalogues:** `crawl/04` finds 41 (the audit), 40 (a complete Risch algorithm), and 39 (Baker's finite searches).
+Entry 40 now has [kernel-checked non-elementarity certificates for two exponential integrals](docs/LIOUVILLE-CERTIFICATES.md).
 
 **On this machine:** `~/dev/compiler-audit` (method, `STRATEGY.md`, `LEDGER.md`, 119 reproducer directories,
 `drive-fuzz.sh`, `audit_patterns.py`); `~/dev/spice-smt-bench` (Mathlib plus LeanCert for certified real
