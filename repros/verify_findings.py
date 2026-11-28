@@ -247,10 +247,10 @@ def check_maxima(maxima_bin: str) -> list[tuple[str, bool, str]]:
 def check_giac(icas_bin: str) -> list[tuple[str, bool, str]]:
     script = """
 complex_mode:=1;
+assume(z, complex);
 ["GI07",simplify(ln(z^2)-2*ln(z))];
 ["GI12",ln(1/x)];
 ["GI13",trigsimplify(2*cos(x)+i*sin(x))];
-assume(z, complex);
 ["GI14",sqrt(1+cos(z))];
 ["GI15",ln(2^(i*x))];
 """
