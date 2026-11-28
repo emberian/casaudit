@@ -1,3 +1,7 @@
+import Mathlib.Tactic.Eqns
+import Mathlib.Basic.Real.Sign
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
@@ -73,6 +77,9 @@ inductive CasExpr where
   | asinh   : CasExpr → CasExpr
   | acosh   : CasExpr → CasExpr
   | atanh   : CasExpr → CasExpr
+  | acoth   : CasExpr → CasExpr
+  | asec    : CasExpr → CasExpr
+  | realNthRoot : CasExpr → Nat → CasExpr
   deriving DecidableEq, Repr
 
 /-- NIST DLMF 4.23.19 logarithmic formula on the open cut complement `ℂ \ ((-∞,-1] ∪ [1,∞))`. -/
@@ -95,81 +102,127 @@ noncomputable def principalArcosh (z : ℂ) : ℂ :=
 noncomputable def principalArtanh (z : ℂ) : ℂ :=
   ((1 : ℂ) / 2) * (Complex.log (1 + z) - Complex.log (1 - z))
 
-/-- Principal-branch complex evaluation of `CasExpr`. -/
-noncomputable def CasExpr.eval (ρ : Nat → ℂ) : CasExpr → ℂ
+noncomputable def principalArcoth (z : ℂ) : ℂ := principalArtanh (1 / z)
+
+noncomputable def principalArcsec (z : ℂ) : ℂ := principalArccos (1 / z)
+
+/-- Fractional powers on real bases can use the real odd root in real-domain CAS modes. -/
+inductive SemProfile where
+  | principal
+  | realOddRoot
+  deriving DecidableEq, Repr
+
+noncomputable def realOddPow (x : ℝ) (p : ℤ) (q : ℕ) : ℝ :=
+  Real.sign x ^ p * |x| ^ ((p : ℝ) / q)
+
+noncomputable def SemProfile.powRat : SemProfile → ℂ → ℤ → ℕ → ℂ
+  | .principal, z, p, q => z ^ ((p : ℂ) / q)
+  | .realOddRoot, z, p, q =>
+    if Odd q ∧ z.im = 0 then (realOddPow z.re p q : ℂ) else z ^ ((p : ℂ) / q)
+
+/-- A real root requires a positive degree, a real base and a nonnegative base for even degree. -/
+def realRootDomain (z : ℂ) (n : ℕ) : Prop :=
+  0 < n ∧ z.im = 0 ∧ (Odd n ∨ 0 ≤ z.re)
+
+/-- Evaluate every subexpression under the same ambient power convention. -/
+noncomputable def CasExpr.evalWith (σ : SemProfile) (ρ : Nat → ℂ) : CasExpr → ℂ
   | .var k        => ρ k
   | .intLit n     => (n : ℂ)
   | .ratLit p q   => (p : ℂ) / (q : ℂ)
   | .iUnit        => Complex.I
   | .piConst      => (Real.pi : ℂ)
-  | .neg a        => -(a.eval ρ)
-  | .add a b      => a.eval ρ + b.eval ρ
-  | .sub a b      => a.eval ρ - b.eval ρ
-  | .mul a b      => a.eval ρ * b.eval ρ
-  | .div a b      => a.eval ρ / b.eval ρ
-  | .powInt a n   => (a.eval ρ) ^ n
-  | .powRat a p q => (a.eval ρ) ^ ((p : ℂ) / (q : ℂ))
-  | .cpow a b     => (a.eval ρ) ^ (b.eval ρ)
-  | .sqrt a       => (a.eval ρ) ^ ((1 : ℂ) / 2)
-  | .exp a        => Complex.exp (a.eval ρ)
-  | .log a        => Complex.log (a.eval ρ)
-  | .arg a        => (Complex.arg (a.eval ρ) : ℂ)
-  | .abs a        => (‖a.eval ρ‖ : ℂ)
-  | .conj a       => starRingEnd ℂ (a.eval ρ)
-  | .rePart a     => ((a.eval ρ).re : ℂ)
-  | .imPart a     => ((a.eval ρ).im : ℂ)
-  | .sin a        => Complex.sin (a.eval ρ)
-  | .cos a        => Complex.cos (a.eval ρ)
-  | .tan a        => Complex.tan (a.eval ρ)
-  | .asin a       => principalArcsin (a.eval ρ)
-  | .acos a       => principalArccos (a.eval ρ)
-  | .atan a       => Complex.arctan (a.eval ρ)
-  | .sinh a       => Complex.sinh (a.eval ρ)
-  | .cosh a       => Complex.cosh (a.eval ρ)
-  | .tanh a       => Complex.tanh (a.eval ρ)
-  | .asinh a      => principalArsinh (a.eval ρ)
-  | .acosh a      => principalArcosh (a.eval ρ)
-  | .atanh a      => principalArtanh (a.eval ρ)
+  | .neg a        => -(a.evalWith σ ρ)
+  | .add a b      => a.evalWith σ ρ + b.evalWith σ ρ
+  | .sub a b      => a.evalWith σ ρ - b.evalWith σ ρ
+  | .mul a b      => a.evalWith σ ρ * b.evalWith σ ρ
+  | .div a b      => a.evalWith σ ρ / b.evalWith σ ρ
+  | .powInt a n   => (a.evalWith σ ρ) ^ n
+  | .powRat a p q => σ.powRat (a.evalWith σ ρ) p q
+  | .cpow a b     => (a.evalWith σ ρ) ^ (b.evalWith σ ρ)
+  | .sqrt a       => (a.evalWith σ ρ) ^ ((1 : ℂ) / 2)
+  | .exp a        => Complex.exp (a.evalWith σ ρ)
+  | .log a        => Complex.log (a.evalWith σ ρ)
+  | .arg a        => (Complex.arg (a.evalWith σ ρ) : ℂ)
+  | .abs a        => (‖a.evalWith σ ρ‖ : ℂ)
+  | .conj a       => starRingEnd ℂ (a.evalWith σ ρ)
+  | .rePart a     => ((a.evalWith σ ρ).re : ℂ)
+  | .imPart a     => ((a.evalWith σ ρ).im : ℂ)
+  | .sin a        => Complex.sin (a.evalWith σ ρ)
+  | .cos a        => Complex.cos (a.evalWith σ ρ)
+  | .tan a        => Complex.tan (a.evalWith σ ρ)
+  | .asin a       => principalArcsin (a.evalWith σ ρ)
+  | .acos a       => principalArccos (a.evalWith σ ρ)
+  | .atan a       => Complex.arctan (a.evalWith σ ρ)
+  | .sinh a       => Complex.sinh (a.evalWith σ ρ)
+  | .cosh a       => Complex.cosh (a.evalWith σ ρ)
+  | .tanh a       => Complex.tanh (a.evalWith σ ρ)
+  | .asinh a      => principalArsinh (a.evalWith σ ρ)
+  | .acosh a      => principalArcosh (a.evalWith σ ρ)
+  | .atanh a      => principalArtanh (a.evalWith σ ρ)
+  | .acoth a      => principalArcoth (a.evalWith σ ρ)
+  | .asec a       => principalArcsec (a.evalWith σ ρ)
+  | .realNthRoot a n =>
+    let r := (a.evalWith σ ρ).re
+    if Odd n then (realOddPow r 1 n : ℂ) else (r ^ (1 / n : ℝ) : ℝ)
+
+noncomputable def CasExpr.eval (ρ : Nat → ℂ) (e : CasExpr) : ℂ := e.evalWith .principal ρ
+
+-- Keep `simp [CasExpr.eval]` reducing the evaluator on concrete syntax trees.
+attribute [eqns CasExpr.evalWith.eq_def] CasExpr.eval
 
 /-- Recursive domain-definedness guard ruling out poles and Mathlib junk values. -/
-def CasExpr.DefinedAt (ρ : Nat → ℂ) : CasExpr → Prop
+def CasExpr.DefinedAtWith (σ : SemProfile) (ρ : Nat → ℂ) : CasExpr → Prop
   | .var _ | .intLit _ | .iUnit | .piConst => True
   | .ratLit _ q  => 0 < q
   | .neg a | .exp a | .abs a | .conj a | .rePart a | .imPart a
   | .sin a | .cos a | .asin a | .acos a | .sinh a | .cosh a
-  | .asinh a | .acosh a | .sqrt a => a.DefinedAt ρ
-  | .add a b | .sub a b | .mul a b => a.DefinedAt ρ ∧ b.DefinedAt ρ
-  | .div a b     => a.DefinedAt ρ ∧ b.DefinedAt ρ ∧ b.eval ρ ≠ 0
-  | .powInt a n  => a.DefinedAt ρ ∧ (0 ≤ n ∨ a.eval ρ ≠ 0)
-  | .powRat a p q => a.DefinedAt ρ ∧ 0 < q ∧ (0 < p ∨ a.eval ρ ≠ 0)
-  | .cpow a b    => a.DefinedAt ρ ∧ b.DefinedAt ρ ∧ a.eval ρ ≠ 0
-  | .log a | .arg a => a.DefinedAt ρ ∧ a.eval ρ ≠ 0
-  | .tan a       => a.DefinedAt ρ ∧ Complex.cos (a.eval ρ) ≠ 0
-  | .tanh a      => a.DefinedAt ρ ∧ Complex.cosh (a.eval ρ) ≠ 0
-  | .atan a      => a.DefinedAt ρ ∧ a.eval ρ ≠ Complex.I ∧ a.eval ρ ≠ -Complex.I
-  | .atanh a     => a.DefinedAt ρ ∧ a.eval ρ ≠ 1 ∧ a.eval ρ ≠ -1
+  | .asinh a | .acosh a | .sqrt a => a.DefinedAtWith σ ρ
+  | .add a b | .sub a b | .mul a b => a.DefinedAtWith σ ρ ∧ b.DefinedAtWith σ ρ
+  | .div a b     => a.DefinedAtWith σ ρ ∧ b.DefinedAtWith σ ρ ∧ b.evalWith σ ρ ≠ 0
+  | .powInt a n  => a.DefinedAtWith σ ρ ∧ (0 ≤ n ∨ a.evalWith σ ρ ≠ 0)
+  | .powRat a p q => a.DefinedAtWith σ ρ ∧ 0 < q ∧ (0 < p ∨ a.evalWith σ ρ ≠ 0)
+  | .cpow a b    => a.DefinedAtWith σ ρ ∧ b.DefinedAtWith σ ρ ∧ a.evalWith σ ρ ≠ 0
+  | .log a | .arg a => a.DefinedAtWith σ ρ ∧ a.evalWith σ ρ ≠ 0
+  | .tan a       => a.DefinedAtWith σ ρ ∧ Complex.cos (a.evalWith σ ρ) ≠ 0
+  | .tanh a      => a.DefinedAtWith σ ρ ∧ Complex.cosh (a.evalWith σ ρ) ≠ 0
+  | .atan a      => a.DefinedAtWith σ ρ ∧ a.evalWith σ ρ ≠ Complex.I ∧ a.evalWith σ ρ ≠ -Complex.I
+  | .atanh a     => a.DefinedAtWith σ ρ ∧ a.evalWith σ ρ ≠ 1 ∧ a.evalWith σ ρ ≠ -1
+  | .acoth a     => a.DefinedAtWith σ ρ ∧ a.evalWith σ ρ ≠ 0 ∧ a.evalWith σ ρ ≠ 1 ∧ a.evalWith σ ρ ≠ -1
+  | .asec a      => a.DefinedAtWith σ ρ ∧ a.evalWith σ ρ ≠ 0
+  | .realNthRoot a n => a.DefinedAtWith σ ρ ∧ realRootDomain (a.evalWith σ ρ) n
+
+abbrev CasExpr.DefinedAt := CasExpr.DefinedAtWith .principal
 
 /-- Interior guard: every multi-valued elementary operation is evaluated strictly off its
 branch cut, guaranteeing agreement across all standard cut-closure conventions. -/
-def CasExpr.OffBranchCut (ρ : Nat → ℂ) : CasExpr → Prop
+def CasExpr.OffBranchCutWith (σ : SemProfile) (ρ : Nat → ℂ) : CasExpr → Prop
   | .var _ | .intLit _ | .iUnit | .piConst => True
   | .ratLit _ q  => 0 < q
   | .neg a | .exp a | .abs a | .conj a | .rePart a | .imPart a
-  | .sin a | .cos a | .sinh a | .cosh a => a.OffBranchCut ρ
-  | .add a b | .sub a b | .mul a b => a.OffBranchCut ρ ∧ b.OffBranchCut ρ
-  | .div a b     => a.OffBranchCut ρ ∧ b.OffBranchCut ρ ∧ b.eval ρ ≠ 0
-  | .powInt a n  => a.OffBranchCut ρ ∧ (0 ≤ n ∨ a.eval ρ ≠ 0)
-  | .powRat a _ q => a.OffBranchCut ρ ∧ 0 < q ∧ a.eval ρ ∈ Complex.slitPlane
-  | .cpow a b    => a.OffBranchCut ρ ∧ b.OffBranchCut ρ ∧ a.eval ρ ∈ Complex.slitPlane
-  | .sqrt a | .log a | .arg a => a.OffBranchCut ρ ∧ a.eval ρ ∈ Complex.slitPlane
-  | .tan a       => a.OffBranchCut ρ ∧ Complex.cos (a.eval ρ) ≠ 0
-  | .tanh a      => a.OffBranchCut ρ ∧ Complex.cosh (a.eval ρ) ≠ 0
+  | .sin a | .cos a | .sinh a | .cosh a => a.OffBranchCutWith σ ρ
+  | .add a b | .sub a b | .mul a b => a.OffBranchCutWith σ ρ ∧ b.OffBranchCutWith σ ρ
+  | .div a b     => a.OffBranchCutWith σ ρ ∧ b.OffBranchCutWith σ ρ ∧ b.evalWith σ ρ ≠ 0
+  | .powInt a n  => a.OffBranchCutWith σ ρ ∧ (0 ≤ n ∨ a.evalWith σ ρ ≠ 0)
+  | .powRat a p q => a.OffBranchCutWith σ ρ ∧ 0 < q ∧
+      (match σ with
+       | .principal => a.evalWith σ ρ ∈ Complex.slitPlane
+       | .realOddRoot => a.evalWith σ ρ ∈ Complex.slitPlane ∨
+           (Odd q ∧ (a.evalWith σ ρ).im = 0 ∧ (0 < p ∨ a.evalWith σ ρ ≠ 0)))
+  | .cpow a b    => a.OffBranchCutWith σ ρ ∧ b.OffBranchCutWith σ ρ ∧ a.evalWith σ ρ ∈ Complex.slitPlane
+  | .sqrt a | .log a | .arg a => a.OffBranchCutWith σ ρ ∧ a.evalWith σ ρ ∈ Complex.slitPlane
+  | .tan a       => a.OffBranchCutWith σ ρ ∧ Complex.cos (a.evalWith σ ρ) ≠ 0
+  | .tanh a      => a.OffBranchCutWith σ ρ ∧ Complex.cosh (a.evalWith σ ρ) ≠ 0
   | .asin a | .acos a | .atanh a =>
-      a.OffBranchCut ρ ∧ ((a.eval ρ).im ≠ 0 ∨ (-1 < (a.eval ρ).re ∧ (a.eval ρ).re < 1))
+      a.OffBranchCutWith σ ρ ∧ ((a.evalWith σ ρ).im ≠ 0 ∨ (-1 < (a.evalWith σ ρ).re ∧ (a.evalWith σ ρ).re < 1))
   | .atan a | .asinh a =>
-      a.OffBranchCut ρ ∧ ((a.eval ρ).re ≠ 0 ∨ (-1 < (a.eval ρ).im ∧ (a.eval ρ).im < 1))
+      a.OffBranchCutWith σ ρ ∧ ((a.evalWith σ ρ).re ≠ 0 ∨ (-1 < (a.evalWith σ ρ).im ∧ (a.evalWith σ ρ).im < 1))
   | .acosh a     =>
-      a.OffBranchCut ρ ∧ ((a.eval ρ).im ≠ 0 ∨ 1 < (a.eval ρ).re)
+      a.OffBranchCutWith σ ρ ∧ ((a.evalWith σ ρ).im ≠ 0 ∨ 1 < (a.evalWith σ ρ).re)
+  | .acoth a | .asec a =>
+      a.OffBranchCutWith σ ρ ∧ ((a.evalWith σ ρ).im ≠ 0 ∨ 1 < |(a.evalWith σ ρ).re|)
+  | .realNthRoot a n => a.OffBranchCutWith σ ρ ∧ realRootDomain (a.evalWith σ ρ) n
+
+abbrev CasExpr.OffBranchCut := CasExpr.OffBranchCutWith .principal
 
 /-- Environment `ρ` satisfies all variable domain declarations in `Γ`. -/
 def EnvSatisfies (Γ : List (Nat × VarDom)) (ρ : Nat → ℂ) : Prop :=
@@ -184,12 +237,71 @@ def RefutesRewriteOffCut (Γ : List (Nat × VarDom)) (eIn eOut : CasExpr) : Prop
     eIn.eval ρ ≠ eOut.eval ρ
 
 /-- General defined-point refutation under Mathlib/DLMF upper-lip closure on `(-∞, 0]`. -/
-def RefutesRewrite (Γ : List (Nat × VarDom)) (eIn eOut : CasExpr) : Prop :=
+def RefutesRewriteWith (σ : SemProfile) (Γ : List (Nat × VarDom)) (eIn eOut : CasExpr) : Prop :=
   ∃ ρ : Nat → ℂ,
     EnvSatisfies Γ ρ ∧
-    eIn.DefinedAt ρ ∧
-    eOut.DefinedAt ρ ∧
-    eIn.eval ρ ≠ eOut.eval ρ
+    eIn.DefinedAtWith σ ρ ∧
+    eOut.DefinedAtWith σ ρ ∧
+    eIn.evalWith σ ρ ≠ eOut.evalWith σ ρ
+
+abbrev RefutesRewrite := RefutesRewriteWith .principal
+
+open MeasureTheory Filter
+open scoped Topology
+
+/-- Variable 0 approaches the point from above. Other variables keep their ambient values. -/
+structure RightLimitRefutation (e : CasExpr) (ρ : Nat → ℂ) (x₀ : ℝ) (proposed : ℂ)
+    (σ : SemProfile := .principal) : Prop where
+  defined : ∀ᶠ x : ℝ in 𝓝[>] x₀, e.DefinedAtWith σ (Function.update ρ 0 (x : ℂ))
+  fails : ¬ Tendsto (fun x : ℝ => e.evalWith σ (Function.update ρ 0 (x : ℂ))) (𝓝[>] x₀) (𝓝 proposed)
+
+/-- Variable 0 is integrated and variable 1 is the parameter, shared with the output formula.
+The integral must either diverge or differ from the proposed defined value. -/
+structure ParamDefIntRefutation (integrand formula : CasExpr) (params : Set ℝ) (a b : ℝ)
+    (σ : SemProfile := .principal) where
+  param : ℝ
+  admissible : param ∈ params
+  env : Nat → ℂ
+  param_value : env 1 = param
+  formula_defined : formula.DefinedAtWith σ env
+  integrand_defined : ∀ᵐ (x : ℝ) ∂volume.restrict (Set.uIoc a b),
+    integrand.DefinedAtWith σ (Function.update env 0 (x : ℂ))
+  fails : let f := fun x : ℝ => integrand.evalWith σ (Function.update env 0 (x : ℂ))
+          ¬ (IntervalIntegrable f volume a b ∧ (∫ x in a..b, f x) = formula.evalWith σ env)
+
+structure SolveSetRealRefutation (e : CasExpr) (ρ : Nat → ℂ) (proposed : Set ℝ)
+    (σ : SemProfile := .principal) : Prop where
+  differs : {x : ℝ |
+    let env := Function.update ρ 0 (x : ℂ)
+    e.DefinedAtWith σ env ∧ e.evalWith σ env = 0} ≠ proposed
+
+structure SolveSetComplexRefutation (e : CasExpr) (ρ : Nat → ℂ) (proposed : Set ℂ)
+    (σ : SemProfile := .principal) : Prop where
+  differs : {z : ℂ |
+    let env := Function.update ρ 0 z
+    e.DefinedAtWith σ env ∧ e.evalWith σ env = 0} ≠ proposed
+
+structure FirstOrderRealIvpSpec where
+  rhs : ℝ → ℝ → ℝ
+  s : Set ℝ
+  x₀ : ℝ
+  y₀ : ℝ
+  initial_mem : x₀ ∈ s
+
+namespace FirstOrderRealIvpSpec
+
+def Solves (P : FirstOrderRealIvpSpec) (y : ℝ → ℝ) : Prop :=
+  y P.x₀ = P.y₀ ∧ ∀ x ∈ P.s, HasDerivAt y (P.rhs x (y x)) x
+
+def HasSolution (P : FirstOrderRealIvpSpec) : Prop := ∃ y, P.Solves y
+
+def UniqueOn (P : FirstOrderRealIvpSpec) : Prop :=
+  ∀ y z, P.Solves y → P.Solves z → Set.EqOn y z P.s
+
+def ResidualFailure (P : FirstOrderRealIvpSpec) (y : ℝ → ℝ) : Prop :=
+  ∃ x ∈ P.s, ¬ HasDerivAt y (P.rhs x (y x)) x
+
+end FirstOrderRealIvpSpec
 
 theorem complex_ne_of_re_lt {z w : ℂ} (h : z.re < w.re) : z ≠ w := by
   intro hzw; rw [hzw] at h; exact lt_irrefl _ h
