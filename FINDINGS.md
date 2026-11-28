@@ -1,9 +1,9 @@
-# Soundness Ledger (`F01`–`F23`)
+# Soundness Ledger (`F01`–`F25`)
 
 Computer algebra systems do not share a single extensional semantics: an expression rewrite can violate a command's own documented contract on *every* branch, expose a docstring overclaim, select a coherent non-principal root in an algebraic function field (`Expression(Complex(Integer))`), or follow a documented real-radical option default (`radexpand: true`). Counting all disagreements with Mathlib's principal-branch complex functions as identical "bugs" obscures the distinction a CAS maintainer actually cares about.
 
 Every entry below therefore pairs:
-1. **Semantic classification** across two independent cross-family contract audits ([`reviews/01-documented-semantics-and-framing.md`](reviews/01-documented-semantics-and-framing.md) by GPT-6.2 Astra and [`reviews/02-kimi-documented-semantics.md`](reviews/02-kimi-documented-semantics.md) by Kimi 2.5):
+1. **Semantic classification** across three cross-family reviews ([`reviews/01-documented-semantics-and-framing.md`](reviews/01-documented-semantics-and-framing.md) by GPT-6.2 Astra, [`reviews/02-kimi-documented-semantics.md`](reviews/02-kimi-documented-semantics.md) by Kimi 2.5, and [`reviews/03-kimi-fricas-and-liouville-review.md`](reviews/03-kimi-fricas-and-liouville-review.md) by Kimi 2.5):
    - **Class I — Contract / Internal Contradiction:** Violates the system's own documented specification, fails on *every* branch of the multi-valued operation, or contradicts ground evaluation of the unsimplified input in the same session and option state.
    - **Class II — Interface / Docstring Overclaim:** Delegates to an intentional formal contraction (`powdenest(..., force=True)`, `logcontract`, `lncollect`), while the public wrapper's docstring promises equivalence under weaker hypotheses or omits the hazard.
    - **Class III — Algebraic-Kernel Sheet vs. Principal Branch:** Coherent choice of algebraic root or differential-field generator in FriCAS (`ElemntryKernel.lean`), refuted under principal-branch evaluation (`OffBranchCut`).
@@ -13,7 +13,7 @@ Every entry below therefore pairs:
 
 ---
 
-## Ledger (`F01`–`F23`)
+## Ledger (`F01`–`F25`)
 
 | ID | System & Command | Semantic Class | Input → Emitted Output | Witness & Separation | Exact Guard / Soundness Locus (`↔`) | Codepath & Root Cause | Provenance | Lean 4 Theorem(s) |
 |---|---|---|---|---|---|---|---|---|
@@ -40,6 +40,8 @@ Every entry below therefore pairs:
 | **F21** | SymPy 1.14.0 `solveset(..., S.Reals)` | **Class I** (omits genuine off-cut real root `x = 1` from explicit `FiniteSet(2)`) | `solveset((x-2)*(sqrt(3+4*I*x)-(2+I)), x, S.Reals)` → `{2}` | `x = 1` (`OffBranchCut`): `sqrt(3+4i) = 2+i`, true set `{1, 2}` | Even-root target filter `Re w > 0 ∨ (Re w = 0 ∧ Im w ≥ 0)` (not `w ∈ [0, ∞)`) | `solvers/solveset.py:266–281` (`_invert_real` intersects target with `[0, ∞)`) | Source audit (GPT-6.2 Astra) | `f21_sympy_solveset_missed_real_root_false` |
 | **F22** | **Maxima 5.50.0** `ode2`+`ic1` & **Sage 10.10** `desolve` *(SymPy `ics` raises `NotImplementedError`)* | **Class I** (Maxima & Sage drop the **unique** positive solution `(1+x)^(-2)` on `(-1, ∞)` and return a function solving the conjugate ODE `y' = 2y(-x√y - 1)`) | `y' = 2*y*(x*sqrt(y) - 1), y(0) = 1` → `1 / (x + 1 - 2*e^x)^2` *(SymPy unrestricted `dsolve` includes `C1 = -2`, rejected by `checkodesol`; `dsolve(..., ics={y(0):1})` raises `NotImplementedError`)* | Every `x ≠ 0` (e.g. `x = 1`): residual `4x / (x + 1 - 2e^x)³ ≠ 0` | `x + 1 + C₁ e^x > 0` (`C₁ = 0` for `y(0) = 1`); uniqueness proved in `venselaar_ivp_unique` | **Shared Maxima path:** `share/diffequations/ode2.mac:150,339` (`solvebernoulli` + `ic1`); Sage `desolvers.py:579–613` wraps Maxima | Primary source ([MO #16521](https://mathoverflow.net/a/16521), Venselaar) | `venselaar_ivp_unique`, `venselaarCas_solves_conjugate_ode`, `f22_maxima_sage_venselaar_ivp_false` |
 | **F23** | SymPy 1.14.0 `integrate` (free parameter `a`) | **Class I** (unconditional antiderivative difference across interior double pole `a ∈ (0, 2)`) | `integrate(1 / (x - a)**2, (x, 0, 2))` → `-1/(2 - a) - 1/a` | `a = 1`: `+∞` (`¬ IntervalIntegrable`) vs `-2` | `a ∉ [0, 2]` (for `a ∈ ℝ`) | `core/expr.py:_eval_interval` omits symbolic pole-in-interval condition | Source audit (GPT-6.2 Astra) | `f23_sympy_parametric_pole_integral_false` |
+| **F24** | FriCAS 1.4.0 `normalize` | **Class I** (**fails on every `asin` branch**: `sin(-1) = -sin(1) ≠ sin(1)`, so `-z` is not a preimage of `sin(z)`) | `normalize(asin(sin(z)))` → `-z` | `z = 1/2` (`OffBranchCut`): `+1/2` vs `-1/2`; `z = 1`: `sin(-1) ≠ sin(1)` | Only `z ∈ πℤ` satisfies `sin(-z) = sin(z)` | `efstruc.spad` tangent half-angle `asin(sin z)` sign inversion | Archive triage ([`TRIAGE.md`](TRIAGE.md), GPT-6.2 Astra) | `f24_fricas_normalize_asin_sin_false`, `principalArcsin_sin_half` |
+| **F25** | Maxima 5.50.0 `rectform` (`domain:complex; m1pbranch:true`) | **Class I** (contradicts same-session ground `rectform((1/(-2))^(2/3))` by cancelling polar phase against `x^(2/3)`) | `rectform((1/x)^(2/3))` → `(cos(2*atan2(0,x)/3) + %i*sin(...)) / x^(2/3)` (`1/(-x)^(2/3)` under `x < 0`) | `x = -2`: ground `-1/2^(5/3) + i√3/2^(5/3)` vs symbolic `+1/2^(2/3)` (purely real) | `0 < x` | `rpart.lisp:290–309` (`risplit-expt`) + `simp.lisp:2117–2122` (`evnump` drops `|x|` on `|x|^(-2/3)` under `domain:complex`) | Archive triage ([`TRIAGE.md`](TRIAGE.md), GPT-6.2 Astra) | `f25_maxima_rectform_m1pbranch_neg_pow_false` |
 
 ---
 
