@@ -1,79 +1,41 @@
-# What Still Feels Like Horseshit (`HORSESHIT.md`)
+# Where the evidence still stops
 
-An honest self-audit of what is solid in `casaudit` right now versus where the current pipeline still relies on manual glue, heuristic tolerances, or narrow problem framing. Naming a limitation does not excuse it; each item below names the concrete defect in our own tooling and what replaces it.
+The original sweep mixed three questions. What did the interpreter actually return? Do the two expressions agree under a specified interpretation? Does the public command promise that interpretation? Fixing the first two exposed both a spurious FriCAS witness and a real FriCAS inconsistency. Only the latter survives a change of algebraic branch. [Per-command review](reviews/01-documented-semantics-and-framing.md) · [Candidate triage](TRIAGE.md)
 
----
+## 1. A theorem about the expression the CAS printed
 
-## 1. The Hand-Translation Seam Between CAS Output and Lean Theorem
+The published reproducer now decodes supported elementary output from the live system. It uses SymPy expression objects where available and a restricted infix decoder for other printed forms. The Venselaar check differentiates the returned candidate and evaluates its residual. SymPy’s initial-condition call raises an exception, and the general family admits a spurious specialization. The reproducer tests these separately. [Reproducer](repros/verify_findings.py)
 
-**What happens today:** Every theorem in `lean/CasAudit/Findings/` (`F01`–`F23`) is genuinely checked by the Lean 4.35.0 kernel (`propext`, `Classical.choice`, `Quot.sound` only, enforced by `set_option leancert.trust "kernel"` and `lean/CasAudit/Audit.lean`), and `repros/verify_findings.py` re-executes the live CAS binaries against 256-bit `Arb` balls. **However, a human/model still wrote the Lean theorem statement from the CAS output.**
+The Python-to-Lean emitter can write a witness environment and a proposed refutation. The kernel checks the proofs actually supplied in Lean. Connecting arbitrary native machine S-expressions or FriCAS `InputForm` to a proof term still requires a faithful decoder, an interpretation of the command’s assumptions and result, and proof synthesis. Pretty-printing, reparsing, and hand-selecting a theorem each leave room for a different proposition to enter the chain. Scalar rewrites, filter limits, sets of solutions and initial-value problems need different translations. [Emitter](src/casaudit/certify.py) · [Query specifications](lean/CasAudit/Expr.lean)
 
-**Why that is horseshit:** If a translator mis-parenthesizes a CAS output or maps a CAS operator onto the wrong Mathlib constant, Lean proves a true mathematical theorem about an expression the CAS did not emit. In `compiler-audit`, the compiler binary itself ran on the input; in `spice-smt-bench` and `obend`'s `Obend.Judge.registry`, untrusted solver output is parsed mechanically by a total decoder.
+## 2. Certified separation and printed decimals
 
-**Fix:** Parse exact machine AST dumps (`SymPy` `srepr`, `Maxima` Lisp S-expressions, `FriCAS` `InputForm`, `Giac` prefix trees, `Sage` expression trees) directly into `CasExpr`, bind the SHA-256 digest of the raw CAS transcript + version string, and emit `RefutesRewriteOffCut` proofs automatically with zero hand-edited theorem statements.
+For decoded output, both the reproducer’s elementary rewrite checks and the discovery runners can enclose both expressions from exact coordinates at 128 → 256 → 512 bits. They stop on finite, defined separation. Inconclusive exact comparison cannot be promoted by a conflicting native decimal. Some non-rewrite checks use direct set substitution, integral signs or fixed-precision bounds instead. [Arb implementation](src/casaudit/oracle.py) · [Reproducer](repros/verify_findings.py)
 
----
+For unknown output heads, the runner labels a candidate `native-decimal`. It compares the numeric output with the principal input ball and checks for disagreement with the native ground input. The padding is a noise allowance. It cannot bound an inaccurate native evaluator, and it can hide small differences. Even a `parsed-arb` separation certifies a statement about the decoded trees under the chosen semantics. It does not certify the printer or the native numeric path. [Acceptance code](src/casaudit/runners.py)
 
-## 2. Decimal-Tolerance Comparison on the CAS Side in `runners.py`
+## 3. What each session actually observed
 
-**What happens today:** In `src/casaudit/runners.py`, the input expression `e_in` gets a genuine 256-bit `flint.acb` enclosure `B_true`, **but the CAS output `e_out` does not.** Instead, `runners.py` asks the target CAS to float-evaluate `e_out` (`evalf(35)`, `bfloat`, `Complex(Float)`) and wraps the resulting decimal string in a heuristic radius `max(1e-10, |B_true| * 1e-25)` (`_decimal_pair_disjoint_from_acb`).
+All five runners now compute a direct ground value before comparing it with a symbolic output specialized at the same point. On-cut acceptance requires native disagreement as well as separation. Where the output tree is unavailable, the runner also requires native disagreement. Giac emits result vectors on stdout. FriCAS prints an expression tag and both numbers in one typed call, so a failed point conversion emits no row. A live regression forces a failure between two successes and checks the missing tag. Another exercises the Giac log-square and reciprocal-log examples through the public batch runner. [Regression controls](repros/test_runner_evidence.py) · [Historical failure and post-fix counts](TRIAGE.md)
 
-**Why that is horseshit:**
-1. It trusts the **target CAS's own floating-point evaluator** on `e_out` (which can have bugs of its own—e.g., Giac 2.0.0's double-precision `acosh(-0.5)` negates the imaginary part relative to exact `acosh(-1/2)`!).
-2. A heuristic decimal pad is not a certified ball: at huge magnitudes (`2^1000` at 35 decimal digits, absolute rounding ~`10^266`) a `1e-25` relative pad is sound, whereas near subtle cancellations a `1e-10` floor hides real `1e-12` discrepancies.
+The output unit is the first accepted witness per template and operation. A successful subprocess may have skipped a simplification, encountered a nonnumeric value, or emitted a form outside the decoder. A zero count gives no expression-by-expression coverage guarantee. Native disagreement can also reveal differing exact and floating-point paths within a single implementation. It calls for a reproducible mathematical diagnosis.
 
-**Fix:** Once `e_out` is parsed back into `ir.Expr`, evaluate **both** `e_in` and `e_out` directly inside `flint.acb` (escalating precision 128 → 512 → 2048 bits when balls overlap) or FLINT 3's exact algebraic/transcendental field engine (`qqbar_t` / Calcium `ca_t`).
+## 4. Cut closures and mutation controls
 
----
+At 2, SymPy and Arb both return π/2 − i log(2+√3) for arcsine. Arctangent at −2i genuinely differs. Mathlib’s choice puts the real part at +π/2 and SymPy and Arb put it at −π/2. In Lean, `atan(z)+atan(-z)` is π at −2i and identically zero on its guarded interior. `Teeth.lean` proves the defined-point refutation and the impossibility of the corresponding off-cut refutation. Its other controls distinguish real and principal cube roots and prove log-product additivity on the right half-plane. These theorems test the mathematical definitions. The live runner controls separately test the admission code. [Lean controls](lean/CasAudit/Teeth.lean) · [Runner controls](repros/test_runner_evidence.py)
 
-## 3. Unenforced Ground-Input Cross-Checks in `runners.py`
+## 5. Function-field roots, assumptions and validity regions
 
-**What happens today:** `ORACLE.md` §3.2 states that on-cut findings are cross-checked against the target CAS's own ground point evaluation in the same session, yet `runners.py` computes `ground_vals` only for SymPy and Sage (without gating acceptance on it) and writes `"see repro"` for Maxima, Giac, and FriCAS.
+The discovery runner skips FriCAS cases with any real or sign-constrained variable. Its symbolic domain has Gaussian-integer coefficients and carries no such assumption on an indeterminate. This preserves the meaning of submitted queries but leaves those other domains untested by this runner.
 
-**Why that is horseshit:** Prose in `ORACLE.md` got ahead of the batch runner. While every published finding `F01`–`F23` was verified individually in-session (and in `repros/verify_findings.py`), the batch discovery runner itself does not yet enforce the gate it advertises.
+The source extractor checks the presence of all 72 inverse-composition branches in the two six-by-six tables and can replay them in two expression domains. The algebraic column theorems impose one shared root and check the conic, quotients, reciprocals and defining inverse. Eleven columns admit the stated identities at regular points. The `acoth` column yields −z from cosh/sinh despite its direct entry z. Its repaired column is consistent. The principal-function modules separately cover sine, cosine, sinh and cosh rows, including conditional iff results. Counting all 72 source rows as individually proved principal-branch formulas would overstate that coverage. [Source extractor](src/casaudit/extract_fricas_elemntry.py) · [Kernel identities](lean/CasAudit/FriCAS/ElemntryKernel.lean) · [Trig](lean/CasAudit/FriCAS/ElemntryTrig.lean) · [Hyperbolic](lean/CasAudit/FriCAS/ElemntryHyp.lean)
 
-**Fix:** Compute `ground_in` in all five batch runners and enforce a strict two-tier acceptance contract:
-- **Tier A (`OffBranchCut`):** `e_in` and `e_out` are both strictly `OffBranchCut` at $\rho$ in `Arb` (`RefutesRewriteOffCut`—cut-closure independent).
-- **Tier B (On-cut internal contradiction):** `OffBranchCut` fails at $\rho$, so acceptance requires *both* `Arb` separation *and* internal disagreement between the CAS's own ground evaluation of `e_in(z0)` and `e_out(z0)` in the same session/mode.
+## 6. Discovery and quantified results
 
----
+The branch generator submits 154 deterministic scalar templates before backend-specific exclusions. It takes at most six points per case, including at most six ordered pairs for two-variable inputs. This samples only part of the available witness bank. It does not generate arbitrary equations, integrals or ODEs. The five iff theorems for F04, F07, F11, F12 and F15 instead characterize entire validity regions, including which endpoints belong. For Venselaar’s IVP, Lean proves that (1+x)⁻² solves the equation on (−1,∞), agrees there with every **positive** solution, and that the rejected expression satisfies an ODE with the opposite sign on the x√y term. The positivity hypothesis belongs in the uniqueness claim. [Generator](src/casaudit/gen_branch_cuts.py) · [Exact loci](lean/CasAudit/Loci.lean) · [IVP theorems](lean/CasAudit/VenselaarUniqueness.lean)
 
-## 4. Cut-Closure Traps (`RefutesRewrite` Without `OffBranchCut`)
+## 7. Non-elementarity and effective bounds
 
-**What happens today:** `lean/CasAudit/Expr.lean` defines both `RefutesRewriteOffCut` (requiring `OffBranchCut`) and `RefutesRewrite` (requiring only `DefinedAt`).
+For each characteristic-zero field k of constants, the project proves that no finite elementary differential tower preserving constants over the specified k(x)(t) contains a primitive of t when t′=2xt, or of t/x when t′=t. These are the algebraic presentations of ∫e^(x²) dx and ∫e^x/x dx. The certificates derive unsolvable rational differential equations over k(x), prove the needed constant-field result for these base exponentials, and descend through a supplied elementary tower. Mathlib supplies the finite-dimensional algebraic descent. [Certificate statements and build command](docs/LIOUVILLE-CERTIFICATES.md) · [Tower theorem](lean/CasAudit/Liouville/Tower.lean)
 
-**Why `RefutesRewrite` alone is dangerous:** On the open cut complement (`OffBranchCut`), Mathlib, DLMF, `Arb`, SymPy, Sage, Maxima, FriCAS, and Giac agree on every elementary function. *On* two-sided inverse-trigonometric cuts, DLMF §4.23 gives two boundary values and systems legitimately choose different closures:
-- At $z = -2i$, Mathlib's `Complex.arctan (-2*I)` evaluates to $+\frac{\pi}{2} - \frac{i}{2}\ln 3$, whereas `Arb` and `SymPy` evaluate `atan(-2j)` to $-\frac{\pi}{2} - \frac{i}{2}\ln 3$. Consequently, `RefutesRewrite` on `atan(z) + atan(-z) -> 0` at $z = -2i$ is **provable in Lean** even though `atan(z) + atan(-z) = 0` holds identically in SymPy/Arb!
-- At $z = 2$, `principalArcsin 2` and `Arb` give $\frac{\pi}{2} - i\ln(2+\sqrt{3})$, whereas `SymPy` gives $\frac{\pi}{2} + i\ln(2+\sqrt{3})$.
-
-**Fix:** Never accept an automated `RefutesRewrite` certificate on a cut unless accompanied by an explicit theorem proving that the target CAS's *own* evaluation or limit from the analytic interior contradicts the rewrite; default all automated Stage-2 emission to `RefutesRewriteOffCut` + planted negative ("#tooth") tests that verify `atan(z) + atan(-z) -> 0` cannot be falsely flagged.
-
----
-
-## 5. FriCAS Type-Tower vs. Assumption-Table Mismatch
-
-**What happens today:** `run_fricas_batch` places every expression into `Expression(Complex(Integer))` and drops `VarDecl` domain constraints (`real`, `positive`, `negative`), while skipping `arg`, `abs`, `conj`, `re`, and `im`.
-
-**Why that is horseshit:** FriCAS is an Axiom-family typed computer algebra system—domain assumptions live in algebraic domain constructors (`RealClosure(Fraction(Integer))`, `AlgebraicNumber`), not mutable global `assume(x < 0)` tables. Running a `VarDom.NEGATIVE` query in unconstrained `Expression(Complex(Integer))` tests a broader claim than `Gamma` specifies.
-
-**Fix:** Restrict FriCAS batch queries to `VarDom.COMPLEX` (for `Expression(Complex(Integer))`) or `RealClosure(Fraction(Integer))` (for real algebraic queries), never silently dropping assumptions.
-
----
-
-## 6. Template Bank Pretending to Be a Fuzzer
-
-**What happens today:** `src/casaudit/gen_branch_cuts.py` generates ~70–130 expressions from five hand-authored parametric schemas, evaluated on a fixed deterministic list of 6–11 witnesses per variable. Half of our deepest bugs (`F16`–`F23`: `defint.lisp` branch-cut jumps, `limits.py` `set_signs`, `solveset` `_invert_real`, Venselaar's Bernoulli ODE) were found by targeted source-code reading + cross-family adversarial probing, not by `gen_branch_cuts.py`.
-
-**Why that is horseshit:** Hand-written templates only look where the author already suspected bugs, and a 6-point witness bank misses thin error regions (e.g., $\pi < x \ln 2 < 2\pi$ in `F15`, which needed $x = 6$ while the bank stopped at $4$).
-
-**Fix:** Replace static templates with grammar/e-graph term synthesis (`egglog` / `Hypothesis` / `proptest`) + randomized logarithmic-scale rational/Gaussian-rational witness sampling + automatic AST shrinking.
-
----
-
-## 7. Only the Easy Polarity So Far (Point Counterexamples vs. Universal Certificates)
-
-**What happens today:** Disproving a universal claim $\forall z \in D,\; f(z) = g(z)$ needs only one witness $z_0 \in \mathbb{Q}(i)$ and ball arithmetic.
-
-**What remains completely unbuilt (`START.md` Entries 40 & 39):**
-- **Certified non-integrability (Entry 40):** Formalizing differential fields, Liouville's theorem on elementary antiderivatives, and Risch / Hermite–Rothstein–Trager non-integrability witnesses in Lean 4 so a CAS can prove *"no elementary antiderivative exists"* rather than returning an uncertified noun form.
-- **Effective Baker bounds (Entry 39):** Chudnovsky (`arXiv:2611.30820v1`, 2026-11-23) formalized an *ineffective* linear-forms-in-rational-logarithms measure in Lean 4; effective Baker–Wüstholz / Matveev bounds + LLL height reduction for finite Diophantine sieves remain open.
+Entry 40 still lacks an algorithm that takes a general CAS integrand, constructs and validates the tower and constant-field hypotheses, and emits a certificate covering algebraic Risch cases. General elementary-constant recognition and any use of Schanuel-type assumptions need an explicit treatment. Entry 39 still lacks a project implementation of an effective Baker–Wüstholz or Matveev bound with explicit constants and a verified LLL reduction from that bound to a finite search. A qualitative transcendence result or an ineffective constant supplies no executable search limit. [Scope of the integration certificates](docs/LIOUVILLE-CERTIFICATES.md) · [Entry 39 sources](SOURCES.md)
