@@ -167,9 +167,6 @@ noncomputable def CasExpr.evalWith (σ : SemProfile) (ρ : Nat → ℂ) : CasExp
 
 noncomputable def CasExpr.eval (ρ : Nat → ℂ) (e : CasExpr) : ℂ := e.evalWith .principal ρ
 
--- Keep `simp [CasExpr.eval]` reducing the evaluator on concrete syntax trees.
-attribute [eqns CasExpr.evalWith.eq_def] CasExpr.eval
-
 /-- Recursive domain-definedness guard ruling out poles and Mathlib junk values. -/
 def CasExpr.DefinedAtWith (σ : SemProfile) (ρ : Nat → ℂ) : CasExpr → Prop
   | .var _ | .intLit _ | .iUnit | .piConst => True
@@ -191,7 +188,7 @@ def CasExpr.DefinedAtWith (σ : SemProfile) (ρ : Nat → ℂ) : CasExpr → Pro
   | .asec a      => a.DefinedAtWith σ ρ ∧ a.evalWith σ ρ ≠ 0
   | .realNthRoot a n => a.DefinedAtWith σ ρ ∧ realRootDomain (a.evalWith σ ρ) n
 
-abbrev CasExpr.DefinedAt := CasExpr.DefinedAtWith .principal
+def CasExpr.DefinedAt (ρ : Nat → ℂ) (e : CasExpr) : Prop := e.DefinedAtWith .principal ρ
 
 /-- Interior guard: every multi-valued elementary operation is evaluated strictly off its
 branch cut, guaranteeing agreement across all standard cut-closure conventions. -/
@@ -222,7 +219,24 @@ def CasExpr.OffBranchCutWith (σ : SemProfile) (ρ : Nat → ℂ) : CasExpr → 
       a.OffBranchCutWith σ ρ ∧ ((a.evalWith σ ρ).im ≠ 0 ∨ 1 < |(a.evalWith σ ρ).re|)
   | .realNthRoot a n => a.OffBranchCutWith σ ρ ∧ realRootDomain (a.evalWith σ ρ) n
 
-abbrev CasExpr.OffBranchCut := CasExpr.OffBranchCutWith .principal
+def CasExpr.OffBranchCut (ρ : Nat → ℂ) (e : CasExpr) : Prop := e.OffBranchCutWith .principal ρ
+
+-- Reuse constructor equations so `simp [CasExpr.eval]` and the two guard aliases
+-- reduce known syntax and stop at a symbolic subtree.
+open Lean Elab Command in
+run_cmd
+  for (aliasName, impl) in #[(``CasExpr.eval, ``CasExpr.evalWith),
+      (``CasExpr.DefinedAt, ``CasExpr.DefinedAtWith), (``CasExpr.OffBranchCut, ``CasExpr.OffBranchCutWith)] do
+    let some eqs ← liftTermElabM <| Meta.getEqnsFor? impl
+      | throwError "missing constructor equations for {impl}"
+    let eqs := if aliasName == ``CasExpr.eval then eqs.push ``SemProfile.powRat.eq_1 else eqs
+    let names := eqs.map mkIdent
+    elabCommand (← `(attribute [eqns $names*] $(mkIdent aliasName)))
+
+-- Exercise the principal simp interface on a rational power with an unknown sibling.
+example (ρ : Nat → ℂ) (e : CasExpr) :
+    (CasExpr.mul (.powRat (.intLit 1) 1 3) e).eval ρ = e.eval ρ := by
+  simp only [CasExpr.eval, Int.cast_one, Complex.one_cpow, one_mul]
 
 /-- Environment `ρ` satisfies all variable domain declarations in `Γ`. -/
 def EnvSatisfies (Γ : List (Nat × VarDom)) (ρ : Nat → ℂ) : Prop :=
