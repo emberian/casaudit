@@ -10,7 +10,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 set_option leancert.trust "kernel"
 
 /-!
-# Kernel-Checked Refutations: Simplification Under Branch Cuts (`F01`–`F15`)
+# Kernel-Checked Refutations: Simplification Under Branch Cuts (`F01`–`F15`, `F24`–`F25`)
 
 Every theorem in this module refutes an actual symbolic simplification or evaluation
 emitted by one of the five free computer algebra systems (SymPy 1.14.0, SageMath 10.10,
@@ -502,5 +502,143 @@ theorem f15_giac_ln_pos_base_imag_exp_false :
   linarith
 
 #assert_trust kernel f15_giac_ln_pos_base_imag_exp_false
+
+/-! ### F24: FriCAS 1.4.0 — `normalize(asin(sin(z)))` returns `-z`
+In both `Expression(Integer)` and `Expression(Complex(Integer))`, FriCAS 1.4.0 `normalize`
+rewrites `asin(sin(z))` to `-z` with inverted sign. We prove both principal-branch failure
+(at `z = 1/2` over `ℂ` and `ℝ`) and branch-independent forward-composition failure
+(`sin(-z) ≠ sin(z)` at `z = 1`, certified via `interval_decide`), establishing that `-z` is
+not any branch of `arcsin(sin(z))`. -/
+
+theorem principalArcsin_sin_half :
+    principalArcsin (Complex.sin (1 / 2 : ℂ)) = (1 / 2 : ℂ) := by
+  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  have hc_pos : 0 < Real.cos (1 / 2) :=
+    Real.cos_pos_of_mem_Ioo ⟨by linarith, by linarith⟩
+  have hhalf : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by push_cast; rfl
+  have hsin : Complex.sin (1 / 2 : ℂ) = (Real.sin (1 / 2) : ℂ) := by
+    rw [hhalf, ← Complex.ofReal_sin]
+  have h1msq : 1 - (Real.sin (1 / 2) : ℂ) ^ 2 = ((Real.cos (1 / 2) ^ 2 : ℝ) : ℂ) := by
+    have hre : 1 - Real.sin (1 / 2) ^ 2 = Real.cos (1 / 2) ^ 2 := by
+      linarith [Real.sin_sq_add_cos_sq (1 / 2)]
+    exact_mod_cast hre
+  have hsqrt : (((Real.cos (1 / 2) ^ 2 : ℝ) : ℂ) ^ ((1 : ℂ) / 2)) = (Real.cos (1 / 2) : ℂ) := by
+    have hexp : ((1 : ℂ) / 2) = ((1 / 2 : ℝ) : ℂ) := by push_cast; rfl
+    rw [hexp, ← Complex.ofReal_cpow (sq_nonneg _), ← Real.sqrt_eq_rpow, Real.sqrt_sq hc_pos.le]
+  have harg_exp : Complex.I * (Real.sin (1 / 2) : ℂ) + (Real.cos (1 / 2) : ℂ) =
+      Complex.exp (((1 / 2 : ℝ) : ℂ) * Complex.I) := by
+    rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+    ring
+  have hlog : Complex.log (Complex.exp (((1 / 2 : ℝ) : ℂ) * Complex.I)) =
+      ((1 / 2 : ℝ) : ℂ) * Complex.I := by
+    apply Complex.log_exp
+    · simp only [Complex.mul_I_im, Complex.ofReal_re]; linarith
+    · simp only [Complex.mul_I_im, Complex.ofReal_re]; linarith
+  unfold principalArcsin
+  rw [hsin, h1msq, hsqrt, harg_exp, hlog]
+  calc -Complex.I * (((1 / 2 : ℝ) : ℂ) * Complex.I)
+      = -(Complex.I * Complex.I) * (1 / 2 : ℂ) := by push_cast; ring
+    _ = (1 / 2 : ℂ) := by rw [Complex.I_mul_I]; norm_num
+
+#assert_trust kernel principalArcsin_sin_half
+
+theorem f24_fricas_normalize_asin_sin_false :
+    principalArcsin (Complex.sin (1 / 2 : ℂ)) ≠ -(1 / 2 : ℂ) ∧
+    (¬ ∀ x : ℝ, Real.arcsin (Real.sin x) = -x) ∧
+    (¬ ∀ z : ℂ, Complex.sin (-z) = Complex.sin z) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [principalArcsin_sin_half]
+    norm_num
+  · intro h
+    have hhalf := h (1 / 2)
+    have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+    rw [Real.arcsin_sin (by linarith) (by linarith)] at hhalf
+    norm_num at hhalf
+  · intro h
+    have h1 := congrArg Complex.re (h 1)
+    have hsin1 : (0 : ℝ) < Real.sin 1 := by interval_decide
+    have hc1 : (1 : ℂ) = ((1 : ℝ) : ℂ) := by norm_num
+    rw [Complex.sin_neg, Complex.neg_re, hc1, ← Complex.ofReal_sin, Complex.ofReal_re] at h1
+    linarith
+
+#assert_trust kernel f24_fricas_normalize_asin_sin_false
+
+/-! ### F25: Maxima 5.50.0 — `rectform((1/x)^(2/3))` under `domain: complex; m1pbranch: true`
+In `src/rpart.lisp` (`risplit`, line 382; `risplit-expt` / `risplit-expt-real^rat` /
+`risplit-expt-general-form`, lines 236, 290–309), Maxima splits `(1/x)^(2/3)` for real `x`
+using polar modulus `(1/|x|)^(2/3) = |x|^(-2/3)`, which `simpexpt` (`src/simp.lisp:2117–2122`)
+rewrites to `x^(-2/3) = 1/x^(2/3)` even under `$domain = '$complex` because the numerator `2`
+is even (`evnump`). Specializing `rectform((1/x)^(2/3))` at `x = -2` cancels the polar phase
+`exp(2*pi*i/3)` against the denominator `(-2)^(2/3) = 2^(2/3) * exp(2*pi*i/3)` and yields purely
+real `1/2^(2/3)`, whereas ground `rectform((1/(-2))^(2/3))` in the same session returns
+`-1/2^(5/3) + i*sqrt(3)/2^(5/3)` with strictly positive imaginary part. -/
+
+theorem f25_maxima_rectform_m1pbranch_neg_pow_false :
+    (¬ ∀ x : ℝ, x ≠ 0 →
+      (1 / (x : ℂ)) ^ ((2 : ℂ) / 3) =
+        (Complex.cos (2 * (Complex.arg (1 / (x : ℂ)) : ℂ) / 3) +
+          Complex.I * Complex.sin (2 * (Complex.arg (1 / (x : ℂ)) : ℂ) / 3)) /
+          ((x : ℂ) ^ ((2 : ℂ) / 3))) ∧
+    (¬ ∀ x : ℝ, x < 0 →
+      (1 / (x : ℂ)) ^ ((2 : ℂ) / 3) = 1 / (((-x : ℝ) : ℂ) ^ ((2 : ℂ) / 3))) := by
+  have hlhs_im_pos : 0 < ((1 / ((-2 : ℝ) : ℂ)) ^ ((2 : ℂ) / 3)).im := by
+    have hbase : (1 : ℂ) / ((-2 : ℝ) : ℂ) = ((-1 / 2 : ℝ) : ℂ) := by push_cast; norm_num
+    have hexp : ((2 : ℂ) / 3) = ((2 / 3 : ℝ) : ℂ) := by push_cast; rfl
+    rw [hbase, hexp, Complex.cpow_ofReal_im,
+      Complex.arg_ofReal_of_neg (by norm_num : (-1 / 2 : ℝ) < 0)]
+    have hs : 0 < Real.sin (Real.pi * (2 / 3)) :=
+      Real.sin_pos_of_pos_of_lt_pi (by positivity) (by linarith [Real.pi_pos])
+    have hn : 0 < ‖((-1 / 2 : ℝ) : ℂ)‖ ^ (2 / 3 : ℝ) :=
+      Real.rpow_pos_of_pos (by norm_num) _
+    exact mul_pos hn hs
+  refine ⟨?_, ?_⟩
+  · intro h
+    have h2 := h (-2) (by norm_num)
+    have harg : Complex.arg (1 / ((-2 : ℝ) : ℂ)) = Real.pi := by
+      have hbase : (1 : ℂ) / ((-2 : ℝ) : ℂ) = ((-1 / 2 : ℝ) : ℂ) := by push_cast; norm_num
+      rw [hbase]
+      exact Complex.arg_ofReal_of_neg (by norm_num : (-1 / 2 : ℝ) < 0)
+    let w : ℂ := Complex.exp (((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I)
+    have hw_ne : w ≠ 0 := Complex.exp_ne_zero _
+    have hnum : Complex.cos (2 * (Complex.arg (1 / ((-2 : ℝ) : ℂ)) : ℂ) / 3) +
+        Complex.I * Complex.sin (2 * (Complex.arg (1 / ((-2 : ℝ) : ℂ)) : ℂ) / 3) = w := by
+      rw [harg]
+      have hangle : 2 * (Real.pi : ℂ) / 3 = ((2 * Real.pi / 3 : ℝ) : ℂ) := by push_cast; ring
+      rw [hangle]
+      dsimp [w]
+      rw [Complex.exp_mul_I]
+      ring
+    have hden : ((-2 : ℝ) : ℂ) ^ ((2 : ℂ) / 3) =
+        (Real.exp (Real.log 2 * (2 / 3)) : ℂ) * w := by
+      rw [Complex.cpow_def_of_ne_zero (by norm_num : ((-2 : ℝ) : ℂ) ≠ 0)]
+      have hlog : Complex.log ((-2 : ℝ) : ℂ) = (Real.log 2 : ℂ) + (Real.pi : ℂ) * Complex.I := by
+        rw [Complex.log, Complex.arg_ofReal_of_neg (by norm_num : (-2 : ℝ) < 0)]
+        have hnorm : ‖((-2 : ℝ) : ℂ)‖ = 2 := by norm_num
+        rw [hnorm]
+      have hprod : Complex.log ((-2 : ℝ) : ℂ) * ((2 : ℂ) / 3) =
+          ((Real.log 2 * (2 / 3) : ℝ) : ℂ) + ((2 * Real.pi / 3 : ℝ) : ℂ) * Complex.I := by
+        rw [hlog]; push_cast; ring
+      rw [hprod, Complex.exp_add, Complex.ofReal_exp]
+    rw [hnum, hden] at h2
+    have hcancel : w / ((Real.exp (Real.log 2 * (2 / 3)) : ℂ) * w) =
+        (((Real.exp (Real.log 2 * (2 / 3)))⁻¹ : ℝ) : ℂ) := by
+      rw [mul_comm, div_mul_eq_div_div, div_self hw_ne, one_div, Complex.ofReal_inv]
+    rw [hcancel] at h2
+    have him := congrArg Complex.im h2
+    rw [Complex.ofReal_im] at him
+    linarith
+  · intro h
+    have h2 := h (-2) (by norm_num)
+    have hrhs : (1 : ℂ) / (((-(-2 : ℝ) : ℝ) : ℂ) ^ ((2 : ℂ) / 3)) =
+        (((2 ^ (2 / 3 : ℝ))⁻¹ : ℝ) : ℂ) := by
+      have hneg : (-(-2 : ℝ) : ℝ) = 2 := by norm_num
+      have hexp : ((2 : ℂ) / 3) = ((2 / 3 : ℝ) : ℂ) := by push_cast; rfl
+      rw [hneg, hexp, ← Complex.ofReal_cpow (by norm_num : (0 : ℝ) ≤ 2), one_div, Complex.ofReal_inv]
+    rw [hrhs] at h2
+    have him := congrArg Complex.im h2
+    rw [Complex.ofReal_im] at him
+    linarith
+
+#assert_trust kernel f25_maxima_rectform_m1pbranch_neg_pow_false
 
 end CasAudit.Findings
