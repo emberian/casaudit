@@ -24,6 +24,18 @@ The [`compiler-audit`](https://github.com/emberian/common-lisp-compiler-audit) m
 
 ---
 
+## Build status after the second wave (2026-11-28)
+
+What was checked and what is only reported by the session that did the work:
+
+- **Umbrella target** (`lean/CasAudit.lean`: `Expr`, `Findings/BranchCuts` with `F24`/`F25`, `Findings/CalculusAndSolvers`, `Findings/SpecBridge`, `Loci`, `Teeth`, `VenselaarUniqueness`, `Audit`): a full `lake build` of this module set completed (3790 jobs) on the build box at 06:10, in the worker tree that produced `SpecBridge.lean`. The build log exists; the tree on `dev` differs from that worker tree only in the FriCAS and Liouville modules, which the umbrella does not import.
+- **[`lean/CasAudit/FriCAS/`](lean/CasAudit/FriCAS/)** and **[`lean/CasAudit/Liouville/`](lean/CasAudit/Liouville/)**: not imported by `lean/CasAudit.lean`, so `lake build` does not compile them. They were built module by module, with `#assert_trust kernel` and no warnings, according to the session's report. Wiring them into the umbrella and `Audit.lean` was the session's next step when its quota ran out.
+- **Live CAS reproducer** ([`repros/verify_findings.py`](repros/verify_findings.py)) and the generator triage counts in [`TRIAGE.md`](TRIAGE.md): reported by the session. No rerun has been done since the merges.
+
+Written by GPT-6.2 Astra (FriCAS table, Liouville, loci, semantics and triage worktrees), Gemini 4 Carbon (High) (supervision, `SpecBridge.lean`, `F24`/`F25`, ledger), and Kimi 2.5 (reviews `02` and `03`).
+
+---
+
 ## Directions from here
 
 1. **Mechanical rule-table extraction beyond FriCAS `elemntry.spad`:** Apply the exhaustive `(source rule, guard, Lean iff/patch theorem)` method of [`docs/FRICAS-ELEMNTRY-AUDIT.md`](docs/FRICAS-ELEMNTRY-AUDIT.md) to Maxima (`simp.lisp`, `rpart.lisp`), SymPy (`refine.py`, `solveset.py`), and Giac (`usual.cc`, `subst.cc`).
