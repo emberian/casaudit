@@ -2,6 +2,9 @@ import Lean
 import CasAudit.Expr
 import CasAudit.Findings.BranchCuts
 import CasAudit.Findings.CalculusAndSolvers
+import CasAudit.Loci
+import CasAudit.Teeth
+import CasAudit.VenselaarUniqueness
 
 set_option leancert.trust "kernel"
 
@@ -10,9 +13,9 @@ set_option leancert.trust "kernel"
 
 1. Instantiates `RefutesRewriteOffCut` directly on `CasAudit.CasExpr` trees so the shared
    AST semantics (`eval`, `OffBranchCut`, `EnvSatisfies`) is exercised end-to-end.
-2. Runs a compile-time `Lean.CoreM` audit (`Lean.collectAxioms`) over every `f01_*`..`f23_*`
-   theorem in `CasAudit.Findings`, failing compilation if any theorem is missing or depends
-   on anything outside Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+2. Checks the 23 original findings, the expression semantics and the locus, mutation and IVP
+   proofs with `Lean.collectAxioms`. Every audited theorem must use only `propext`,
+   `Classical.choice` and `Quot.sound`.
 -/
 
 namespace CasAudit.Audit
@@ -110,29 +113,33 @@ theorem ast_f11_refutes_offcut :
 
 #assert_trust kernel ast_f11_refutes_offcut
 
-/-- Compile-time verification that all published finding theorems (`f01_*`..`f23_*`) and
-AST certificates depend solely on Lean's three foundational axioms. -/
+/-- Check transitive dependencies, including those of local helper theorems. -/
+private def checkAxioms (declName : Lean.Name) : Lean.CoreM Unit := do
+  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let extra := (← Lean.collectAxioms declName).filter fun ax => !allowed.contains ax
+  unless extra.isEmpty do
+    throwError "{declName} uses disallowed axioms: {extra}"
+
 private def checkFindingAxioms : Lean.CoreM Unit := do
   let env ← Lean.getEnv
-  let modules := #[`CasAudit.Findings.BranchCuts, `CasAudit.Findings.CalculusAndSolvers]
-  let allowed := #[``propext, ``Classical.choice, ``Quot.sound]
+  let original := #[`CasAudit.Findings.BranchCuts, `CasAudit.Findings.CalculusAndSolvers]
+  let modules := original ++ #[`CasAudit.Expr, `CasAudit.Loci, `CasAudit.Teeth,
+    `CasAudit.VenselaarUniqueness]
   let mut count : Nat := 0
   for modName in modules do
     let some idx := env.getModuleIdx? modName
       | throwError "missing module {modName}"
     for declName in env.header.moduleData[idx.toNat]!.constNames do
-      if declName.isInternal then continue
-      if declName.getPrefix != `CasAudit.Findings then continue
-      if !(declName.getString!.startsWith "f") then continue
       let info ← Lean.getConstInfo declName
-      unless info.isTheorem do
-        throwError "{declName} is not a theorem"
-      let extra := (← Lean.collectAxioms declName).filter fun ax => !allowed.contains ax
-      unless extra.isEmpty do
-        throwError "{declName} uses disallowed axioms: {extra}"
-      count := count + 1
+      if original.contains modName && declName.getPrefix == `CasAudit.Findings &&
+          declName.getString!.startsWith "f" then
+        unless info.isTheorem do throwError "{declName} is not a theorem"
+        count := count + 1
+      if info.isTheorem then checkAxioms declName
   unless count == 23 do
     throwError "expected 23 verified finding theorems in CasAudit.Findings, found {count}"
+  for declName in #[``ast_f06_refutes_offcut, ``ast_f07_refutes_offcut, ``ast_f11_refutes_offcut] do
+    checkAxioms declName
 
 run_cmd Lean.Elab.Command.liftCoreM checkFindingAxioms
 

@@ -244,11 +244,11 @@ noncomputable def venselaarTrue (x : ℝ) : ℝ := (1 + x) ^ (-2 : ℤ)
 
 noncomputable def venselaarCas (x : ℝ) : ℝ := (x + 1 - 2 * Real.exp x) ^ (-2 : ℤ)
 
-private theorem deriv_inv_sq {g : ℝ → ℝ} {x d : ℝ} (hg : HasDerivAt g d x) (hn : g x ≠ 0) :
+theorem deriv_inv_sq {g : ℝ → ℝ} {x d : ℝ} (hg : HasDerivAt g d x) (hn : g x ≠ 0) :
     deriv (fun t => g t ^ (-2 : ℤ)) x = -2 * ((g x) ^ 3)⁻¹ * d := by
   simpa [Function.comp_def] using ((hasDerivAt_zpow (-2) (g x) (Or.inl hn)).comp x hg).deriv
 
-private theorem sqrt_inv_sq (d : ℝ) : Real.sqrt (d ^ (-2 : ℤ)) = |d|⁻¹ := by
+theorem sqrt_inv_sq (d : ℝ) : Real.sqrt (d ^ (-2 : ℤ)) = |d|⁻¹ := by
   rw [zpow_neg, zpow_ofNat, Real.sqrt_inv, Real.sqrt_sq_eq_abs]
 
 theorem f22_maxima_sage_sympy_venselaar_ivp_false :
