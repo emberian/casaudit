@@ -707,7 +707,9 @@ def run_fricas_batch(
                 specialized = f"eval({eo},[{variables}],[{point}])" if c.vars else eo
                 # All arguments must evaluate before pointRow can print. There is
                 # no shared numeric binding to survive an interpreter error.
-                lines.append(f'pointRow("FR_ROW|{c.case_id}|{op}|{idx}|",unparse({eo}::InputForm),'
+                # Escape '_' as '__' because '_' is FriCAS's input-string escape character.
+                fr_tag = f"FR_ROW|{c.case_id}|{op}|{idx}|".replace("_", "__")
+                lines.append(f'pointRow("{fr_tag}",unparse({eo}::InputForm),'
                              f'complexNumeric({specialized}),ground{case_idx}p{idx})')
 
     proc = subprocess.run(

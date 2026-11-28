@@ -49,15 +49,16 @@ class RunnerEvidence(unittest.TestCase):
     @unittest.skipUnless(shutil.which("fricas"), "requires FriCAS")
     def test_fricas_failed_point_between_successes(self):
         c = self.cases["log_sq_c"]
+        underscore_dash = self.cases["pow_int_rat_-1_1_2_c"]
         negative = self.cases["log_inv_neg"]
-        cases = [c, negative]
+        cases = [c, underscore_dash, negative]
         bank = {q.case_id: build_witness_envs(q)[:3] for q in cases}
         native_run = subprocess.run
-        tag = "FR_ROW|log_sq_c|normalize|"
+        tag = "FR__ROW|log__sq__c|normalize|"
 
         def inject_failure(argv, **kwargs):
             lines = kwargs["input"].splitlines()
-            self.assertFalse(any("FR_ROW|log_inv_neg|" in line for line in lines))
+            self.assertFalse(any("log__inv__neg" in line for line in lines))
             for i, line in enumerate(lines):
                 if tag + "1|" in line:
                     before, sep, _ = line.partition("complexNumeric(")
@@ -67,9 +68,10 @@ class RunnerEvidence(unittest.TestCase):
             else:
                 self.fail("missing point command")
             result = native_run(argv, **dict(kwargs, input="\n".join(lines) + "\n"))
-            self.assertIn('"' + tag + '0|', result.stdout)
-            self.assertNotIn('"' + tag + '1|', result.stdout)
-            self.assertIn('"' + tag + '2|', result.stdout)
+            self.assertIn('"FR_ROW|log_sq_c|normalize|0|', result.stdout)
+            self.assertNotIn('"FR_ROW|log_sq_c|normalize|1|', result.stdout)
+            self.assertIn('"FR_ROW|log_sq_c|normalize|2|', result.stdout)
+            self.assertIn('"FR_ROW|pow_int_rat_-1_1_2_c|auto|0|', result.stdout)
             return result
 
         with patch.object(runners.subprocess, "run", inject_failure):
