@@ -9,13 +9,14 @@ import ast
 import hashlib
 import json
 import operator
+import re
 from collections import Counter
 from pathlib import Path
 
 from . import ir
 from .gen_branch_cuts import build_witness_envs, generate_branch_cut_corpus
 from .oracle import eval_expr_acb
-from .runners import _format_witness
+from .runners import _format_witness, _prepare_envs
 
 DIGESTS = {
     "sympy": "e43e4e74a13e5bf72d3805a09a954d8f103fabedf645b6d86aa1a669fbbe4240",
@@ -139,10 +140,49 @@ def index(rows):
     return result
 
 
+def verify_fricas_stdout(path, archived, cases):
+    """Check freshness against the interpreter response immediately before each tagged print."""
+    rows = {(r["case_id"], r["operation"]): r for r in archived if r["system"] == "FriCAS"}
+    points = {}
+    for cid, _ in rows:
+        if cid not in points:
+            case = cases[cid]
+            envs = _prepare_envs(case.expr, build_witness_envs(case))
+            points[cid] = [_format_witness(p["env_obj"]) for p in envs]
+    blocks = re.split(r"\(\d+\) -> ?", path.read_text())
+    checked = {}
+    wrapped = 0
+    for previous, block in zip(blocks, blocks[1:]):
+        match = re.search(r'"FR_ROW\|([^"]+)"', block)
+        if not match:
+            continue
+        cid, op, idx, output, _, _ = "".join(match[1].split()).split("|")
+        k = (cid, op)
+        if k not in rows or points[cid][int(idx)] != rows[k]["witness"]:
+            continue
+        row = rows[k]
+        # The archive-producing parser consumes only the first physical print line.
+        lines = match[1].splitlines()
+        real, imag = lines[0].replace(" ", "").split("|")[4:]
+        value = f"{real} + ({imag})*i"
+        if k in checked or output != row["output_code"] or value != row["cas_sym_out_at_witness"]:
+            raise ValueError(f"transcript did not reproduce archived row {k}")
+        fresh = "Type: Complex(Float)" in previous
+        if fresh != fresh_fricas_value(cid, op):
+            raise ValueError(f"point assignment status changed for {k}")
+        checked[k] = fresh
+        wrapped += len(lines) > 1
+    if checked.keys() != rows.keys():
+        raise ValueError(f"missing {len(rows.keys() - checked.keys())} archived FriCAS rows in transcript")
+    print(f"FriCAS transcript: {sum(checked.values())} fresh, {len(checked) - sum(checked.values())} stale, "
+          f"rows with wrapped fields: {wrapped}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("directory", type=Path)
     ap.add_argument("--current", type=Path)
+    ap.add_argument("--fricas-stdout", type=Path, help="verify the point assignments in a full interpreter transcript")
     ap.add_argument("--rows", action="store_true", help="emit one JSON decision per historical candidate")
     args = ap.parse_args()
     cases = {c.case_id: c for c in generate_branch_cut_corpus()}
@@ -163,6 +203,8 @@ def main():
                                       witness=row["witness"], disposition=group, cause=cause, evidence=evidence)))
         archived.extend(rows)
     old = index(archived)
+    if args.fricas_stdout:
+        verify_fricas_stdout(args.fricas_stdout, archived, cases)
     for fields, n in sorted(totals.items()):
         print("\t".join((*fields, str(n))))
     if args.current:

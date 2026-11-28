@@ -54,7 +54,13 @@ Of the 46 dropped contraction rows, 16 were driven by the explicit contraction a
 
 In the verbatim batch, an unsuccessful `vv := eval(eo,[...])::Complex(Float)` leaves the old `vv` bound. The separate print then pairs a genuine new symbolic output with an unrelated old number. For example, the `sqrt_fourth_z / normalize` row prints the correct output `z^2` and reports −1 at −2+i, where its exact value is 3−4i. In a standalone control, initializing `vv := 37::Complex(Float)`, then attempting the invalid conversion of a symbolic log, left 37 in `vv`. Unbound `vv` can instead cause the print itself to fail.
 
-I replayed the exact generated FriCAS command stream and matched each printed row and witness to the preceding input, operator and point assignments. All 142 symbolic input and operator assignments succeeded. Only **25** selected point assignments succeeded. Many of the other 117 failed dispatch on an equation list over `Polynomial(Complex(Fraction(Integer)))`. Coercion to `Complex(Float)` can also fail. Moving the sentinel into a differently typed session or shortening the rational literal syntax can change overload resolution. The table uses the original stream for freshness.
+I replayed the exact generated FriCAS command stream and matched each printed row and witness to the preceding input, operator and point assignments. All 142 symbolic input and operator assignments succeeded. Only **25** selected point assignments succeeded. Many of the other 117 failed dispatch on an equation list over `Polynomial(Complex(Fraction(Integer)))`. Coercion to `Complex(Float)` can also fail. Moving the sentinel into a differently typed session or shortening the rational literal syntax can change overload resolution. The table uses the original stream for freshness. The interpreter produced 8,848 prompt responses for 8,848 input lines. The parser also reads only the first physical line of a print. Exactly one archived row wrapped, `acosh_log_form_c / auto`. Its imaginary field was recorded as `0.` before the continuation supplied the last zero. The numeric value was unaffected here.
+
+To verify freshness directly, capture stdout from the full FriCAS generator invocation (for example, have the `fricas_bin` launcher passed to `run_fricas_batch` pipe the interpreter's stdout through `tee fricas.stdout`). The following check associates each tagged output with its archived witness, matches both the printed expression and the decimal that the runner actually consumed, and inspects the preceding point-assignment response. A changed or missing row fails the check.
+
+```sh
+PYTHONPATH=src python -m casaudit.triage_hits "$DUMP_DIR" --fricas-stdout fricas.stdout
+```
 
 | Mathematical disposition of the saved symbolic output at the saved point | Fresh | Stale | Rows |
 |---|---:|---:|---:|
