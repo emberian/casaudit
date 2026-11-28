@@ -15,8 +15,9 @@ Covers one-sided limits approaching branch cuts (`F16`), parametric definite int
 crossing principal logarithm and square-root branch cuts (`F17`, `F18`) or interior
 non-integrable poles (`F23`), complex/real algebraic root-set errors in `solveset`
 (`F19`, `F20`, `F21`), and the parasitic Bernoulli solution emitted by Maxima 5.50.0
-(`ode2` + `ic1`), SageMath 10.10 (`desolve`), and SymPy 1.14.0 (`dsolve`) on Venselaar's
-initial-value problem (`F22`).
+(`ode2` + `ic1`) and SageMath 10.10 (`desolve`) on Venselaar's initial-value problem (`F22`;
+SymPy 1.14.0 `dsolve(..., ics={y(0): 1})` raises `NotImplementedError`, though its unrestricted
+`dsolve` family contains the same parasitic branch at `C1 = -2`, rejected by `checkodesol`).
 -/
 
 namespace CasAudit.Findings
@@ -235,10 +236,13 @@ theorem f21_sympy_solveset_missed_real_root_false :
 
 #assert_trust kernel f21_sympy_solveset_missed_real_root_false
 
-/-! ### F22: Maxima 5.50.0 (`ode2` + `ic1`), SageMath 10.10 (`desolve`), & SymPy 1.14.0 (`dsolve`) — Venselaar IVP
+/-! ### F22: Maxima 5.50.0 (`ode2` + `ic1`) & SageMath 10.10 (`desolve`) — Venselaar IVP
 For `y'(x) = 2*y(x)*(x*sqrt(y(x)) - 1), y(0) = 1`, Maxima (`share/diffequations/ode2.mac:150,339`)
-and Sage (`sage/calculus/desolvers.py:579–613`) omit the unique solution `(1 + x)^(-2)` on `(-1, ∞)`
-and return ONLY `venselaarCas x = (x + 1 - 2*exp(x))^(-2)`, which fails the ODE at EVERY `x ≠ 0`! -/
+and Sage (`sage/calculus/desolvers.py:579–613`) omit the unique positive solution `(1 + x)^(-2)` on
+`(-1, ∞)` and return ONLY `venselaarCas x = (x + 1 - 2*exp(x))^(-2)`, which fails the ODE at EVERY
+`x ≠ 0`! (SymPy 1.14.0 `dsolve(..., ics={y(0): 1})` raises `NotImplementedError` rather than
+returning a false IVP solution, while `checkodesol` rejects the `C1 = -2` member of its
+unrestricted `dsolve` family.) -/
 
 noncomputable def venselaarTrue (x : ℝ) : ℝ := (1 + x) ^ (-2 : ℤ)
 
@@ -251,7 +255,7 @@ theorem deriv_inv_sq {g : ℝ → ℝ} {x d : ℝ} (hg : HasDerivAt g d x) (hn :
 theorem sqrt_inv_sq (d : ℝ) : Real.sqrt (d ^ (-2 : ℤ)) = |d|⁻¹ := by
   rw [zpow_neg, zpow_ofNat, Real.sqrt_inv, Real.sqrt_sq_eq_abs]
 
-theorem f22_maxima_sage_sympy_venselaar_ivp_false :
+theorem f22_maxima_sage_venselaar_ivp_false :
     venselaarTrue 0 = 1 ∧
     (∀ x : ℝ, -1 < x → deriv venselaarTrue x =
       2 * venselaarTrue x * (x * Real.sqrt (venselaarTrue x) - 1)) ∧
@@ -282,7 +286,7 @@ theorem f22_maxima_sage_sympy_venselaar_ivp_false :
     apply hx
     linarith
 
-#assert_trust kernel f22_maxima_sage_sympy_venselaar_ivp_false
+#assert_trust kernel f22_maxima_sage_venselaar_ivp_false
 
 /-! ### F23: SymPy 1.14.0 — `integrate(1/(x - a)**2, (x, 0, 2))` returns `-1/(2 - a) - 1/a`
 SymPy evaluates the antiderivative `-1/(x - a)` at `x = 0` and `x = 2` with no condition

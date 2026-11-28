@@ -53,7 +53,7 @@ noncomputable def venselaarIvp : FirstOrderRealIvpSpec where
   initial_mem := by norm_num
 
 theorem venselaarTrue_solves : venselaarIvp.Solves venselaarTrue := by
-  obtain ⟨hi, hd, _⟩ := f22_maxima_sage_sympy_venselaar_ivp_false
+  obtain ⟨hi, hd, _⟩ := f22_maxima_sage_venselaar_ivp_false
   refine ⟨hi, fun x hx => ?_⟩
   change HasDerivAt venselaarTrue (2 * venselaarTrue x * (x * Real.sqrt (venselaarTrue x) - 1)) x
   rw [← hd x hx]
