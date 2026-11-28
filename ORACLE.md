@@ -47,11 +47,11 @@ By default, `LeanCert`'s `interval_decide` closes its Boolean certificate check 
 set_option leancert.trust "kernel"
 ```
 
-and pins every published refutation theorem with `#assert_trust kernel <thm>` plus a module-wide `Lean.collectAxioms` check in `lean/CasAudit/Audit.lean`. Transcendental real/imaginary coordinate separations (`(lhs).re < (rhs).re` or `(lhs).im < (rhs).im` at interior Gaussian-rational points such as $z = -1 + i$ or $z = -2 + i$) are discharged by `LeanCert` rational/dyadic Taylor enclosures inside Lean's kernel with zero `native_decide` and zero `sorry`.
+and pins every published refutation theorem with `#assert_trust kernel <thm>` plus a module-wide `Lean.collectAxioms` check in `lean/CasAudit/Audit.lean`. Real transcendental bounds needed in proofs (such as `0 < Real.sin 1` in `F14` and `693/1000 < Real.log 2` in `F15`) are discharged by `LeanCert` rational/dyadic Taylor enclosures inside Lean's kernel (`interval_decide` with zero `native_decide` and zero `sorry`), while quadrant/argument separations at Gaussian-integer witnesses such as $z = -2 + i$ (`F07`, `F10`, `F11`) are discharged algebraically via `Complex.arg` sign lemmas and `linarith`.
 
 ---
 
-## 2. Measured Costs
+## 2. Estimated Stage Costs (Pending `repros/measure_costs.py` Benchmark Table)
 
 | Stage | Operation | Typical Cost | Throughput / Scaling Bottleneck |
 |---|---|---:|---|
