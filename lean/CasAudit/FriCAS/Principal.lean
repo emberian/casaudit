@@ -243,19 +243,23 @@ theorem sechRoot_sq (z : ℂ) (hz : z ≠ 0) : sechRoot z ^ 2 = 1 - z ^ 2 := by
 
 #assert_trust kernel sechRoot_sq
 
-private theorem root_real {x : ℝ} (hx : 0 ≤ x) : R (x : ℂ) = (Real.sqrt x : ℂ) := by
+theorem root_real {x : ℝ} (hx : 0 ≤ x) : R (x : ℂ) = (Real.sqrt x : ℂ) := by
   symm
   apply (root_eq_iff (by exact_mod_cast Real.sq_sqrt hx)).2
   rcases (Real.sqrt_nonneg x).eq_or_lt with h | h
   · exact Or.inr ⟨h.symm, le_rfl⟩
   · exact Or.inl h
 
-private theorem root_real_neg {x : ℝ} (hx : 0 ≤ x) :
+#assert_trust kernel root_real
+
+theorem root_real_neg {x : ℝ} (hx : 0 ≤ x) :
     R (-(x : ℂ)) = (Real.sqrt x : ℂ) * I := by
   symm
   apply (root_eq_iff ?_).2
   · right; simp [Real.sqrt_nonneg]
   · rw [mul_pow, I_sq, ← ofReal_pow, Real.sq_sqrt hx]; ring
+
+#assert_trust kernel root_real_neg
 
 private theorem left_excludes {v : ℂ} (h : v.re < 0) : ¬ RootSide v := by
   rintro (hr | ⟨hr, _⟩) <;> linarith
@@ -264,8 +268,7 @@ theorem secRoot_minus_two : ¬ RootSide (secRoot (-2)) := by
   rw [secRoot, show 1 - (-2 : ℂ)⁻¹ ^ 2 = ((3 / 4 : ℝ) : ℂ) by norm_num,
     root_real (by norm_num)]
   apply left_excludes
-  simpa [mul_re] using mul_neg_of_neg_of_pos (by norm_num : (-2 : ℝ) < 0)
-    (Real.sqrt_pos_of_pos (by norm_num : (0 : ℝ) < 3 / 4))
+  simp [mul_re]
 
 #assert_trust kernel secRoot_minus_two
 
@@ -279,8 +282,7 @@ theorem cschRoot_minus_two : ¬ RootSide (cschRoot (-2)) := by
   rw [cschRoot, show (-2 : ℂ)⁻¹ ^ 2 + 1 = ((5 / 4 : ℝ) : ℂ) by norm_num,
     root_real (by norm_num)]
   apply left_excludes
-  simpa [mul_re] using mul_neg_of_neg_of_pos (by norm_num : (-2 : ℝ) < 0)
-    (Real.sqrt_pos_of_pos (by norm_num : (0 : ℝ) < 5 / 4))
+  simp [mul_re]
 
 #assert_trust kernel cschRoot_minus_two
 
